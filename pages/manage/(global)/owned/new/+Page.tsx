@@ -87,7 +87,7 @@ function getValidationSchema(t: (key: string) => string) {
         Yup.object({
             workTimes: Yup.array().min(1, t('create_business_page.errors.work_times_required')).required(t('create_business_page.errors.work_times_required')),
             pricing: Yup.string().required(t('create_business_page.errors.pricing_required')),
-            tags: Yup.array(),
+            tags: Yup.array().min(1, t('create_business_page.errors.tags_required')).required(t('create_business_page.errors.tags_required')),
         }),
         // Step 3: Location
         Yup.object({
@@ -122,6 +122,15 @@ export default function CreateNewBusiness() {
     const { openUpgradeModal } = useSubscriptionStore();
 
     const [step, setStep] = useState(0);
+    // KAN-78: Formik's SUBMIT_ATTEMPT reducer touches every field across the whole wizard
+    // (all steps share one Formik instance) the moment Next is clicked on ANY step, not just
+    // the fields that belong to the step being submitted. Gating required-field errors on
+    // `touched` alone meant step 2's own required fields (pricing/tags) showed their errors
+    // the instant the user arrived there, before they'd touched anything on that step — this
+    // is what made tags required-but-broken before (P7) and reverted to optional. Track which
+    // steps the user has actually tried to leave via Next, and only let that (or an explicit
+    // blur, still covered by `touched`) reveal a required-field error.
+    const [attemptedSteps, setAttemptedSteps] = useState<Set<number>>(new Set());
     // P1-6 (QA round 6, 2026-11-20): window.scrollTo below never actually moved anything —
     // this page lives inside the manage layout's own `overflow-y-auto` container
     // ((global)/+Layout.tsx), not the window, so the window was never the thing scrolled in
@@ -375,26 +384,25 @@ export default function CreateNewBusiness() {
                                                     }}
                                                     value={values.pricing}
                                                 />
-                                                <ErrorMessage
-                                                    name="pricing"
-                                                    component="p"
-                                                    className="text-red-500 text-xs mt-1"
-                                                />
+                                                {(attemptedSteps.has(step) || touched.pricing) && errors.pricing && (
+                                                    <p className="text-red-500 text-xs mt-1">{errors.pricing as string}</p>
+                                                )}
                                             </div>
 
                                             <div className="pt-4">
-                                                <label className="font-medium text-sm text-zinc-600 mb-2 block">{t('create_business_page.step2.tags_label')}</label>
+                                                <label className="font-medium text-sm text-zinc-600 mb-2 block">
+                                                    {t('create_business_page.step2.tags_label')}
+                                                    <span className="text-red-500 ml-0.5" aria-hidden="true">*</span>
+                                                </label>
                                                 <BusinessTagsInput
                                                     onChange={(tags: BusinessTag[]) => {
                                                         setFieldValue("tags", tags);
                                                     }}
                                                     value={values.tags}
                                                 />
-                                                <ErrorMessage
-                                                    name="tags"
-                                                    component="p"
-                                                    className="text-red-500 text-xs mt-1"
-                                                />
+                                                {(attemptedSteps.has(step) || touched.tags) && errors.tags && (
+                                                    <p className="text-red-500 text-xs mt-1">{errors.tags as string}</p>
+                                                )}
                                             </div>
                                         </>
                                     )}
@@ -482,7 +490,11 @@ export default function CreateNewBusiness() {
                                         <div />
                                     )}
 
-                                    <Button type="submit" className="w-32">
+                                    <Button
+                                        type="submit"
+                                        className="w-32"
+                                        onClick={() => setAttemptedSteps((prev) => new Set(prev).add(step))}
+                                    >
                                         {step === totalSteps - 1 ? t('create_business_page.create') : t('create_business_page.next')}
                                     </Button>
                                 </div>
