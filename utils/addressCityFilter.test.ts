@@ -37,3 +37,29 @@ test("normalizeCityName strips accents and case", () => {
     assert.equal(normalizeCityName("Évry"), "evry");
     assert.equal(normalizeCityName("  PARIS  "), "paris");
 });
+
+// KAN-90: "10 Rue de la Ville de Paris, 95530 La Frette-sur-Seine" was still showing with
+// City = "Paris" because the real Paris result in that response was labeled "Paris 1er
+// Arrondissement", which failed the old exact-match check too — leaving zero matches, which
+// fell back to the unfiltered list (including the La Frette-sur-Seine result).
+test("matches an arrondissement-labeled result and excludes an unrelated town", () => {
+    const addresses = [
+        { formattedAddress: "10 Rue de la Ville de Paris, 95530 La Frette-sur-Seine", city: "La Frette-sur-Seine", postalCode: "95530" },
+        { formattedAddress: "12 Rue de Rivoli, 75001 Paris", city: "Paris 1er Arrondissement", postalCode: "75001" },
+    ];
+    const result = filterAddressesByCity(addresses, "Paris");
+    assert.deepEqual(result, [
+        { formattedAddress: "12 Rue de Rivoli, 75001 Paris", city: "Paris 1er Arrondissement", postalCode: "75001" },
+    ]);
+});
+
+test("matches on a 750xx postal code when the city field is missing entirely", () => {
+    const addresses = [
+        { formattedAddress: "1 Rue X, 95530 La Frette-sur-Seine", city: null, postalCode: "95530" },
+        { formattedAddress: "2 Rue Y, 75008 Paris", city: null, postalCode: "75008" },
+    ];
+    const result = filterAddressesByCity(addresses, "Paris");
+    assert.deepEqual(result, [
+        { formattedAddress: "2 Rue Y, 75008 Paris", city: null, postalCode: "75008" },
+    ]);
+});

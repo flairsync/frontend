@@ -18,6 +18,7 @@ import { CountryStatus, PlatformCountry } from "@/models/shared/PlatformCountry"
 import andorraCities from '@/data/andorra.cities.json';
 import { capitalizeCity } from '@/utils/cityLabel';
 import { isCityBiasPending } from '@/utils/cityBiasGate';
+import { pickBestCityGeocodeMatch } from '@/utils/pickBestCityGeocodeMatch';
 import Radar from 'radar-sdk-js';
 import 'radar-sdk-js/dist/radar.css';
 
@@ -276,7 +277,7 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
                 layers: ['locality', 'place'],
             });
             if (requestId !== cityGeocodeRequestRef.current) return; // superseded by a newer city edit
-            const match = res.addresses?.[0];
+            const match = pickBestCityGeocodeMatch(res.addresses, typedCity);
             if (match) {
                 const newPos = { lat: match.latitude, lng: match.longitude };
                 setCityCoords(newPos);
