@@ -1,5 +1,3 @@
-export { ManagePagesLayout }
-
 import React, { useState, useEffect } from 'react'
 
 
