@@ -10,6 +10,13 @@ name: i18n coverage
 # from a locale", it's missing from ALL of them. scripts/check-hardcoded-strings.js
 # ratchets against scripts/hardcoded-strings-baseline.json so this doesn't have to fail on
 # every pre-existing instance to catch new ones.
+#
+# KAN-76 (QA recheck, 2026-11-30): a THIRD bug class neither check above catches — a t()
+# call whose key doesn't exist at all (or exists one level off, e.g. duplicated under
+# landing_page.footer instead of top-level footer), which is "complete" by
+# check-i18n-coverage's measure (every locale is equally missing/has it) but still renders
+# the raw key to every visitor. check-landing-translation-keys.js parses the landing page's
+# own t() calls and checks each one resolves in every locale.
 on:
   push:
     branches: [staging, master]
@@ -26,3 +33,4 @@ jobs:
       # Pure node built-ins (fs/path/url), no npm install needed.
       - run: node scripts/check-i18n-coverage.js
       - run: node scripts/check-hardcoded-strings.js
+      - run: node scripts/check-landing-translation-keys.js

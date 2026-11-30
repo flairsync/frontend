@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "check:nav": "node scripts/check-task-registry.js",
     "check:i18n": "node scripts/check-i18n-coverage.js",
+    "check:i18n-keys": "node scripts/check-landing-translation-keys.js",
     "start": "node server.mjs",
     "prod": "NODE_ENV=production node dist/server/index.js",
     "postinstall": "patch-package",
