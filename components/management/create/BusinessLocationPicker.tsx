@@ -17,6 +17,7 @@ import { usePlatformCountries } from "@/features/shared/usePlatformCountries";
 import { CountryStatus, PlatformCountry } from "@/models/shared/PlatformCountry";
 import andorraCities from '@/data/andorra.cities.json';
 import { capitalizeCity } from '@/utils/cityLabel';
+import { isCityBiasPending } from '@/utils/cityBiasGate';
 import Radar from 'radar-sdk-js';
 import 'radar-sdk-js/dist/radar.css';
 
@@ -48,6 +49,15 @@ const defaultCenter = { lat: 42.5063, lng: 1.5218 }; // Andorra center
 
 const getMinZoom = (c: PlatformCountry) =>
     c.code.toLowerCase() === 'ad' ? 11 : 6;
+
+const getCitiesList = (country: PlatformCountry | undefined): CityData[] => {
+    switch (country?.code.toLowerCase()) {
+        case "ad":
+            return andorraCities;
+        default:
+            return [];
+    }
+};
 
 // Custom Marker Icon SVG to avoid missing image issues
 const customMarkerIcon = new L.DivIcon({
@@ -153,6 +163,12 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
     // country's center.
     const [cityCoords, setCityCoords] = useState<{ lat: number; lng: number } | undefined>(undefined);
 
+    const citiesList = getCitiesList(country);
+    const hasCities = citiesList.length > 0;
+    // True once a city has been typed but its coordinates haven't resolved yet — used to hold
+    // off the address search below rather than let it fire unbiased (see effect further down).
+    const cityCoordsPending = isCityBiasPending(hasCities, city, cityCoords);
+
     // Propagate all state changes to the parent
     const emitChange = useCallback((overrides: Partial<LocationValue> = {}) => {
         const merged: LocationValue = {
@@ -221,7 +237,6 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
         setCity(selectedCity);
 
         // Look up city coords and pan map there
-        const citiesList = getCitiesList();
         const cityData = citiesList.find(c => capitalizeCity(c.city) === selectedCity);
         if (cityData) {
             const newPos = { lat: cityData.lat, lng: cityData.lng };
@@ -246,20 +261,21 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
     };
 
     // KAN-90: for countries whose city field is free text (no bundled lat/lng, unlike
-    // Andorra's dropdown), resolve the typed city to a point once the owner is done typing
-    // so the map can center on it and the address search below can be biased toward it.
-    const handleFreeTextCityBlur = async () => {
-        const typedCity = city.trim();
-        if (!typedCity || !country) {
-            setCityCoords(undefined);
-            return;
-        }
+    // Andorra's dropdown), resolve the typed city to a point so the map can center on it and
+    // the address search below can be biased toward it. Tracks the in-flight city so a stale
+    // response (e.g. "Pari" resolved after the box already reads "Paris") can't clobber a
+    // newer one, and so AddressAutocomplete can be told a city bias is still pending instead
+    // of silently searching unbiased in the meantime (see `cityCoordsPending` below).
+    const cityGeocodeRequestRef = React.useRef(0);
+    const resolveCityCoords = useCallback(async (typedCity: string, forCountry: PlatformCountry) => {
+        const requestId = ++cityGeocodeRequestRef.current;
         try {
             const res = await Radar.forwardGeocode({
-                query: `${typedCity}, ${country.name}`,
-                country: country.code,
+                query: `${typedCity}, ${forCountry.name}`,
+                country: forCountry.code,
                 layers: ['locality', 'place'],
             });
+            if (requestId !== cityGeocodeRequestRef.current) return; // superseded by a newer city edit
             const match = res.addresses?.[0];
             if (match) {
                 const newPos = { lat: match.latitude, lng: match.longitude };
@@ -269,6 +285,29 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
             }
         } catch (error) {
             console.error('Radar forward geocode (city) error:', error);
+        }
+    }, []);
+
+    // KAN-90: resolve on a debounce as the owner types, not only on blur — relying on blur
+    // alone raced the address search below: a fast typist (or an automated test) could reach
+    // the address field and start searching before the city's geocode round-trip finished,
+    // which fired the autocomplete call with no bias at all (reproduced the Paris/Sevilla bug).
+    useEffect(() => {
+        if (hasCities) return; // Andorra's dropdown already supplies lat/lng directly
+        const typedCity = city.trim();
+        if (!typedCity || !country) {
+            setCityCoords(undefined);
+            return;
+        }
+        const t = setTimeout(() => resolveCityCoords(typedCity, country), 400);
+        return () => clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [city, country?.code]);
+
+    const handleFreeTextCityBlur = () => {
+        const typedCity = city.trim();
+        if (typedCity && country) {
+            resolveCityCoords(typedCity, country);
         }
     };
 
@@ -395,21 +434,6 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
         }
     }, [platformCountries, value]);
 
-
-
-    const getCitiesList = (): CityData[] => {
-        switch (country?.code.toLowerCase()) {
-            case "ad":
-                return andorraCities;
-
-            default:
-                return []
-        }
-    }
-
-    const citiesList = getCitiesList();
-    const hasCities = citiesList.length > 0;
-
     return (
         <div className="space-y-4">
 
@@ -510,6 +534,7 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
                         country={country}
                         near={cityCoords}
                         city={city}
+                        cityBiasPending={cityCoordsPending}
                         placeholder={t("create_business_page.step3.search_address_placeholder")}
                         noCountryMessage={t("create_business_page.step3.select_country_first_placeholder")}
                     />

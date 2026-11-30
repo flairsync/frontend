@@ -38,6 +38,11 @@ interface AddressAutocompleteProps {
     // whenever at least one match exists; falls back to the unfiltered, near-biased list rather
     // than showing nothing if the city name doesn't line up with how Radar labels it.
     city?: string
+    // KAN-90: true while the caller has a city typed but hasn't finished geocoding it into
+    // `near` yet. Without this, a fast typist (or an automated test) could reach this field and
+    // search before that geocode round-trip resolved, firing an unbiased request — reproducing
+    // the Paris/Sevilla bug even though the bias logic below is otherwise correct.
+    cityBiasPending?: boolean
 }
 
 function useDebouncedValue<T>(value: T, delayMs: number): T {
@@ -55,14 +60,15 @@ export const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     noCountryMessage = 'Please select a country first',
     country,
     near,
-    city
+    city,
+    cityBiasPending
 }) => {
     const [query, setQuery] = useState('');
     // Closed right after a selection so the dropdown doesn't flash back open
     // once `query` is set to the selected address text; cleared on the next keystroke.
     const [suppressDropdown, setSuppressDropdown] = useState(false);
     const debouncedQuery = useDebouncedValue(query, 300);
-    const searchReady = !!country && debouncedQuery.length >= 3 && !suppressDropdown;
+    const searchReady = !!country && debouncedQuery.length >= 3 && !suppressDropdown && !cityBiasPending;
 
     const { data: suggestions = [], isFetching: loading, error } = useQuery({
         queryKey: ['address_autocomplete', debouncedQuery, country?.code, near?.lat, near?.lng, city],
@@ -96,6 +102,7 @@ export const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     }, [error]);
 
     const showDropdown = !!country && query.length >= 3 && !suppressDropdown;
+    const showPendingCityHint = showDropdown && cityBiasPending;
 
     const handleSelect = (addr: any) => {
         const details: AddressDetails = {
@@ -129,8 +136,9 @@ export const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
 
             {showDropdown && (
                 <Command className="absolute z-50 mt-1 w-full bg-popover shadow-lg rounded-md  overflow-y-auto">
-                    {loading && <CommandEmpty>Loading...</CommandEmpty>}
-                    {!loading && suggestions.length === 0 && query && <CommandEmpty>No addresses found</CommandEmpty>}
+                    {showPendingCityHint && <CommandEmpty>Locating {city}…</CommandEmpty>}
+                    {!showPendingCityHint && loading && <CommandEmpty>Loading...</CommandEmpty>}
+                    {!showPendingCityHint && !loading && suggestions.length === 0 && query && <CommandEmpty>No addresses found</CommandEmpty>}
                     <CommandGroup>
                         {suggestions.map((addr) => (
                             <CommandItem key={addr.formattedAddress} onSelect={() => handleSelect(addr)}>
