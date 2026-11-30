@@ -75,14 +75,25 @@ const BusinessTagsInput: React.FC<TagsDropdownProps> = ({ value, onChange, optio
             {placeholder || t("shared.tags_placeholder")}
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="p-0 w-[var(--radix-popover-trigger-width)]">
+        {/* KAN-79: with no height cap, this could grow past the wizard's Back/Next row
+            below it — those buttons are regular page content, not a viewport edge, so Radix's
+            own collision avoidance (which only reacts to viewport/scroll-ancestor boundaries)
+            didn't help. Capping the height (shrinking further still via the
+            --radix-popover-content-available-height var Radix exposes for genuine viewport
+            collisions) and nudging collisionPadding keeps it clear of the row below without
+            touching the trigger-matched width/alignment. */}
+        <PopoverContent
+          align="start"
+          collisionPadding={16}
+          className="p-0 w-[var(--radix-popover-trigger-width)] max-h-[min(260px,var(--radix-popover-content-available-height))] overflow-hidden"
+        >
           <Command>
             <CommandInput
               placeholder="Search or create tag..."
               value={search}
               onValueChange={setSearch}
             />
-            <CommandList>
+            <CommandList className="max-h-[200px] overflow-y-auto overflow-x-hidden">
               {filtered?.map((opt) => (
                 <CommandItem key={opt.id} onSelect={() => addTag(opt)}>
                   {t(`shared.tags.${opt.name}`, opt.name)}
