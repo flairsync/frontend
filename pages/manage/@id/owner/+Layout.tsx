@@ -1,5 +1,3 @@
-export { ManagePagesLayout }
-
 import React, { useEffect, useState } from 'react'
 import { navigate } from 'vike/client/router'
 
@@ -67,15 +65,32 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
     } = usePageContext();
 
     // This layout persists across navigations within /owner/*, so its scroll
-    // container keeps whatever scrollTop the previous page left it at. Reset
-    // to top on a normal navigation (e.g. the Home breadcrumb); back/forward
-    // should keep restoring the browser's own scroll position.
+    // container keeps whatever scrollTop the previous page left it at, and the
+    // browser's own scroll-restoration only tracks window.scrollY, not this
+    // inner div. Reset to top on a normal (PUSH) navigation, e.g. the Home
+    // breadcrumb. On back/forward (POP), restore whatever scrollTop that
+    // pathname last had — tracked continuously via onScroll below, since by
+    // the time this effect runs the container's children have already been
+    // swapped to the destination page, so there's nothing left here to read
+    // the outgoing page's position from (KAN-80 regression: POP landed at 0
+    // because nothing was saving/restoring a per-pathname position at all).
     const contentRef = React.useRef<HTMLDivElement>(null);
+    const scrollPositions = React.useRef<Map<string, number>>(new Map());
     useEffect(() => {
-        if (!isBackwardNavigation) {
+        if (isBackwardNavigation) {
+            const saved = urlPathname ? scrollPositions.current.get(urlPathname) : undefined;
+            requestAnimationFrame(() => {
+                contentRef.current?.scrollTo(0, saved ?? 0);
+            });
+        } else {
             contentRef.current?.scrollTo(0, 0);
         }
     }, [urlPathname, isBackwardNavigation]);
+    const handleContentScroll = () => {
+        if (urlPathname && contentRef.current) {
+            scrollPositions.current.set(urlPathname, contentRef.current.scrollTop);
+        }
+    };
 
     const { isSimple } = useUiMode();
     const currentPageLabel = useCurrentPageLabel(urlPathname);
@@ -246,7 +261,7 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                             <HeaderProfileAvatar />
                         </div>
                     </header>
-                    <div ref={contentRef} className="flex flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden p-4 pb-24 min-w-0">
+                    <div ref={contentRef} onScroll={handleContentScroll} className="flex flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden p-4 pb-24 min-w-0">
                         {isSimple && !onHomePage && (
                             <SimpleActionBar
                                 businessId={routeParams.id}

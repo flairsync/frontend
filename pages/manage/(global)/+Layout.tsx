@@ -1,5 +1,3 @@
-export { ProfilePagesLayout }
-
 import React, { useState } from 'react'
 
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
