@@ -161,8 +161,8 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
 
     return (
         <Sheet open={open} onOpenChange={(val) => !val && onClose()}>
-            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden pb-[max(1rem,env(safe-area-inset-bottom))]">
-                <SheetHeader className="text-left">
+            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <SheetHeader className="text-left px-0">
                     <SheetTitle className="text-xl">{t("business_page.order_modal.cart_heading", "Your order")}</SheetTitle>
                 </SheetHeader>
 

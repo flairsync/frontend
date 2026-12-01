@@ -154,7 +154,7 @@ export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: D
                             </p>
                         </SheetHeader>
 
-                        <div className="space-y-5 mt-4">
+                        <div className="space-y-5 mt-4 px-4">
                             {hasVariants && (
                                 <div>
                                     <p className="text-base font-semibold mb-2">{t('menu_item_sheet.choose_variant')}</p>
@@ -297,7 +297,7 @@ export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: D
 
                         <Separator className="my-5" />
 
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 px-4">
                             <div className="flex items-center gap-2 border rounded-full px-2 bg-background shadow-sm">
                                 <Button
                                     variant="ghost"
