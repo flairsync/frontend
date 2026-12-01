@@ -127,6 +127,16 @@ export default function CreateNewBusiness() {
     const { openUpgradeModal } = useSubscriptionStore();
 
     const [step, setStep] = useState(0);
+    // KAN-79: boundary for the Business Tags popover (step 2) so it stays clear of the
+    // Back/Next row below it — that row is regular page content, not a viewport edge, so
+    // Radix's own collision avoidance never saw it without an explicit boundary element.
+    // Tracked as state (not just a ref) so the DOM node is available for render as soon as
+    // it mounts, instead of staying null until some unrelated re-render picks it up.
+    const stepContentRef = useRef<HTMLDivElement>(null);
+    const [stepContentEl, setStepContentEl] = useState<HTMLDivElement | null>(null);
+    useEffect(() => {
+        setStepContentEl(stepContentRef.current);
+    }, [step]);
     // KAN-78: Formik's SUBMIT_ATTEMPT reducer touches every field across the whole wizard
     // (all steps share one Formik instance) the moment Next is clicked on ANY step, not just
     // the fields that belong to the step being submitted. Gating required-field errors on
@@ -266,6 +276,7 @@ export default function CreateNewBusiness() {
                           return (
                             <Form>
                                 <motion.div
+                                    ref={stepContentRef}
                                     key={step}
                                     initial={{ opacity: 0, x: 30 }}
                                     animate={{ opacity: 1, x: 0 }}
@@ -404,6 +415,7 @@ export default function CreateNewBusiness() {
                                                         setFieldValue("tags", tags);
                                                     }}
                                                     value={values.tags}
+                                                    collisionBoundaryEl={stepContentEl}
                                                 />
                                                 {(attemptedSteps.has(step) || touched.tags) && errors.tags && (
                                                     <p className="text-red-500 text-xs mt-1">{errors.tags as string}</p>

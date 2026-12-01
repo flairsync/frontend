@@ -3414,6 +3414,7 @@
       "select_city_placeholder": "Selecciona la ciutat",
       "type_city_placeholder": "Escriu el nom de la ciutat",
       "select_country_first_placeholder": "Selecciona primer un país",
+      "type_city_first_placeholder": "Escriu primer el nom de la ciutat",
       "search_address_label": "Cerca adreça",
       "search_address_placeholder": "Cerca adreça...",
       "use_my_location_title": "Utilitza la meva ubicació",

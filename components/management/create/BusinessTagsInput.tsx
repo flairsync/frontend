@@ -13,11 +13,15 @@ interface TagsDropdownProps {
   onChange: (tags: BusinessTag[]) => void;
   options?: string[];
   placeholder?: string;
+  // KAN-79: an ancestor element whose bottom edge the popover must not cross — used so it
+  // flips open upward instead of overlapping in-page content (e.g. the wizard's Back/Next
+  // row) that sits just below the trigger but isn't itself a viewport/scroll boundary.
+  collisionBoundaryEl?: Element | null;
 }
 
 
 
-const BusinessTagsInput: React.FC<TagsDropdownProps> = ({ value, onChange, options = [], placeholder }) => {
+const BusinessTagsInput: React.FC<TagsDropdownProps> = ({ value, onChange, options = [], placeholder, collisionBoundaryEl }) => {
   const { t } = useTranslation();
   const {
     businessTags
@@ -75,15 +79,17 @@ const BusinessTagsInput: React.FC<TagsDropdownProps> = ({ value, onChange, optio
             {placeholder || t("shared.tags_placeholder")}
           </Button>
         </PopoverTrigger>
-        {/* KAN-79: with no height cap, this could grow past the wizard's Back/Next row
-            below it — those buttons are regular page content, not a viewport edge, so Radix's
-            own collision avoidance (which only reacts to viewport/scroll-ancestor boundaries)
-            didn't help. Capping the height (shrinking further still via the
-            --radix-popover-content-available-height var Radix exposes for genuine viewport
-            collisions) and nudging collisionPadding keeps it clear of the row below without
-            touching the trigger-matched width/alignment. */}
+        {/* KAN-79: a height cap alone doesn't stop this from covering the wizard's Back/Next
+            row below it — those buttons are regular page content, not a viewport edge, so
+            Radix's own collision avoidance (which only reacts to viewport/scroll-ancestor
+            boundaries) never saw them. Passing the step-content container as an explicit
+            collisionBoundary makes Radix treat *its* bottom edge as the limit, so the popover
+            flips to open upward (avoidCollisions defaults to true) whenever there isn't room
+            above the row, instead of rendering over it. The height cap stays as a secondary
+            safeguard for genuine viewport collisions. */}
         <PopoverContent
           align="start"
+          collisionBoundary={collisionBoundaryEl ?? undefined}
           collisionPadding={16}
           className="p-0 w-[var(--radix-popover-trigger-width)] max-h-[min(260px,var(--radix-popover-content-available-height))] overflow-hidden"
         >

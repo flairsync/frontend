@@ -536,6 +536,13 @@ const LocationPicker: React.FC<LocationPickerProps> = ({ value, onChange, showRa
                         near={cityCoords}
                         city={city}
                         cityBiasPending={cityCoordsPending}
+                        // KAN-90: every earlier fix biased/filtered address search once a city
+                        // was available, but never required one — a tester who typed the city
+                        // straight into this box ("10 Rue de Rivoli Paris") with the separate
+                        // City field left blank still got an unbiased, nationwide search. For
+                        // free-text-city countries, block the address search until the City
+                        // field above has something in it.
+                        cityRequiredMessage={!hasCities && !city.trim() ? t("create_business_page.step3.type_city_first_placeholder") : undefined}
                         placeholder={t("create_business_page.step3.search_address_placeholder")}
                         noCountryMessage={t("create_business_page.step3.select_country_first_placeholder")}
                     />

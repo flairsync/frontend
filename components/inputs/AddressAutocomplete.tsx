@@ -43,6 +43,13 @@ interface AddressAutocompleteProps {
     // search before that geocode round-trip resolved, firing an unbiased request — reproducing
     // the Paris/Sevilla bug even though the bias logic below is otherwise correct.
     cityBiasPending?: boolean
+    // KAN-90: every prior round of this bug fixed the *bias/filter* logic but still assumed
+    // the caller had a city to bias with. QA's repro never filled the separate city field at
+    // all — it just typed the whole thing ("10 Rue de Rivoli Paris") into this one box — which
+    // skips `near`/`city` filtering entirely and goes out as an unbiased, nationwide query.
+    // When set, the field is disabled and shows this message instead of searching, so the city
+    // must be provided (and geocoded) before any address query can go out.
+    cityRequiredMessage?: string
 }
 
 function useDebouncedValue<T>(value: T, delayMs: number): T {
@@ -61,14 +68,16 @@ export const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     country,
     near,
     city,
-    cityBiasPending
+    cityBiasPending,
+    cityRequiredMessage
 }) => {
     const [query, setQuery] = useState('');
     // Closed right after a selection so the dropdown doesn't flash back open
     // once `query` is set to the selected address text; cleared on the next keystroke.
     const [suppressDropdown, setSuppressDropdown] = useState(false);
     const debouncedQuery = useDebouncedValue(query, 300);
-    const searchReady = !!country && debouncedQuery.length >= 3 && !suppressDropdown && !cityBiasPending;
+    const cityRequiredButMissing = !!cityRequiredMessage;
+    const searchReady = !!country && !cityRequiredButMissing && debouncedQuery.length >= 3 && !suppressDropdown && !cityBiasPending;
 
     const { data: suggestions = [], isFetching: loading, error } = useQuery({
         queryKey: ['address_autocomplete', debouncedQuery, country?.code, near?.lat, near?.lng, city],
@@ -121,6 +130,9 @@ export const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
 
     if (!country) return <>
         {noCountryMessage}
+    </>
+    if (cityRequiredButMissing) return <>
+        {cityRequiredMessage}
     </>
     return (
         <div className="relative w-full">

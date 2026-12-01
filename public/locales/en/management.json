@@ -3487,6 +3487,7 @@
       "select_city_placeholder": "Select City",
       "type_city_placeholder": "Type city name",
       "select_country_first_placeholder": "Select a country first",
+      "type_city_first_placeholder": "Type a city above first to search for an address",
       "search_address_label": "Search address",
       "search_address_placeholder": "Search address...",
       "use_my_location_title": "Use my location",

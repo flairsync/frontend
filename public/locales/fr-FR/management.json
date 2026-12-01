@@ -3414,6 +3414,7 @@
       "select_city_placeholder": "Sélectionnez la ville",
       "type_city_placeholder": "Saisissez le nom de la ville",
       "select_country_first_placeholder": "Sélectionnez d'abord un pays",
+      "type_city_first_placeholder": "Saisissez d'abord le nom de la ville",
       "search_address_label": "Rechercher une adresse",
       "search_address_placeholder": "Rechercher une adresse...",
       "use_my_location_title": "Utiliser ma position",
