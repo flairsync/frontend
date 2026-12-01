@@ -125,7 +125,10 @@
       "verify_location_button": "Verifica la meva ubicació",
       "location_verified": "Ubicació verificada",
       "cancel_button": "Cancel·la",
-      "confirm_order_button": "Confirma la comanda - {{price}}"
+      "confirm_order_button": "Confirma la comanda - {{price}}",
+      "order_failed": "No s'ha pogut fer la comanda. Torna-ho a provar.",
+      "cart_heading": "La teva comanda",
+      "cart_empty": "El teu carret és buit."
     },
     "reserve_modal": {
       "name_required": "El nom és obligatori",

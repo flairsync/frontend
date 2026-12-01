@@ -70,26 +70,26 @@ export default function DinerMenuTab({ menu, canOrder, currency }: DinerMenuTabP
 
     return (
         <div className="flex flex-col h-full">
-            <div className="sticky top-14 z-30 bg-background border-b border-border/40 shadow-sm overflow-x-auto scrollbar-hide">
-                <div className="flex gap-1 px-4 py-2 w-max">
-                    {categories.map((cat) => (
-                        <button
-                            key={cat.id}
-                            onClick={() => scrollToCategory(cat.id)}
-                            className={cn(
-                                "px-3.5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all",
-                                activeCategoryId === cat.id
-                                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            )}
-                        >
-                            {cat.name}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
             <div ref={scrollContainerRef} className="flex-1 overflow-y-auto pb-32">
+                <div className="sticky top-0 z-30 bg-background border-b border-border/40 shadow-sm overflow-x-auto scrollbar-hide">
+                    <div className="flex gap-1 px-4 py-2 w-max">
+                        {categories.map((cat) => (
+                            <button
+                                key={cat.id}
+                                onClick={() => scrollToCategory(cat.id)}
+                                className={cn(
+                                    "px-3.5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all",
+                                    activeCategoryId === cat.id
+                                        ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                                )}
+                            >
+                                {cat.name}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
                 <div className="px-4 py-4 space-y-8">
                     {!canOrder && (
                         <Alert>

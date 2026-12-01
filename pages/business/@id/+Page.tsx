@@ -10,7 +10,6 @@ import WebsiteFooter from '@/components/shared/WebsiteFooter';
 
 import BusinessDetailsHero from '@/components/business_details/BusinessDetailsHero';
 import BusinessDetailsSectionNav from '@/components/business_details/BusinessDetailsSectionNav';
-import { BusinessDetailsOrderModal } from "@/components/business_details/BusinessDetailsOrderModal";
 import BusinessDetailsUserHistory from "@/components/business_details/BusinessDetailsUserHistory";
 import BusinessDetailsLoyaltyCard from "@/components/business_details/BusinessDetailsLoyaltyCard";
 import BusinessDetailsContact from '@/components/business_details/BusinessDetailsContact';

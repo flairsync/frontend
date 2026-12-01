@@ -324,11 +324,17 @@ export default function DinerMyOrderTab({
                         </span>
                     </div>
 
+                    {!canOrder && (
+                        <p className="px-4 pb-2 text-xs text-muted-foreground">
+                            {t('menu_tab.ordering_unavailable_description')}
+                        </p>
+                    )}
+
                     <div className="px-4 pb-4">
                         <Button
                             className="w-full rounded-full h-12 text-base font-semibold shadow-md shadow-primary/25"
                             onClick={onPlaceOrder}
-                            disabled={isSubmitting}
+                            disabled={isSubmitting || !canOrder}
                         >
                             {isSubmitting ? (
                                 <>

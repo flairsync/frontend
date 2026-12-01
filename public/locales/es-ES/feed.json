@@ -125,7 +125,10 @@
       "verify_location_button": "Verificar mi ubicación",
       "location_verified": "Ubicación verificada",
       "cancel_button": "Cancelar",
-      "confirm_order_button": "Confirmar pedido - {{price}}"
+      "confirm_order_button": "Confirmar pedido - {{price}}",
+      "order_failed": "No se pudo realizar el pedido. Por favor, inténtalo de nuevo.",
+      "cart_heading": "Tu pedido",
+      "cart_empty": "Tu carrito está vacío."
     },
     "reserve_modal": {
       "name_required": "El nombre es obligatorio",

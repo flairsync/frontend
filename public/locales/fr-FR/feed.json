@@ -125,7 +125,10 @@
       "verify_location_button": "Vérifier ma position",
       "location_verified": "Position vérifiée",
       "cancel_button": "Annuler",
-      "confirm_order_button": "Confirmer la commande - {{price}}"
+      "confirm_order_button": "Confirmer la commande - {{price}}",
+      "order_failed": "Impossible de passer la commande. Veuillez réessayer.",
+      "cart_heading": "Votre commande",
+      "cart_empty": "Votre panier est vide."
     },
     "reserve_modal": {
       "name_required": "Le nom est requis",

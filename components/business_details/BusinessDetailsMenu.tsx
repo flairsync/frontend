@@ -21,13 +21,18 @@ import {
     Info
 } from "lucide-react";
 import { Input } from "../ui/input";
+import { Button } from "../ui/button";
 import { BusinessMenu } from "@/models/business/menu/BusinessMenu";
 import { Badge } from "../ui/badge";
 
+import { ShoppingCart } from "lucide-react";
 import { BusinessMenuItem } from "@/models/business/menu/BusinessMenuItem";
 import { DiscoveryBusinessProfile } from "@/models/discovery/DiscoveryBusinessProfile";
 import { formatCurrency } from "@/lib/formatCurrency";
-import { BusinessDetailsOrderModal } from "./BusinessDetailsOrderModal";
+import DinerMenuItemSheet from "@/components/diner-mode/DinerMenuItemSheet";
+import { BusinessOrderCartSheet } from "./BusinessOrderCartSheet";
+import { usePublicOrderCart } from "@/features/business-page/usePublicOrderCart";
+import { getTableCookie } from "@/utils/cookies";
 
 interface BusinessDetailsMenuProps {
     menu: BusinessMenu;
@@ -50,13 +55,17 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
     const { t, i18n } = useTranslation("feed");
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedItem, setSelectedItem] = useState<BusinessMenuItem | null>(null);
-    const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+    const [isCartOpen, setIsCartOpen] = useState(false);
+    const cart = usePublicOrderCart();
 
-    // Only takeaway is ever offered from this public page (no scanned table —
-    // see BusinessDetailsOrderModal), so the "Add"/click-to-order affordance
-    // must respect allowTakeawayOrdering specifically, not just the master
-    // allowOrders switch (KAN-73/KAN-92's same bug, here on the public page).
-    const allowOrders = business.allowOrders && business.allowTakeawayOrdering;
+    // Dine-in is only offered here if this guest actually scanned this business's
+    // table QR (see BusinessOrderCartSheet); otherwise takeaway is the only option
+    // (KAN-73/KAN-92's same bug, here on the public page) — either is enough to let
+    // the "Add"/click-to-order affordance show (KAN-101).
+    const hasTableContext = getTableCookie()?.businessId === business.id;
+    const allowOrders =
+        business.allowOrders &&
+        (business.allowTakeawayOrdering || (business.allowTableOrdering && hasTableContext));
     const categories = menu.getOrderedCategories();
 
     const filteredCategories = categories.map(cat => {
@@ -122,7 +131,6 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                                                     onClick={() => {
                                                         if (allowOrders) {
                                                             setSelectedItem(item);
-                                                            setIsOrderModalOpen(true);
                                                         }
                                                     }}
                                                 >
@@ -169,12 +177,41 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                 </div>
             )}
 
-            <BusinessDetailsOrderModal
-                open={isOrderModalOpen}
-                onClose={() => setIsOrderModalOpen(false)}
+            <DinerMenuItemSheet
                 item={selectedItem}
-                business={business}
+                onClose={() => setSelectedItem(null)}
+                currency={business.currency || "EUR"}
+                onAdd={cart.addToCart}
             />
+
+            <BusinessOrderCartSheet
+                open={isCartOpen}
+                onClose={() => setIsCartOpen(false)}
+                business={business}
+                cart={cart.cart}
+                removeFromCart={cart.removeFromCart}
+                updateCartItemQuantity={cart.updateCartItemQuantity}
+                clearCart={cart.clearCart}
+            />
+
+            {cart.cart.length > 0 && !isCartOpen && (
+                <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+                    <Button
+                        onClick={() => setIsCartOpen(true)}
+                        className="rounded-full shadow-xl px-5 py-3.5 gap-3 text-base font-semibold h-auto"
+                    >
+                        <div className="relative">
+                            <ShoppingCart className="w-4 h-4" />
+                            <span className="absolute -top-2 -right-2 bg-white text-primary rounded-full w-4 h-4 text-[10px] font-bold flex items-center justify-center leading-none">
+                                {cart.cartItemCount}
+                            </span>
+                        </div>
+                        <span>{t("order_modal.cart_heading", "Your order")}</span>
+                        <span className="opacity-80">·</span>
+                        <span>{formatCurrency(cart.cartTotal, business.currency || "EUR", i18n.language)}</span>
+                    </Button>
+                </div>
+            )}
         </section>
     );
 };

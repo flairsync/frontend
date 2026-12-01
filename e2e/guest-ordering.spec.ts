@@ -93,10 +93,10 @@ test.describe("Guest ordering via scanned table (KAN-72, KAN-88)", () => {
     });
 });
 
-test.describe("Public business page lets a guest order directly (KAN-73)", () => {
+test.describe("Public business page lets a guest order directly (KAN-73, KAN-101)", () => {
     test.skip(!BUSINESS_SLUG, "Needs E2E_BUSINESS_SLUG — see e2e/README.md");
 
-    test("menu items show a visible, always-on Add control (not hover-only) and open the order modal", async ({ page }) => {
+    test("menu items show a visible, always-on Add control (not hover-only) and open a real cart", async ({ page }) => {
         await page.goto(`/business/${BUSINESS_SLUG}`);
         await page.locator("#menu-section").scrollIntoViewIfNeeded();
 
@@ -113,9 +113,20 @@ test.describe("Public business page lets a guest order directly (KAN-73)", () =>
         const firstItemRow = page.locator("#menu-section .cursor-pointer").first();
         await firstItemRow.click();
 
-        // BusinessDetailsOrderModal: dine-in/takeaway radio, quantity +/-, Confirm.
-        await expect(page.getByRole("dialog")).toBeVisible();
-        await expect(page.getByText(/dine-in|takeaway/i).first()).toBeVisible();
+        // KAN-101: clicking an item opens DinerMenuItemSheet (reused from Diner Mode) —
+        // quantity +/-, variants/modifiers if any, a notes field, and "Add to order".
+        const addToOrderButton = page.getByRole("button", { name: /add to order/i });
+        await expect(addToOrderButton).toBeVisible();
+        await addToOrderButton.click();
+
+        // Adding the first item surfaces the floating cart button; opening it shows the
+        // real multi-item cart/checkout sheet, not the old one-item "Place Order" dialog —
+        // dine-in is only offered when a scanned table context exists, so on this bare
+        // public-page visit only takeaway should be selectable (no dine-in/takeaway radio).
+        const cartButton = page.getByRole("button", { name: /your order/i });
+        await expect(cartButton).toBeVisible();
+        await cartButton.click();
+
         await expect(page.getByRole("button", { name: /confirm order/i })).toBeVisible();
     });
 });

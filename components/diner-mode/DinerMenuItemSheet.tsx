@@ -22,11 +22,15 @@ interface DinerMenuItemSheetProps {
     item: BusinessMenuItem | null;
     onClose: () => void;
     currency: string;
+    // Defaults to Diner Mode's own cart store; the public business page
+    // passes its own handler to add into a page-local cart instead (KAN-101).
+    onAdd?: (item: CartItem) => void;
 }
 
-export default function DinerMenuItemSheet({ item, onClose, currency }: DinerMenuItemSheetProps) {
+export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: DinerMenuItemSheetProps) {
     const { t, i18n } = useTranslation('diner');
     const { addToCart } = useDinerModeStore();
+    const handleAddToCart = onAdd ?? addToCart;
 
     const [quantity, setQuantity] = useState(1);
     const [selectedVariantId, setSelectedVariantId] = useState<string>('');
@@ -104,7 +108,7 @@ export default function DinerMenuItemSheet({ item, onClose, currency }: DinerMen
             lineTotal,
         };
 
-        addToCart(cartItem);
+        handleAddToCart(cartItem);
         onClose();
 
         setQuantity(1);
