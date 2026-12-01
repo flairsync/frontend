@@ -90,8 +90,13 @@ export default function DinerMenuTab({ menu, canOrder, currency }: DinerMenuTabP
                     </div>
                 </div>
 
-                <div className="px-4 py-4 space-y-8">
+                <div className="px-4 pt-6 pb-4 space-y-8">
                     {!canOrder && (
+                        // The sticky category bar above (z-30, a positioned stacking context) paints
+                        // above normal-flow content on any geometric overlap, even a few px — pt-4
+                        // left just enough margin for that to happen at scroll 0 depending on the bar's
+                        // actual rendered height (KAN-100). pt-6 gives real clearance instead of relying
+                        // on an exact height match between the two.
                         <Alert>
                             <AlertCircle className="h-4 w-4" />
                             <AlertTitle>{t('menu_tab.ordering_unavailable_title')}</AlertTitle>

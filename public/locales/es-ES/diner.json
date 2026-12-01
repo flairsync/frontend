@@ -78,7 +78,14 @@
       "description": "Tu pedido está listo para servirse. ¡Que aproveche!",
       "dismiss": "Cerrar"
     },
-    "tab_loyalty": "Puntos"
+    "tab_loyalty": "Puntos",
+    "table_mismatch": {
+      "title": "Tienes un pedido abierto en otra mesa",
+      "description": "Tienes un pedido abierto en {{oldTable}}. ¿Quieres continuar ahí o empezar de nuevo en esta mesa?",
+      "fallback_table": "otra mesa",
+      "start_new": "Empezar aquí",
+      "continue_old": "Continuar mi pedido abierto"
+    }
   },
   "onboarding": {
     "title": "¡Bienvenido! Así funciona",

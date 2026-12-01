@@ -30,10 +30,16 @@ export default function DinerOrderPage() {
     const { data: profile } = useDiscoveryProfile(businessId);
     const { data: reservation } = useBusinessSeatedReservation(businessId);
     const { data: myOrderSummary } = useActiveDineInOrder(businessId);
-    const { cart, clearCart, removeFromCart, updateCartItemQuantity, scannedTableId, scannedTableToken, guestOrderId, setGuestOrderId } = useDinerModeStore();
+    const {
+        cart, clearCart, removeFromCart, updateCartItemQuantity, scannedTableId, scannedTableToken,
+        guestOrderId, setGuestOrderId, dismissedOrderId,
+    } = useDinerModeStore();
     // Logged-in diners are looked up via their account; guests track the order
     // id they were handed at checkout time (held in a cookie-backed store).
-    const activeOrderId = isLoggedIn ? myOrderSummary?.id : (guestOrderId ?? undefined);
+    const rawActiveOrderId = isLoggedIn ? myOrderSummary?.id : (guestOrderId ?? undefined);
+    // Dismissed in +Layout.tsx's table-mismatch prompt (KAN-104) — a fresh table
+    // scan the diner chose to start fresh at must stop joining this old order.
+    const activeOrderId = rawActiveOrderId === dismissedOrderId ? undefined : rawActiveOrderId;
     const {
         data: activeOrder,
         refetch: refetchActiveOrder,

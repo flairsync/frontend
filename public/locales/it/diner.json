@@ -78,7 +78,14 @@
       "description": "Il tuo ordine è pronto per essere servito. Buon appetito!",
       "dismiss": "Chiudi"
     },
-    "tab_loyalty": "Punti"
+    "tab_loyalty": "Punti",
+    "table_mismatch": {
+      "title": "Hai un ordine aperto altrove",
+      "description": "Hai un ordine aperto al {{oldTable}}. Vuoi continuare lì o iniziare da capo a questo tavolo?",
+      "fallback_table": "un altro tavolo",
+      "start_new": "Inizia qui",
+      "continue_old": "Continua il mio ordine aperto"
+    }
   },
   "onboarding": {
     "title": "Benvenuto! Ecco come funziona",

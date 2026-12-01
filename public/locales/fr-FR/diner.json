@@ -78,7 +78,14 @@
       "description": "Votre commande est prête à être servie. Bon appétit !",
       "dismiss": "Fermer"
     },
-    "tab_loyalty": "Points"
+    "tab_loyalty": "Points",
+    "table_mismatch": {
+      "title": "Vous avez une commande en cours ailleurs",
+      "description": "Vous avez une commande en cours à {{oldTable}}. Continuer là-bas ou recommencer à cette table ?",
+      "fallback_table": "une autre table",
+      "start_new": "Commencer ici",
+      "continue_old": "Continuer ma commande en cours"
+    }
   },
   "onboarding": {
     "title": "Bienvenue ! Voici comment ça marche",

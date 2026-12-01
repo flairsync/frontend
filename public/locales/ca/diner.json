@@ -78,7 +78,14 @@
       "description": "La teva comanda està llesta per servir-se. Bon profit!",
       "dismiss": "Tancar"
     },
-    "tab_loyalty": "Punts"
+    "tab_loyalty": "Punts",
+    "table_mismatch": {
+      "title": "Tens una comanda oberta en una altra taula",
+      "description": "Tens una comanda oberta a {{oldTable}}. Vols continuar allà o començar de nou en aquesta taula?",
+      "fallback_table": "una altra taula",
+      "start_new": "Començar aquí",
+      "continue_old": "Continuar la meva comanda oberta"
+    }
   },
   "onboarding": {
     "title": "Benvingut! Així funciona",

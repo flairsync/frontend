@@ -68,7 +68,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
         setIsLocating(true);
         setLocationError(null);
         if (!navigator.geolocation) {
-            setLocationError(t("order_modal.geolocation_unsupported"));
+            setLocationError(t("business_page.order_modal.geolocation_unsupported"));
             setIsLocating(false);
             return;
         }
@@ -78,7 +78,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                 setIsLocating(false);
             },
             () => {
-                setLocationError(t("order_modal.location_error"));
+                setLocationError(t("business_page.order_modal.location_error"));
                 setIsLocating(false);
             },
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
@@ -99,7 +99,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                 const dist = getDistanceInMeters(location.lat, location.lng, businessLat, businessLon);
                 const maxDist = business.maxOrderDistanceMeters || 500;
                 if (dist > maxDist) {
-                    setLocationError(t("order_modal.too_far", { maxDist: Math.round(maxDist), dist: Math.round(dist) }));
+                    setLocationError(t("business_page.order_modal.too_far", { maxDist: Math.round(maxDist), dist: Math.round(dist) }));
                     return;
                 }
             }
@@ -123,7 +123,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
             setIsSuccess(true);
             clearCart();
         } catch (error: any) {
-            toast.error(error.response?.data?.message ?? t("order_modal.order_failed", "Failed to place order. Please try again."));
+            toast.error(error.response?.data?.message ?? t("business_page.order_modal.order_failed", "Failed to place order. Please try again."));
         }
     };
 
@@ -143,15 +143,15 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                             <CheckCircle2 size={40} />
                         </div>
                         <div className="space-y-2">
-                            <h2 className="text-2xl font-bold">{t("order_modal.order_received_title")}</h2>
+                            <h2 className="text-2xl font-bold">{t("business_page.order_modal.order_received_title")}</h2>
                             <p className="text-muted-foreground">
                                 {business.requireOrderConfirmation
-                                    ? t("order_modal.order_pending_confirmation")
-                                    : t("order_modal.order_placed_success")}
+                                    ? t("business_page.order_modal.order_pending_confirmation")
+                                    : t("business_page.order_modal.order_placed_success")}
                             </p>
                         </div>
                         <Button onClick={handleClose} className="mt-4">
-                            {t("order_modal.close_button")}
+                            {t("business_page.order_modal.close_button")}
                         </Button>
                     </div>
                 </SheetContent>
@@ -161,14 +161,14 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
 
     return (
         <Sheet open={open} onOpenChange={(val) => !val && onClose()}>
-            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden pb-[max(1rem,env(safe-area-inset-bottom))]">
                 <SheetHeader className="text-left">
-                    <SheetTitle className="text-xl">{t("order_modal.cart_heading", "Your order")}</SheetTitle>
+                    <SheetTitle className="text-xl">{t("business_page.order_modal.cart_heading", "Your order")}</SheetTitle>
                 </SheetHeader>
 
                 {cart.length === 0 ? (
                     <p className="text-sm text-muted-foreground py-8 text-center">
-                        {t("order_modal.cart_empty", "Your cart is empty.")}
+                        {t("business_page.order_modal.cart_empty", "Your cart is empty.")}
                     </p>
                 ) : (
                     <div className="divide-y mt-2">
@@ -224,18 +224,18 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
 
                         {canDineIn && canTakeaway && (
                             <div className="mb-4">
-                                <Label className="text-sm font-semibold mb-2 block">{t("order_modal.order_type_label")}</Label>
+                                <Label className="text-sm font-semibold mb-2 block">{t("business_page.order_modal.order_type_label")}</Label>
                                 <RadioGroup value={orderType} onValueChange={(v) => setOrderType(v as OrderType)} className="flex gap-4">
                                     <div className="flex items-center gap-2">
                                         <RadioGroupItem value="dine_in" id="order-type-dine-in" />
                                         <Label htmlFor="order-type-dine-in" className="cursor-pointer font-normal">
-                                            {t("order_modal.dine_in")}
+                                            {t("business_page.order_modal.dine_in")}
                                         </Label>
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <RadioGroupItem value="takeaway" id="order-type-takeaway" />
                                         <Label htmlFor="order-type-takeaway" className="cursor-pointer font-normal">
-                                            {t("order_modal.takeaway")}
+                                            {t("business_page.order_modal.takeaway")}
                                         </Label>
                                     </div>
                                 </RadioGroup>
@@ -247,19 +247,19 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                                 <div className="flex items-start gap-3">
                                     <MapPin className="text-primary mt-1 shrink-0" size={18} />
                                     <div className="space-y-1">
-                                        <p className="text-sm font-bold">{t("order_modal.location_required_title")}</p>
-                                        <p className="text-xs text-muted-foreground">{t("order_modal.location_required_desc")}</p>
+                                        <p className="text-sm font-bold">{t("business_page.order_modal.location_required_title")}</p>
+                                        <p className="text-xs text-muted-foreground">{t("business_page.order_modal.location_required_desc")}</p>
                                     </div>
                                 </div>
                                 {!location ? (
                                     <Button variant="secondary" size="sm" className="w-full mt-2" onClick={handleLocate} disabled={isLocating}>
                                         {isLocating ? <Loader2 className="animate-spin mr-2" size={14} /> : null}
-                                        {t("order_modal.verify_location_button")}
+                                        {t("business_page.order_modal.verify_location_button")}
                                     </Button>
                                 ) : (
                                     <div className="flex items-center gap-2 text-xs text-green-600 font-medium bg-green-50 px-3 py-2 rounded-md border border-green-100">
                                         <CheckCircle2 size={14} />
-                                        {t("order_modal.location_verified")}
+                                        {t("business_page.order_modal.location_verified")}
                                     </div>
                                 )}
                                 {locationError && <p className="text-xs text-destructive mt-1">{locationError}</p>}
@@ -267,7 +267,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                         )}
 
                         <div className="flex items-center justify-between mb-4">
-                            <span className="text-sm text-muted-foreground">{t("order_modal.subtotal", "Subtotal")}</span>
+                            <span className="text-sm text-muted-foreground">{t("business_page.order_modal.subtotal", "Subtotal")}</span>
                             <span className="text-base font-bold">{formatCurrency(subtotal, currency, i18n.language)}</span>
                         </div>
 
@@ -277,7 +277,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                             disabled={!canSubmit}
                         >
                             {submitOrder.isPending && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
-                            {t("order_modal.confirm_order_button", { price: formatCurrency(subtotal, currency, i18n.language) })}
+                            {t("business_page.order_modal.confirm_order_button", { price: formatCurrency(subtotal, currency, i18n.language) })}
                         </Button>
                     </>
                 )}

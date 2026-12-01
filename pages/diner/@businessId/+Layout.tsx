@@ -19,7 +19,7 @@ import DinerCallWaiterButton from '@/components/diner-mode/DinerCallWaiterButton
 import DinerOnboardingHint from '@/components/diner-mode/DinerOnboardingHint';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { getTableCookie, getGuestOrderCookie, clearGuestOrderCookie, getDinerOnboardingSeen, setDinerOnboardingSeen } from '@/utils/cookies';
+import { getTableCookie, setTableCookie, getGuestOrderCookie, clearGuestOrderCookie, getDinerOnboardingSeen, setDinerOnboardingSeen } from '@/utils/cookies';
 
 const DinerLayout = ({ children }: { children: React.ReactNode }) => {
     const { t } = useTranslation('diner');
@@ -32,13 +32,41 @@ const DinerLayout = ({ children }: { children: React.ReactNode }) => {
     const { data: floors } = useDiscoveryFloors(businessId);
     const { data: reservation } = useBusinessSeatedReservation(businessId);
     const { data: myOrderSummary } = useActiveDineInOrder(businessId);
-    const { cart, orderReadyId, setOrderReadyId, scannedTableId, setScannedTableId, guestOrderId, setGuestOrderId } = useDinerModeStore();
+    const {
+        cart, orderReadyId, setOrderReadyId, scannedTableId, setScannedTableId,
+        guestOrderId, setGuestOrderId, dismissedOrderId, setDismissedOrderId,
+    } = useDinerModeStore();
 
     // Logged-in diners are looked up via their account; guests have no account,
     // so the order id they were handed at checkout time (held in a cookie) is
     // the only thing that lets them find their own order again.
-    const activeOrderId = isLoggedIn ? myOrderSummary?.id : (guestOrderId ?? undefined);
+    const rawActiveOrderId = isLoggedIn ? myOrderSummary?.id : (guestOrderId ?? undefined);
+    // A dismissed order (see tableMismatch below) must stop being "mine" for the
+    // rest of this session (KAN-104) — a fresh table scan beats a stale order.
+    const activeOrderId = rawActiveOrderId === dismissedOrderId ? undefined : rawActiveOrderId;
     const { data: activeOrderSummary } = useActiveOrderDetail(businessId, activeOrderId);
+
+    // A guest/diner with an open dine-in order at one table who then scans a
+    // DIFFERENT table's QR must never be silently kept on the old table — ask
+    // which one they mean instead (KAN-104).
+    const tableMismatch =
+        !!scannedTableId &&
+        !!activeOrderSummary?.tableId &&
+        activeOrderSummary.tableId !== scannedTableId &&
+        activeOrderSummary.id !== dismissedOrderId &&
+        ACTIVE_ORDER_STATUSES.includes(activeOrderSummary.status as any);
+
+    const continueOldTable = () => {
+        // Keep following the order's own table — realign both the in-memory store
+        // and the cookie (set by the /tbl scan) so a reload doesn't re-surface the
+        // fresh scan and ask again.
+        setScannedTableId(activeOrderSummary!.tableId, undefined);
+        setTableCookie(businessId, activeOrderSummary!.tableId);
+    };
+
+    const startNewTable = () => {
+        setDismissedOrderId(activeOrderSummary!.id);
+    };
 
     const [entryVisible, setEntryVisible] = useState(false);
     const [exitVisible, setExitVisible] = useState(false);
@@ -281,6 +309,32 @@ const DinerLayout = ({ children }: { children: React.ReactNode }) => {
             </AnimatePresence>
 
             <DinerOnboardingHint open={onboardingVisible} onDismiss={dismissOnboarding} />
+
+            {tableMismatch && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm px-6">
+                    <div className="bg-card border rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl space-y-4">
+                        <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
+                            <UtensilsCrossed className="w-8 h-8 text-primary" />
+                        </div>
+                        <div>
+                            <h2 className="text-xl font-bold">{t('layout.table_mismatch.title')}</h2>
+                            <p className="text-base text-muted-foreground mt-1">
+                                {t('layout.table_mismatch.description', {
+                                    oldTable: tableLabel ?? t('layout.table_mismatch.fallback_table'),
+                                })}
+                            </p>
+                        </div>
+                        <div className="space-y-2">
+                            <Button className="w-full rounded-full h-11 text-base" onClick={startNewTable}>
+                                {t('layout.table_mismatch.start_new')}
+                            </Button>
+                            <Button variant="outline" className="w-full rounded-full h-11 text-base" onClick={continueOldTable}>
+                                {t('layout.table_mismatch.continue_old')}
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             <DinerModeHeader
                 profile={profile}

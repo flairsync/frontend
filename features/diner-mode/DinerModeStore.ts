@@ -23,6 +23,11 @@ interface DinerModeState {
     // (they only ever mean anything as a pair).
     scannedTableToken: string | null;
     guestOrderId: string | null;
+    // Set when the diner explicitly chose to start fresh at a newly-scanned table
+    // instead of continuing an open order found at a different table (KAN-104) —
+    // every "which order is mine" lookup must treat this order id as not-mine for
+    // the rest of the session, rather than silently keep joining it.
+    dismissedOrderId: string | null;
 
     openItemSheet: (item: BusinessMenuItem) => void;
     closeItemSheet: () => void;
@@ -35,6 +40,7 @@ interface DinerModeState {
     setOrderReadyId: (id: string | null) => void;
     setScannedTableId: (id: string | null, token?: string | null) => void;
     setGuestOrderId: (id: string | null) => void;
+    setDismissedOrderId: (id: string | null) => void;
 }
 
 export const useDinerModeStore = create<DinerModeState>((set, get) => ({
@@ -44,6 +50,7 @@ export const useDinerModeStore = create<DinerModeState>((set, get) => ({
     scannedTableId: null,
     scannedTableToken: null,
     guestOrderId: null,
+    dismissedOrderId: null,
 
     openItemSheet: (item) => set({ selectedItem: item }),
     closeItemSheet: () => set({ selectedItem: null }),
@@ -79,4 +86,6 @@ export const useDinerModeStore = create<DinerModeState>((set, get) => ({
     setScannedTableId: (id, token) => set({ scannedTableId: id, scannedTableToken: id ? (token ?? null) : null }),
 
     setGuestOrderId: (id) => set({ guestOrderId: id }),
+
+    setDismissedOrderId: (id) => set({ dismissedOrderId: id }),
 }));

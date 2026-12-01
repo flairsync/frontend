@@ -78,7 +78,14 @@
       "description": "Your order is ready to be served. Enjoy your meal!",
       "dismiss": "Dismiss"
     },
-    "tab_loyalty": "Points"
+    "tab_loyalty": "Points",
+    "table_mismatch": {
+      "title": "You have an open order elsewhere",
+      "description": "You have an open order at {{oldTable}}. Continue there, or start fresh at this table?",
+      "fallback_table": "another table",
+      "start_new": "Start here instead",
+      "continue_old": "Continue my open order"
+    }
   },
   "onboarding": {
     "title": "Welcome! Here's how it works",

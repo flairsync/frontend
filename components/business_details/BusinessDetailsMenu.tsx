@@ -195,7 +195,10 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
             />
 
             {cart.cart.length > 0 && !isCartOpen && (
-                <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+                // Stacked above DinerModeBanner's bottom-6 slot (KAN-103) — that banner and this
+                // button have no shared state to detect each other's presence, so the button
+                // always reserves the row above it rather than risk the two overlapping.
+                <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-50">
                     <Button
                         onClick={() => setIsCartOpen(true)}
                         className="rounded-full shadow-xl px-5 py-3.5 gap-3 text-base font-semibold h-auto"
@@ -206,7 +209,7 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                                 {cart.cartItemCount}
                             </span>
                         </div>
-                        <span>{t("order_modal.cart_heading", "Your order")}</span>
+                        <span>{t("business_page.order_modal.cart_heading", "Your order")}</span>
                         <span className="opacity-80">·</span>
                         <span>{formatCurrency(cart.cartTotal, business.currency || "EUR", i18n.language)}</span>
                     </Button>
