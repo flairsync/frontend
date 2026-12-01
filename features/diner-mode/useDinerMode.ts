@@ -190,6 +190,22 @@ export const usePlaceDineInOrder = (businessId: string) => {
         },
         onError: async (error: any, variables) => {
             const code = error.response?.data?.code;
+            // KAN-93 follow-up: the owner turned ordering off after this guest opened
+            // their cart. Refetching the business profile flips canOrder to false,
+            // which DinerMenuTab/DinerMyOrderTab already render as a view-only menu
+            // with an "ordering unavailable" note — the stale cart (which can never
+            // be submitted now) and the dead "Add to existing order" affordance must
+            // go with it, not linger on screen.
+            if (
+                code === 'business.ordering_disabled' ||
+                code === 'business.table_ordering_disabled' ||
+                code === 'business.takeaway_ordering_disabled'
+            ) {
+                clearCart();
+                queryClient.invalidateQueries({ queryKey: ["discovery_profile", businessId] });
+                toast.error(t('errors.ordering_disabled'));
+                return;
+            }
             // This exact submit was already applied server-side — the client just never
             // got the response (timeout, dropped connection) and retried with the same
             // id. Not a real failure: the order the guest meant to place exists, so
@@ -263,7 +279,9 @@ export const useSubmitFeedback = (businessId: string, orderId: string) => {
 };
 
 export const useAddItemsToOrder = (businessId: string, orderId: string) => {
+    const { t } = useTranslation('diner');
     const queryClient = useQueryClient();
+    const clearCart = useDinerModeStore((s) => s.clearCart);
     return useMutation({
         mutationFn: async (payload: AddItemsToOrderPayload) => {
             const res = await addItemsToOrderApiCall(businessId, orderId, payload);
@@ -274,6 +292,18 @@ export const useAddItemsToOrder = (businessId: string, orderId: string) => {
             queryClient.invalidateQueries({ queryKey: ["diner_active_order", businessId] });
         },
         onError: (error: any) => {
+            const code = error.response?.data?.code;
+            // KAN-93 follow-up: see usePlaceDineInOrder's identical branch above.
+            if (
+                code === 'business.ordering_disabled' ||
+                code === 'business.table_ordering_disabled' ||
+                code === 'business.takeaway_ordering_disabled'
+            ) {
+                clearCart();
+                queryClient.invalidateQueries({ queryKey: ["discovery_profile", businessId] });
+                toast.error(t('errors.ordering_disabled'));
+                return;
+            }
             const msg =
                 error.response?.data?.message ?? "Failed to add items. Please try again.";
             toast.error(msg);

@@ -181,6 +181,7 @@
   "errors": {
     "order_already_joined": "Alguien en esta mesa ya ha iniciado un pedido — te has unido a él.",
     "order_place_failed": "No se pudo realizar el pedido. Inténtalo de nuevo.",
+    "ordering_disabled": "Los pedidos en línea ya no están disponibles aquí.",
     "email_save_failed": "No se pudo guardar tu correo. Inténtalo de nuevo.",
     "feedback_submit_failed": "No se pudo enviar tu opinión. Inténtalo de nuevo.",
     "invalid_link": {

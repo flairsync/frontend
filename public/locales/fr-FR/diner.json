@@ -181,6 +181,7 @@
   "errors": {
     "order_already_joined": "Quelqu'un à cette table a déjà passé une commande — vous l'avez rejointe.",
     "order_place_failed": "Impossible de passer la commande. Veuillez réessayer.",
+    "ordering_disabled": "La commande en ligne n'est plus disponible ici.",
     "email_save_failed": "Impossible d'enregistrer votre email. Veuillez réessayer.",
     "feedback_submit_failed": "Impossible d'envoyer votre avis. Veuillez réessayer.",
     "invalid_link": {

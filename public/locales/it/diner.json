@@ -181,6 +181,7 @@
   "errors": {
     "order_already_joined": "Qualcuno a questo tavolo ha già avviato un ordine: ti sei unito a quello.",
     "order_place_failed": "Impossibile inviare l'ordine. Riprova.",
+    "ordering_disabled": "L'ordinazione online non è più disponibile qui.",
     "email_save_failed": "Impossibile salvare la tua email. Riprova.",
     "feedback_submit_failed": "Impossibile inviare il feedback. Riprova.",
     "invalid_link": {

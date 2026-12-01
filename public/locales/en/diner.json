@@ -181,6 +181,7 @@
   "errors": {
     "order_already_joined": "Someone at this table already started an order — you've joined it.",
     "order_place_failed": "Failed to place order. Please try again.",
+    "ordering_disabled": "Online ordering is no longer available here.",
     "email_save_failed": "Failed to save your email. Please try again.",
     "feedback_submit_failed": "Failed to submit feedback. Please try again.",
     "invalid_link": {

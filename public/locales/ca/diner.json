@@ -181,6 +181,7 @@
   "errors": {
     "order_already_joined": "Algú en aquesta taula ja ha iniciat una comanda — t'hi has unit.",
     "order_place_failed": "No s'ha pogut fer la comanda. Torna-ho a intentar.",
+    "ordering_disabled": "Les comandes en línia ja no estan disponibles aquí.",
     "email_save_failed": "No s'ha pogut desar el teu correu. Torna-ho a intentar.",
     "feedback_submit_failed": "No s'ha pogut enviar la teva opinió. Torna-ho a intentar.",
     "invalid_link": {
