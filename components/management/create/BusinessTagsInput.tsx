@@ -79,16 +79,16 @@ const BusinessTagsInput: React.FC<TagsDropdownProps> = ({ value, onChange, optio
             {placeholder || t("shared.tags_placeholder")}
           </Button>
         </PopoverTrigger>
-        {/* KAN-79: a height cap alone doesn't stop this from covering the wizard's Back/Next
-            row below it — those buttons are regular page content, not a viewport edge, so
-            Radix's own collision avoidance (which only reacts to viewport/scroll-ancestor
-            boundaries) never saw them. Passing the step-content container as an explicit
-            collisionBoundary makes Radix treat *its* bottom edge as the limit, so the popover
-            flips to open upward (avoidCollisions defaults to true) whenever there isn't room
-            above the row, instead of rendering over it. The height cap stays as a secondary
-            safeguard for genuine viewport collisions. */}
+        {/* KAN-79: flipping upward to avoid the wizard's Back/Next row ended up overlapping
+            the Business Name/Description fields above the trigger instead — same regression
+            as BusinessTypeSelect. Force side="bottom" (avoidCollisions off) so it always
+            opens below the trigger at the trigger's own width, matching that fix. The height
+            cap still bounds it against genuine viewport collisions. */}
         <PopoverContent
           align="start"
+          side="bottom"
+          avoidCollisions={false}
+          sideOffset={4}
           collisionBoundary={collisionBoundaryEl ?? undefined}
           collisionPadding={16}
           className="p-0 w-[var(--radix-popover-trigger-width)] max-h-[min(260px,var(--radix-popover-content-available-height))] overflow-hidden"
