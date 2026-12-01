@@ -35,7 +35,14 @@ const DinerLayout = ({ children }: { children: React.ReactNode }) => {
     const {
         cart, orderReadyId, setOrderReadyId, scannedTableId, setScannedTableId,
         guestOrderId, setGuestOrderId, dismissedOrderId, setDismissedOrderId,
+        ensureBusinessScope,
     } = useDinerModeStore();
+
+    // The persisted cart/dismissedOrderId (KAN-105) belong to a specific business —
+    // reset them if this tab's sessionStorage still holds another business's visit.
+    useEffect(() => {
+        ensureBusinessScope(businessId);
+    }, [businessId, ensureBusinessScope]);
 
     // Logged-in diners are looked up via their account; guests have no account,
     // so the order id they were handed at checkout time (held in a cookie) is
