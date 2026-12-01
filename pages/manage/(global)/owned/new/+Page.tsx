@@ -75,7 +75,12 @@ function getValidationSchema(t: (key: string) => string) {
         // Step 1: Info
         Yup.object({
             name: Yup.string().required(t('create_business_page.errors.name_required')),
-            description: Yup.string().required(t('create_business_page.errors.description_required')),
+            // Backend's CreateBusinessDto.description is optional (KAN-97) — the wizard
+            // required it anyway but never marked it with a '*' like Pricing/Tags, so it
+            // looked optional while blocking Next. Made optional here to match what the
+            // backend actually needs, rather than retrofit a required-field marker onto a
+            // field nothing downstream needs filled in.
+            description: Yup.string(),
             type: Yup.string().required(t('create_business_page.errors.type_required')),
             tableCount: Yup.number()
                 .integer(t('create_business_page.errors.table_count_integer'))

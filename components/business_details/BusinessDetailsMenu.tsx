@@ -52,7 +52,11 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
     const [selectedItem, setSelectedItem] = useState<BusinessMenuItem | null>(null);
     const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
 
-    const allowOrders = business.allowOrders;
+    // Only takeaway is ever offered from this public page (no scanned table —
+    // see BusinessDetailsOrderModal), so the "Add"/click-to-order affordance
+    // must respect allowTakeawayOrdering specifically, not just the master
+    // allowOrders switch (KAN-73/KAN-92's same bug, here on the public page).
+    const allowOrders = business.allowOrders && business.allowTakeawayOrdering;
     const categories = menu.getOrderedCategories();
 
     const filteredCategories = categories.map(cat => {

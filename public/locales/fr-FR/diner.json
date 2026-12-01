@@ -180,6 +180,9 @@
       "title": "Ce lien ne fonctionne pas",
       "description": "Le code QR ou le lien utilisé n'est plus valide. Veuillez demander de l'aide à un membre du personnel.",
       "home_link": "Aller à la page d'accueil"
+    },
+    "table_not_found": {
+      "description": "Cette table n'a pas été trouvée. Veuillez rescanner le code QR de la table ou demander de l'aide à un membre du personnel."
     }
   }
 }

@@ -67,6 +67,16 @@ export const fetchQrPreviewBlob = async (
     return response.data as Blob;
 };
 
+// Returns the exact tokenized URL encoded into the QR image (same qt token),
+// so a copy/open link shown next to the QR actually works instead of being
+// reconstructed client-side without the token (KAN-91).
+export const fetchQrTargetUrl = async (businessId: string, target: QrPreviewTarget): Promise<string> => {
+    const params = new URLSearchParams({ type: target.type });
+    if (target.type === "table") params.append("tableId", target.tableId);
+    const { url } = await unwrap<{ url: string }>(await flairapi.get(`${getQrUrl(businessId)}/url?${params.toString()}`));
+    return url;
+};
+
 export const fetchQrTablesPdfBlob = async (businessId: string, floorId?: string): Promise<Blob> => {
     const params = floorId ? `?floorId=${floorId}` : "";
     const response = await flairapi.get(`${getQrUrl(businessId)}/tables/pdf${params}`, {

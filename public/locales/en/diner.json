@@ -180,6 +180,9 @@
       "title": "This link doesn't work",
       "description": "The QR code or link you used isn't valid anymore. Please ask a member of staff for help.",
       "home_link": "Go to homepage"
+    },
+    "table_not_found": {
+      "description": "This table couldn't be found. Please rescan the table's QR code or ask a member of staff for help."
     }
   }
 }

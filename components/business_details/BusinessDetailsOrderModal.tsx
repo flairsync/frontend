@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { BusinessMenuItem } from "@/models/business/menu/BusinessMenuItem";
 import { DiscoveryBusinessProfile } from "@/models/discovery/DiscoveryBusinessProfile";
 import { useSubmitOrder } from "@/features/discovery/useDiscovery";
@@ -16,6 +15,7 @@ import { Loader2, MapPin, CheckCircle2 } from "lucide-react";
 import { getDistanceInMeters } from "@/lib/locationUtils";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 interface Props {
     open: boolean;
@@ -26,7 +26,10 @@ interface Props {
 
 export const BusinessDetailsOrderModal: React.FC<Props> = ({ open, onClose, item, business }) => {
     const { t } = useTranslation("feed");
-    const [orderType, setOrderType] = useState<"dine_in" | "takeaway">("dine_in");
+    // This modal is reached from the public business page, which has no scanned
+    // table — dine-in needs a table's QR token to prove physical presence (see
+    // DiscoveryController.assertTableAccessProven), which doesn't exist here, so
+    // only takeaway is ever offered from this entry point (KAN-73).
     const [quantity, setQuantity] = useState(1);
     const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
     const [locationError, setLocationError] = useState<string | null>(null);
@@ -39,8 +42,6 @@ export const BusinessDetailsOrderModal: React.FC<Props> = ({ open, onClose, item
         if (open) {
             setIsSuccess(false);
             setQuantity(1);
-            if (business?.allowTableOrdering) setOrderType("dine_in");
-            else if (business?.allowTakeawayOrdering) setOrderType("takeaway");
         }
     }, [open, business]);
 
@@ -94,7 +95,7 @@ export const BusinessDetailsOrderModal: React.FC<Props> = ({ open, onClose, item
 
         try {
             await submitOrder.mutateAsync({
-                type: orderType,
+                type: "takeaway",
                 items: [
                     {
                         menuItemId: item.id,
@@ -105,8 +106,13 @@ export const BusinessDetailsOrderModal: React.FC<Props> = ({ open, onClose, item
                 lng: location?.lng,
             });
             setIsSuccess(true);
-        } catch (error) {
-            console.error("Order submission error:", error);
+        } catch (error: any) {
+            // Guest never got any feedback here before — a failed submit just sat on
+            // the "Confirm Order" button with no explanation (silent 400/403s).
+            toast.error(
+                error.response?.data?.message ??
+                    t("business_page.order_modal.order_failed", "Failed to place order. Please try again."),
+            );
         }
     };
 
@@ -145,28 +151,6 @@ export const BusinessDetailsOrderModal: React.FC<Props> = ({ open, onClose, item
                 </DialogHeader>
 
                 <div className="grid gap-6 py-4">
-                    <div className="space-y-3">
-                        <Label>{t("business_page.order_modal.order_type_label", "Order Type")}</Label>
-                        <RadioGroup
-                            value={orderType}
-                            onValueChange={(val: any) => setOrderType(val)}
-                            className="flex gap-4"
-                        >
-                            {business?.allowTableOrdering && (
-                                <div className="flex items-center space-x-2">
-                                    <RadioGroupItem value="dine_in" id="dine_in" />
-                                    <Label htmlFor="dine_in" className="cursor-pointer">{t("business_page.order_modal.dine_in", "Dine-in")}</Label>
-                                </div>
-                            )}
-                            {business?.allowTakeawayOrdering && (
-                                <div className="flex items-center space-x-2">
-                                    <RadioGroupItem value="takeaway" id="takeaway" />
-                                    <Label htmlFor="takeaway" className="cursor-pointer">{t("business_page.order_modal.takeaway", "Takeaway")}</Label>
-                                </div>
-                            )}
-                        </RadioGroup>
-                    </div>
-
                     <div className="flex items-center justify-between">
                         <Label>{t("business_page.order_modal.quantity_label", "Quantity")}</Label>
                         <div className="flex items-center gap-3">

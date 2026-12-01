@@ -27,9 +27,13 @@ export default function DinerModeHeader({ profile, tableLabel, onExit }: DinerMo
                     <div className="min-w-0">
                         <p className="font-semibold text-sm truncate leading-tight">{profile.name}</p>
                         {tableLabel && (
+                            // tableLabel is already a full display label — either the
+                            // table's own name or the "Table {{number}}" fallback (see
+                            // +Layout.tsx) — so it's shown as-is, not wrapped in another
+                            // "Table ..." string (that duplicated to "Table Table 2", KAN-96).
                             <p className="text-xs text-muted-foreground flex items-center gap-1">
                                 <MapPin className="w-3 h-3 shrink-0" />
-                                <span className="truncate">{t('header.table_label', { table: tableLabel })}</span>
+                                <span className="truncate">{tableLabel}</span>
                             </p>
                         )}
                     </div>

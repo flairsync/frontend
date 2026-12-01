@@ -5,6 +5,15 @@ import { useSystemErrorStore } from "@/features/system-errors/SystemErrorStore";
 import { useSubscriptionStore } from "@/features/subscriptions/SubscriptionStore";
 import { saveSecureItem } from "@/misc/SecureStorage";
 
+declare module "axios" {
+  export interface AxiosRequestConfig {
+    // Opts a request out of the global "Access Denied" dialog on a 403 — for
+    // expected, self-explanatory guest-facing errors that already show their
+    // own friendly message (see the response interceptor below, KAN-93).
+    suppressPermissionDialog?: boolean;
+  }
+}
+
 // VITE_ vars are inlined at build time — see Dockerfile.prod, which passes this
 // through as a build ARG. Every features/*/service.ts imports this rather than
 // hardcoding the API host, so a single env var controls every environment.

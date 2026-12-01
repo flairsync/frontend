@@ -180,6 +180,9 @@
       "title": "Aquest enllaç no funciona",
       "description": "El codi QR o l'enllaç que has utilitzat ja no és vàlid. Demana ajuda a un membre del personal.",
       "home_link": "Anar a la pàgina principal"
+    },
+    "table_not_found": {
+      "description": "No s'ha trobat aquesta taula. Torna a escanejar el codi QR de la taula o demana ajuda a un membre del personal."
     }
   }
 }

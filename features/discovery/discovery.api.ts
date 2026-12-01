@@ -44,8 +44,12 @@ export const checkDiscoveryTableAvailabilityApiCall = async (
 export const submitReservationApiCall = (businessId: string, payload: Record<string, any>) =>
     flairapi.post(`${baseUrl}/businesses/${businessId}/reservations`, payload);
 
+// suppressPermissionDialog: these are expected, self-explanatory guest-facing
+// 403s (ordering disabled, table QR not scanned, too far away, etc.) with their
+// own friendly toast — not real permission errors, so they must not trip the
+// global "Access Denied" dialog (see flairapi.ts's response interceptor, KAN-93).
 export const submitOrderApiCall = (businessId: string, payload: Record<string, any>) =>
-    flairapi.post(`${baseUrl}/businesses/${businessId}/orders`, payload);
+    flairapi.post(`${baseUrl}/businesses/${businessId}/orders`, payload, { suppressPermissionDialog: true });
 
 // ─── My Reservations ─────────────────────────────────────────────────────────
 
@@ -176,12 +180,12 @@ export const addItemsToOrderApiCall = (
         }[];
     },
 ) =>
-    flairapi.post(`${baseUrl}/businesses/${businessId}/my-orders/${orderId}/items`, payload);
+    flairapi.post(`${baseUrl}/businesses/${businessId}/my-orders/${orderId}/items`, payload, { suppressPermissionDialog: true });
 
 export const setGuestOrderEmailApiCall = (businessId: string, orderId: string, email: string) =>
-    flairapi.post(`${baseUrl}/businesses/${businessId}/my-orders/${orderId}/email`, { email });
+    flairapi.post(`${baseUrl}/businesses/${businessId}/my-orders/${orderId}/email`, { email }, { suppressPermissionDialog: true });
 
 // ─── Misc ─────────────────────────────────────────────────────────────────────
 
 export const callWaiterApiCall = (businessId: string, payload: { tableId?: string; reservationId?: string }) =>
-    flairapi.post(`${baseUrl}/businesses/${businessId}/call-waiter`, payload);
+    flairapi.post(`${baseUrl}/businesses/${businessId}/call-waiter`, payload, { suppressPermissionDialog: true });

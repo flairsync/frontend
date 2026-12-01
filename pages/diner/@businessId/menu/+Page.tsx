@@ -47,5 +47,11 @@ export default function DinerMenuPage() {
         );
     }
 
-    return <DinerMenuTab menu={menu} canOrder={profile?.allowTableOrdering ?? false} currency={profile?.currency || 'EUR'} />;
+    // allowOrders is the master switch for all guest ordering (see
+    // DiscoveryController.createOrder) — allowTableOrdering only narrows it
+    // further, so checking it alone let the cart/add-sheet show even with
+    // ordering off entirely, only to fail at "Place order" (KAN-92).
+    const canOrder = (profile?.allowOrders && profile?.allowTableOrdering) ?? false;
+
+    return <DinerMenuTab menu={menu} canOrder={canOrder} currency={profile?.currency || 'EUR'} />;
 }

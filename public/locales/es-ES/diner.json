@@ -180,6 +180,9 @@
       "title": "Este enlace no funciona",
       "description": "El código QR o enlace que usaste ya no es válido. Pide ayuda a un miembro del personal.",
       "home_link": "Ir a la página principal"
+    },
+    "table_not_found": {
+      "description": "No se ha encontrado esta mesa. Vuelve a escanear el código QR de la mesa o pide ayuda a un miembro del personal."
     }
   }
 }
