@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 import { Button } from "@/components/ui/button";
@@ -58,6 +58,18 @@ const FloorPlanPage: React.FC = () => {
     } = useTables(businessId);
 
     const { stats } = useFloorStats(businessId);
+
+    // KAN-112: the Tables tab rendered `tables` in whatever order the API returned it
+    // (effectively creation order), not by table number. localeCompare's numeric mode sorts
+    // "10" after "9" (not after "1") and still works if a table's number is non-numeric
+    // (e.g. "A2").
+    const sortedTables = useMemo(
+        () =>
+            [...(tables ?? [])].sort((a: any, b: any) =>
+                String(a.number ?? "").localeCompare(String(b.number ?? ""), undefined, { numeric: true, sensitivity: "base" })
+            ),
+        [tables]
+    );
 
     const [floorModalOpen, setFloorModalOpen] = useState(false);
     const [tableModalOpen, setTableModalOpen] = useState(false);
@@ -353,7 +365,7 @@ const FloorPlanPage: React.FC = () => {
                                             />
                                         )
                                     ) : (
-                                        tables?.map((table: any) => (
+                                        sortedTables.map((table: any) => (
                                             <TableRow key={table.id}>
                                                 <TableCell>{table.number || "-"}</TableCell>
                                                 <TableCell className="font-medium">{table.name}</TableCell>
