@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 const BillingPage = () => {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
 
     const {
         userProfile
@@ -67,7 +67,7 @@ const BillingPage = () => {
                     <AlertTriangle className="h-5 w-5 mt-0.5 shrink-0 text-amber-500" />
                     <div className="flex-1 text-sm">
                         <span className="font-semibold">{t("billing_page.cancelled_label")}</span> {t("billing_page.cancelled_prefix")}{" "}
-                        <strong>{currentUserSubscription!.getEndDate("MMMM D, YYYY")}</strong>.
+                        <strong>{currentUserSubscription!.getEndDate(i18n.language)}</strong>.
                         {" "}{t("billing_page.cancelled_suffix")}
                     </div>
                     <Button
@@ -134,8 +134,8 @@ const BillingPage = () => {
                                 <p className="font-bold text-lg text-foreground">
                                     {currentUserSubscription?.isDefault ? t("billing_page.never") : (
                                         currentUserSubscription?.status === SubscriptionStatus.CANCELED
-                                            ? currentUserSubscription?.getEndDate() || t("billing_page.not_available")
-                                            : (currentUserSubscription?.getRenewalDate() || userProfile?.currentSubscription?.getRenewalDate() || t("billing_page.not_available"))
+                                            ? currentUserSubscription?.getEndDate(i18n.language) || t("billing_page.not_available")
+                                            : (currentUserSubscription?.getRenewalDate(i18n.language) || userProfile?.currentSubscription?.getRenewalDate(i18n.language) || t("billing_page.not_available"))
                                     )}
                                 </p>
                             </div>

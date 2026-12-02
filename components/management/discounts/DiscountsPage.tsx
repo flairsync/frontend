@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/lib/formatDate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NumberInput } from "@/components/ui/number-input";
@@ -35,7 +36,7 @@ function formatValue(discount: Discount): string {
 }
 
 const DiscountsPage: React.FC<Props> = ({ businessId }) => {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const { discounts, fetchingDiscounts, createDiscount, isCreatingDiscount, updateDiscount, removeDiscount } = useDiscounts(businessId);
 
     const [modalOpen, setModalOpen] = useState(false);
@@ -127,7 +128,7 @@ const DiscountsPage: React.FC<Props> = ({ businessId }) => {
                                         </TableCell>
                                         <TableCell>{formatValue(discount)}</TableCell>
                                         <TableCell>{discount.minOrderAmount ? `$${Number(discount.minOrderAmount).toFixed(2)}` : "—"}</TableCell>
-                                        <TableCell>{discount.expiresAt ? new Date(discount.expiresAt).toLocaleDateString() : "—"}</TableCell>
+                                        <TableCell>{discount.expiresAt ? formatDate(discount.expiresAt, i18n.language) : "—"}</TableCell>
                                         <TableCell>
                                             <Badge variant={discount.isActive ? "default" : "secondary"}>
                                                 {discount.isActive ? t("discounts_page.active") : t("discounts_page.inactive")}

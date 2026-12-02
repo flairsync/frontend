@@ -17,7 +17,7 @@ import { MyEmployment } from "@/models/business/MyEmployment";
 import { useTranslation } from "react-i18next";
 
 const ManagePage: React.FC = () => {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const { currentUserSubscription } = useSubscriptions();
     const { usage, isLoading: loadingUsage } = useUsage();
     const { myBusinesses, loadingMyBussinesses } = useMyBusinesses();
@@ -79,8 +79,8 @@ const ManagePage: React.FC = () => {
                                                 {currentUserSubscription.isDefault
                                                     ? t("manage_overview.never_renews")
                                                     : currentUserSubscription.status === SubscriptionStatus.ON_TRIAL
-                                                        ? t("manage_overview.trial_ends_on", { date: currentUserSubscription.getRenewalDate("MMM DD, YYYY") ?? "N/A" })
-                                                        : t("manage_overview.renews_on", { date: currentUserSubscription.getRenewalDate("MMM DD, YYYY") ?? "N/A" })}
+                                                        ? t("manage_overview.trial_ends_on", { date: currentUserSubscription.getRenewalDate(i18n.language) ?? "N/A" })
+                                                        : t("manage_overview.renews_on", { date: currentUserSubscription.getRenewalDate(i18n.language) ?? "N/A" })}
                                             </span>
                                         </div>
                                     </div>

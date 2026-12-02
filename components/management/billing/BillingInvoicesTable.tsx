@@ -60,23 +60,23 @@ const PLAN_CHANGEABLE_STATUSES: SubscriptionStatus[] = [
 ];
 
 function StatusBadge({ subscription }: { subscription: Subscription }) {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     switch (subscription.status) {
         case SubscriptionStatus.ACTIVE:
             return (
                 <Badge className="bg-green-100 text-green-700 border border-green-200 hover:bg-green-100">
-                    {t("billing_invoices_table.status.active", { date: subscription.getRenewalDate("MMMM D, YYYY") ?? t("billing_invoices_table.not_available") })}
+                    {t("billing_invoices_table.status.active", { date: subscription.getRenewalDate(i18n.language) ?? t("billing_invoices_table.not_available") })}
                 </Badge>
             );
         case SubscriptionStatus.ON_TRIAL:
         case SubscriptionStatus.TRIALING:
             return (
                 <Badge className="bg-blue-100 text-blue-700 border border-blue-200 hover:bg-blue-100">
-                    {t("billing_invoices_table.status.trial", { date: subscription.getRenewalDate("MMMM D, YYYY") ?? t("billing_invoices_table.not_available") })}
+                    {t("billing_invoices_table.status.trial", { date: subscription.getRenewalDate(i18n.language) ?? t("billing_invoices_table.not_available") })}
                 </Badge>
             );
         case SubscriptionStatus.CANCELED: {
-            const endsAt = subscription.getEndDate("MMMM D, YYYY");
+            const endsAt = subscription.getEndDate(i18n.language);
             return (
                 <Badge className="bg-amber-100 text-amber-700 border border-amber-200 hover:bg-amber-100">
                     {endsAt ? t("billing_invoices_table.status.canceled_with_access", { date: endsAt }) : t("billing_invoices_table.status.canceled")}
@@ -107,7 +107,7 @@ function StatusBadge({ subscription }: { subscription: Subscription }) {
 }
 
 export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscription[] }) {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const {
         syncSubscriptionAsync,
         cancelSubscription,
@@ -213,7 +213,7 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                                                     </span>
                                                 </TableCell>
                                                 <TableCell className="text-sm text-muted-foreground">
-                                                    {sub.getStartDate()}
+                                                    {sub.getStartDate(i18n.language)}
                                                 </TableCell>
                                                 <TableCell className="text-sm">
                                                     {sub.pack?.price} {sub.pack?.currency}
@@ -341,7 +341,7 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                                                     <TableCell colSpan={5} className="py-2 px-4">
                                                         <p className="text-amber-700 text-sm">
                                                             {t("billing_invoices_table.cancelled_banner_prefix")}{" "}
-                                                            <strong>{sub.getEndDate("MMMM D, YYYY")}</strong>.
+                                                            <strong>{sub.getEndDate(i18n.language)}</strong>.
                                                             {" "}{t("billing_invoices_table.cancelled_banner_suffix")}
                                                         </p>
                                                     </TableCell>
@@ -369,7 +369,7 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                         <AlertDialogDescription>
                             {t("billing_invoices_table.cancel_dialog.description_prefix")}{" "}
                             <strong>
-                                {cancelConfirmSub?.getRenewalDate("MMMM D, YYYY") ?? t("billing_invoices_table.cancel_dialog.end_of_billing_period")}
+                                {cancelConfirmSub?.getRenewalDate(i18n.language) ?? t("billing_invoices_table.cancel_dialog.end_of_billing_period")}
                             </strong>
                             . {t("billing_invoices_table.cancelled_banner_suffix")}
                         </AlertDialogDescription>

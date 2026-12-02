@@ -77,7 +77,7 @@ export function SubscriptionInvoicesSheet({
     onOpenChange,
     subscription,
 }: SubscriptionInvoicesSheetProps) {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const { invoices, loadingInvoices, downloadInvoice } =
         useSubscriptionInvoices(subscription?.id);
 
@@ -116,13 +116,13 @@ export function SubscriptionInvoicesSheet({
                                 <div>
                                     <p className="text-zinc-500 text-xs font-medium">{t("subscription_invoices_sheet.started")}</p>
                                     <p className="font-semibold text-zinc-900">
-                                        {subscription.getStartDate() || "—"}
+                                        {subscription.getStartDate(i18n.language) || "—"}
                                     </p>
                                 </div>
                                 <div>
                                     <p className="text-zinc-500 text-xs font-medium">{t("subscription_invoices_sheet.renews")}</p>
                                     <p className="font-semibold text-zinc-900">
-                                        {subscription.getRenewalDate() || "—"}
+                                        {subscription.getRenewalDate(i18n.language) || "—"}
                                     </p>
                                 </div>
                             </div>

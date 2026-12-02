@@ -10,6 +10,7 @@ import { useUsage } from "@/features/subscriptions/useUsage";
 import { useSubscriptionStore } from "@/features/subscriptions/SubscriptionStore";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/lib/formatDate";
 
 const ownedBusinesses: Business[] = [
 ];
@@ -24,7 +25,7 @@ const OwnedPage = () => {
     const { currentUserSubscription } = useSubscriptions();
     const { openUpgradeModal } = useSubscriptionStore();
 
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const canCreateBusiness = usage?.canCreateBusiness ?? (currentUserSubscription ? true : false);
     const isLimitReached = !canCreateBusiness;
 
@@ -72,20 +73,24 @@ const OwnedPage = () => {
                                 key={biz.id}
                                 className="hover:shadow-lg transition-all border border-border group overflow-hidden"
                             >
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <div className="flex items-center gap-3">
-                                        <Avatar className="h-10 w-10 border border-border shadow-sm">
+                                {/* KAN-115: name + date had no gap and could run together for a long
+                                    name; truncate the name and keep the date on its own line, pinned
+                                    to not wrap/shrink. KAN-111: toLocaleDateString() with no args gave
+                                    a different format than Overview/Billing — now the shared helper. */}
+                                <CardHeader className="flex flex-row items-start justify-between gap-3 pb-2">
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <Avatar className="h-10 w-10 border border-border shadow-sm shrink-0">
                                             <AvatarImage src={biz.logo} alt={biz.name} />
                                             <AvatarFallback className="bg-blue-50 text-blue-600 font-bold">
                                                 {biz.name.charAt(0).toUpperCase()}
                                             </AvatarFallback>
                                         </Avatar>
-                                        <CardTitle className="text-lg group-hover:text-primary transition-colors">
+                                        <CardTitle className="text-lg group-hover:text-primary transition-colors truncate">
                                             {biz.name}
                                         </CardTitle>
                                     </div>
-                                    <span className="text-xs text-muted-foreground font-medium">
-                                        {new Date(biz.createdAt).toLocaleDateString()}
+                                    <span className="text-xs text-muted-foreground font-medium whitespace-nowrap shrink-0">
+                                        {formatDate(biz.createdAt, i18n.language)}
                                     </span>
                                 </CardHeader>
 
@@ -102,15 +107,17 @@ const OwnedPage = () => {
                                             </p>
                                         </div>
 
-                                        <div className="pt-4 flex items-center justify-between border-t border-border">
+                                        {/* KAN-115: "View Dashboard" was wrapping onto two lines next to
+                                            Settings on narrower cards — keep both actions on one line. */}
+                                        <div className="pt-4 flex items-center justify-between gap-2 border-t border-border">
                                             <a
                                                 href={`/manage/${biz.id}/owner/home`}
-                                                className="inline-flex items-center text-primary text-sm font-semibold hover:text-primary/80 transition-colors gap-1 group/link"
+                                                className="inline-flex items-center whitespace-nowrap text-primary text-sm font-semibold hover:text-primary/80 transition-colors gap-1 group/link"
                                             >
                                                 {t("owned_page.view_dashboard")}
                                                 <span className="group-hover/link:translate-x-0.5 transition-transform">→</span>
                                             </a>
-                                            <div className="flex gap-2">
+                                            <div className="flex gap-2 shrink-0">
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"

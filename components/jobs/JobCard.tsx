@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Job, JOB_CATEGORY_LABELS, JOB_TYPE_LABELS } from "@/models/Job";
 import { cn } from "@/lib/utils";
+import { formatDate } from "@/lib/formatDate";
 
 interface JobCardProps {
   job: Job;
@@ -79,7 +80,7 @@ export function JobCard({ job }: JobCardProps) {
           {isClosingSoon && (
             <div className="flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 rounded-md px-2.5 py-1.5">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-              Closes on {new Date(job.closesAt!).toLocaleDateString()}
+              Closes on {formatDate(job.closesAt!)}
             </div>
           )}
         </CardContent>

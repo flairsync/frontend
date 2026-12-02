@@ -8,12 +8,13 @@ import { useJoinRequests } from "@/features/join-requests/useJoinRequests";
 import { JoinRequest } from "@/features/join-requests/join-requests";
 import { ApproveJoinRequestButton } from "@/components/management/organizations/ApproveJoinRequestButton";
 import type { TFunction } from "i18next";
+import { formatDate } from "@/lib/formatDate";
 
 const describeNode = (type: "BUSINESS" | "REGION" | "ORGANIZATION", t: TFunction) =>
     t(`requests_page.node_types.${type}`);
 
 const RequestRow: React.FC<{ request: JoinRequest; children?: React.ReactNode }> = ({ request, children }) => {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     return (
         <div className="flex items-center justify-between border border-border rounded-lg p-3 gap-3">
             <div className="min-w-0">
@@ -24,7 +25,7 @@ const RequestRow: React.FC<{ request: JoinRequest; children?: React.ReactNode }>
                 </p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                     {describeNode(request.childType, t)} {request.action === "UNLINK" ? t("requests_page.leaving") : t("requests_page.joining")}{" "}
-                    {describeNode(request.parentType, t)} · {new Date(request.createdAt).toLocaleDateString()}
+                    {describeNode(request.parentType, t)} · {formatDate(request.createdAt, i18n.language)}
                 </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">

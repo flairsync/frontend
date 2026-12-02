@@ -27,9 +27,10 @@ import { navigate } from "vike/client/router";
 import { useMyBusiness } from "@/features/business/useMyBusiness";
 import { useOwnershipTransfer } from "@/features/ownershipTransfer/useOwnershipTransfer";
 import { AxiosError } from "axios";
+import { formatDate } from "@/lib/formatDate";
 
 const OwnerDashboardPage = () => {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const { routeParams, tfa } = usePageContext();
     const businessId = routeParams.id as string;
     const tfaEnabled = tfa?.tfaEnabled ?? false;
@@ -151,13 +152,13 @@ const OwnerDashboardPage = () => {
                                 <>
                                     <span className="font-semibold">{t("danger_page.transfer_pending_label")}</span>{" "}
                                     {t("danger_page.transfer_pending_body")}{" "}
-                                    <strong>{activeTransfer.tokenExpiresAt.toLocaleDateString()}</strong> {t("danger_page.transfer_pending_suffix")}
+                                    <strong>{formatDate(activeTransfer.tokenExpiresAt, i18n.language)}</strong> {t("danger_page.transfer_pending_suffix")}
                                 </>
                             ) : (
                                 <>
                                     <span className="font-semibold">{t("danger_page.transfer_confirmed_label")}</span>{" "}
                                     {t("danger_page.transfer_confirmed_body")}{" "}
-                                    <strong>{activeTransfer.graceEndsAt?.toLocaleDateString()}</strong> {t("danger_page.transfer_confirmed_suffix")}
+                                    <strong>{formatDate(activeTransfer.graceEndsAt, i18n.language)}</strong> {t("danger_page.transfer_confirmed_suffix")}
                                 </>
                             )}
                         </div>

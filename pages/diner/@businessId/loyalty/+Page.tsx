@@ -9,11 +9,12 @@ import { useMyLoyaltyBalance, useMyLoyaltyHistory } from '@/features/loyalty/use
 import { useDiscoveryProfile } from '@/features/discovery/useDiscovery';
 import { LoyaltyCard } from '@/components/loyalty/LoyaltyCard';
 import { LoyaltyHistoryList } from '@/components/loyalty/LoyaltyHistoryList';
+import { formatDate } from '@/lib/formatDate';
 
 const HISTORY_LIMIT = 10;
 
 export default function DinerLoyaltyPage() {
-    const { t } = useTranslation('diner');
+    const { t, i18n } = useTranslation('diner');
     const pageContext = usePageContext();
     const businessId = pageContext.routeParams?.businessId as string;
     const isLoggedIn = !!pageContext.user;
@@ -80,7 +81,7 @@ export default function DinerLoyaltyPage() {
                 pointsSuffix={t('loyalty_page.points_suffix')}
                 memberSinceText={
                     balance.enrolledAt
-                        ? t('loyalty_page.enrolled_since', { date: new Date(balance.enrolledAt).toLocaleDateString() })
+                        ? t('loyalty_page.enrolled_since', { date: formatDate(balance.enrolledAt, i18n.language) })
                         : undefined
                 }
             />

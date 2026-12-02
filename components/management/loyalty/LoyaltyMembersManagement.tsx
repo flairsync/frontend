@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/lib/formatDate";
 import {
     Card,
     CardContent,
@@ -43,7 +44,7 @@ type LoyaltyMembersManagementProps = {
 };
 
 export function LoyaltyMembersManagement({ businessId, canUpdate }: LoyaltyMembersManagementProps) {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const [page, setPage] = useState(1);
     const [adjustingMember, setAdjustingMember] = useState<LoyaltyMember | null>(null);
     const [viewingHistoryMember, setViewingHistoryMember] = useState<LoyaltyMember | null>(null);
@@ -120,7 +121,7 @@ export function LoyaltyMembersManagement({ businessId, canUpdate }: LoyaltyMembe
                                             </TableCell>
                                             <TableCell>{member.email ?? "—"}</TableCell>
                                             <TableCell className="font-mono">{t("loyalty_management.members.points", { count: member.balance })}</TableCell>
-                                            <TableCell>{new Date(member.enrolledAt).toLocaleDateString()}</TableCell>
+                                            <TableCell>{formatDate(member.enrolledAt, i18n.language)}</TableCell>
                                             {hasActionsColumn && (
                                                 <TableCell className="text-right">
                                                     <Button

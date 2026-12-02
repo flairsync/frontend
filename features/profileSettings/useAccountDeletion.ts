@@ -5,6 +5,7 @@ import {
 } from "@/features/profile/service";
 import { navigate } from "vike/client/router";
 import { toast } from "sonner";
+import { formatDate } from "@/lib/formatDate";
 
 export const useAccountDeletion = () => {
   const queryClient = useQueryClient();
@@ -15,7 +16,7 @@ export const useAccountDeletion = () => {
     onSuccess() {
       const deletionDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
       toast.success(
-        `Your account is scheduled for deletion on ${deletionDate.toLocaleDateString()}. You can cancel this within 30 days by logging back in.`,
+        `Your account is scheduled for deletion on ${formatDate(deletionDate)}. You can cancel this within 30 days by logging back in.`,
         { duration: 8000 }
       );
       navigate("/login");

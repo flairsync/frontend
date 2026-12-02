@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/lib/formatDate";
 import {
     Dialog,
     DialogContent,
@@ -32,7 +33,7 @@ export const InviteBusinessDialog: React.FC<InviteBusinessDialogProps> = ({
     parentId,
     onLinked,
 }) => {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const { platformCountries, isCountriesLoading } = usePlatformCountries();
     const { sendJoinRequest, isSendingJoinRequest } = useJoinRequests();
 
@@ -139,7 +140,7 @@ export const InviteBusinessDialog: React.FC<InviteBusinessDialogProps> = ({
                                                 </div>
                                                 <p className="text-xs text-muted-foreground">
                                                     {[b.city, b.state].filter(Boolean).join(", ") || "—"} · {t("invite_business_dialog.added")}{" "}
-                                                    {new Date(b.createdAt).toLocaleDateString()}
+                                                    {formatDate(b.createdAt, i18n.language)}
                                                 </p>
                                                 {b.description && (
                                                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{b.description}</p>

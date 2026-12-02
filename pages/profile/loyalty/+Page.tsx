@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMyLoyaltyAccounts } from '@/features/loyalty/useLoyalty';
 import { LoyaltyCard } from '@/components/loyalty/LoyaltyCard';
+import { formatDate } from '@/lib/formatDate';
 
 const ProfileLoyaltyPage = () => {
     const { data: accounts, isLoading } = useMyLoyaltyAccounts();
@@ -43,7 +44,7 @@ const ProfileLoyaltyPage = () => {
                                 businessName={account.businessName}
                                 businessLogo={account.businessLogo}
                                 balance={account.balance}
-                                memberSinceText={`Member since ${new Date(account.enrolledAt).toLocaleDateString()}`}
+                                memberSinceText={`Member since ${formatDate(account.enrolledAt)}`}
                             />
                         </a>
                     ))

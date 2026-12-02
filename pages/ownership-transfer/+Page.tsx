@@ -13,6 +13,7 @@ import PublicFeedHeader from "@/components/feed/PublicFeedHeader";
 import WebsiteFooter from "@/components/shared/WebsiteFooter";
 import { useOwnershipTransferByToken } from "@/features/ownershipTransfer/useOwnershipTransfer";
 import { AxiosError } from "axios";
+import { formatDate } from "@/lib/formatDate";
 
 const OwnershipTransferPage: React.FC = () => {
   const { urlParsed } = usePageContext();
@@ -102,7 +103,7 @@ const OwnershipTransferPage: React.FC = () => {
       <StatusActionBlock
         icon={<Clock className="h-10 w-10 text-amber-500" />}
         title={`Ownership transfer of ${transfer.businessName} is pending`}
-        description={`Waiting on the invited new owner to confirm (expires ${transfer.tokenExpiresAt.toLocaleDateString()}).`}
+        description={`Waiting on the invited new owner to confirm (expires ${formatDate(transfer.tokenExpiresAt)}).`}
         actionLabel={cancellingOwnershipTransfer ? "Cancelling..." : "Cancel transfer"}
         onAction={() => cancelOwnershipTransfer()}
         actionDisabled={actionInProgress}
@@ -113,7 +114,7 @@ const OwnershipTransferPage: React.FC = () => {
       <StatusActionBlock
         icon={<Clock className="h-10 w-10 text-amber-500" />}
         title={`Ownership transfer of ${transfer.businessName} is confirmed`}
-        description={`It will complete automatically on ${transfer.graceEndsAt?.toLocaleDateString()} unless cancelled before then.`}
+        description={`It will complete automatically on ${formatDate(transfer.graceEndsAt)} unless cancelled before then.`}
         actionLabel={cancellingOwnershipTransfer ? "Cancelling..." : "Cancel transfer"}
         onAction={() => cancelOwnershipTransfer()}
         actionDisabled={actionInProgress}

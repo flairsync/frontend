@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/lib/formatDate";
 import {
     Card,
     CardContent,
@@ -328,7 +329,7 @@ type CardsTabProps = {
 };
 
 function CardsTab({ businessId, canUpdate }: CardsTabProps) {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const [page, setPage] = useState(1);
     const { nfcTags, pagination, fetchingNfcTags } = useNfcTags(businessId, { page });
 
@@ -393,7 +394,7 @@ function CardsTab({ businessId, canUpdate }: CardsTabProps) {
                                                 <TableCell>{getAssignedStaffName(t, tag)}</TableCell>
                                                 <TableCell>{getActionDisplay(t, tag)}</TableCell>
                                                 <TableCell className="text-muted-foreground">
-                                                    {tag.linkedAt ? tag.linkedAt.toLocaleDateString() : "—"}
+                                                    {tag.linkedAt ? formatDate(tag.linkedAt, i18n.language) : "—"}
                                                 </TableCell>
                                                 {hasActionsColumn && (
                                                     <TableCell className="text-right">
@@ -531,7 +532,7 @@ type RequestsTabProps = {
 };
 
 function RequestsTab({ businessId, canCreate }: RequestsTabProps) {
-    const { t } = useTranslation("management");
+    const { t, i18n } = useTranslation("management");
     const [page, setPage] = useState(1);
     const { nfcCardRequests, pagination, fetchingNfcCardRequests } = useNfcCardRequests(businessId, { page });
     const [requestModalOpen, setRequestModalOpen] = useState(false);
@@ -586,7 +587,7 @@ function RequestsTab({ businessId, canCreate }: RequestsTabProps) {
                                                         {t(`nfc_tags_management.requests_tab.status_labels.${req.status}`)}
                                                     </Badge>
                                                 </TableCell>
-                                                <TableCell className="text-muted-foreground">{req.createdAt.toLocaleDateString()}</TableCell>
+                                                <TableCell className="text-muted-foreground">{formatDate(req.createdAt, i18n.language)}</TableCell>
                                                 <TableCell className="text-muted-foreground">{req.resolutionNote || "—"}</TableCell>
                                             </TableRow>
                                         ))

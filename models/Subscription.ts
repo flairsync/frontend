@@ -1,5 +1,5 @@
-import dayjs from "dayjs";
 import { SubscriptionPack } from "./SubscriptionPack";
+import { formatDate } from "@/lib/formatDate";
 
 export enum SubscriptionStatus {
   PENDING = "pending",
@@ -115,27 +115,20 @@ export class Subscription {
     );
   }
 
-  getRenewalDate(format?: string) {
-    if (this.renewsAt) {
-      return dayjs(this.renewsAt).format(format ? format : "DD/MM/YYYY");
-    } else {
-      return null;
-    }
+  // KAN-111: these used to take a dayjs format string, and call sites each picked their own
+  // ("DD/MM/YYYY" by default, "MMM DD, YYYY" on Overview, "MMMM D, YYYY" on Billing) — the
+  // same renewal date rendered three different ways depending which screen you were on.
+  // Route through the one shared, locale-aware formatter instead; pass `locale` as
+  // `i18n.language` wherever it's available.
+  getRenewalDate(locale?: string) {
+    return this.renewsAt ? formatDate(this.renewsAt, locale) : null;
   }
-  getStartDate(format?: string) {
-    if (this.startedAt) {
-      return dayjs(this.startedAt).format(format ? format : "DD/MM/YYYY");
-    } else {
-      return null;
-    }
+  getStartDate(locale?: string) {
+    return this.startedAt ? formatDate(this.startedAt, locale) : null;
   }
 
-  getEndDate(format?: string) {
-    if (this.endsAt) {
-      return dayjs(this.endsAt).format(format ? format : "DD/MM/YYYY");
-    } else {
-      return null;
-    }
+  getEndDate(locale?: string) {
+    return this.endsAt ? formatDate(this.endsAt, locale) : null;
   }
 
 }
