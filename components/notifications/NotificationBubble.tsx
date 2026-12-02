@@ -28,7 +28,15 @@ const getIconForType = (type: NotificationPayload['type']) => {
     }
 };
 
-export const NotificationBubble = () => {
+type NotificationBubbleProps = {
+    // KAN-109: pages rendered with LandingHeader's `liveAuthCheck` can't rely on
+    // usePageContext().user (frozen at build time) to know whether to fetch — pass the
+    // caller's own live auth result here to override that check. Omit it anywhere
+    // pageContext.user is reliable (SSR per request), which is everywhere else.
+    hasUser?: boolean;
+};
+
+export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) => {
     // Initialize socket connection mapping to the user
     useNotificationSocket();
 
@@ -36,7 +44,7 @@ export const NotificationBubble = () => {
     // using useNotifications()'s default limit (e.g. the staff dashboard) — fetching our
     // own smaller page here would otherwise fire a second, near-duplicate request for the
     // same "recent notifications" data. Slice down to 5 client-side for display.
-    const { unreadCount, notifications: recentNotifications, markAsRead, markAllAsRead } = useNotifications();
+    const { unreadCount, notifications: recentNotifications, markAsRead, markAllAsRead } = useNotifications(20, 0, hasUser);
     const notifications = recentNotifications.slice(0, 5);
 
     const handleNavigateToHub = () => {

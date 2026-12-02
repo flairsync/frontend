@@ -206,7 +206,10 @@ const LandingHeader = ({ activeTag, showSectionNav = true, disableEntryAnimation
                     )}
                     {authResolved && user && (
                         <div className="flex items-center md:pl-2 md:border-l md:border-border/50">
-                            <HeaderProfileAvatar />
+                            {/* KAN-109: this page is prerendered, so pageContext.user is frozen —
+                                pass the live client-resolved `user` instead of letting
+                                NotificationBubble fall back to that stale value. */}
+                            <HeaderProfileAvatar hasUser={!!user} />
                         </div>
                     )}
                     {!(authResolved && user) && (

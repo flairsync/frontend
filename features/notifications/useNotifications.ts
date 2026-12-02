@@ -11,9 +11,15 @@ import {
 import { NotificationRecipient } from "./types";
 import { PaginatedData } from "../shared/api-response";
 
-export const useNotifications = (limit: number = 20, offset: number = 0) => {
+// `enabledOverride` lets a caller on a prerendered page (pageContext.user is frozen at
+// build time there, see LandingHeader's `liveAuthCheck`) supply its own live auth result
+// instead of relying on usePageContext().user — without it, this always fell back to that
+// check (KAN-109: the landing header's bell never fetched because of this, even though the
+// user actually was signed in).
+export const useNotifications = (limit: number = 20, offset: number = 0, enabledOverride?: boolean) => {
     const queryClient = useQueryClient();
     const { user } = usePageContext();
+    const enabled = enabledOverride ?? (user != null);
 
     const {
         data: notificationsData,
@@ -24,7 +30,7 @@ export const useNotifications = (limit: number = 20, offset: number = 0) => {
     } = useQuery<PaginatedData<NotificationRecipient>>({
         queryKey: ['notifications', limit, offset],
         queryFn: () => getNotificationsApiCall(limit, offset),
-        enabled: user != null,
+        enabled,
         placeholderData: keepPreviousData,
     });
 
@@ -36,7 +42,7 @@ export const useNotifications = (limit: number = 20, offset: number = 0) => {
     } = useQuery({
         queryKey: ['notifications', 'unread-count'],
         queryFn: getUnreadCountApiCall,
-        enabled: user != null,
+        enabled,
     });
 
     const {

@@ -299,10 +299,16 @@ const ProfileDropdownMenu = () => {
  * variant themselves — that's what left the owner/staff layouts showing a desktop
  * dropdown on phones.
  */
-const HeaderProfileAvatar = () => {
+type HeaderProfileAvatarProps = {
+    // See NotificationBubble's `hasUser` — forwarded through for callers on a
+    // prerendered page that already resolved auth client-side (KAN-109).
+    hasUser?: boolean;
+};
+
+const HeaderProfileAvatar = ({ hasUser }: HeaderProfileAvatarProps = {}) => {
     return (
         <div className="flex items-center gap-1">
-            <NotificationBubble />
+            <NotificationBubble hasUser={hasUser} />
             <div className="hidden md:flex">
                 <ProfileDropdownMenu />
             </div>
