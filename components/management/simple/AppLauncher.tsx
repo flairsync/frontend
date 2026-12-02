@@ -171,7 +171,8 @@ export function AppLauncher({ businessId, role }: Props) {
                 unchanged section headings reads as "the section is broken". */}
             {searchResults ? (
                 <section className="space-y-3">
-                    <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                    {/* KAN-122: announce the result count to screen readers as it changes. */}
+                    <h2 aria-live="polite" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                         {t("simple_mode.launcher.search_results", { count: searchResults.length })}
                     </h2>
                     {searchResults.length === 0 ? (

@@ -107,7 +107,15 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                         <Accordion type="multiple" defaultValue={[categories[0]?.id]} className="divide-y divide-border/50">
                             {filteredCategories.map((category) => (
                                 <AccordionItem key={category.id} value={category.id} className="border-none">
-                                    <AccordionTrigger className="flex items-center gap-4 px-8 py-6 hover:cursor-pointer hover:bg-muted/50 transition-all">
+                                    {/* KAN-122: Radix wraps this trigger in an h3, and its default accessible
+                                        name is its full text content — which included the "N items available"
+                                        line below the category name. aria-label overrides that to just the
+                                        name; the count stays visible/readable in place, just not folded into
+                                        the heading's name. */}
+                                    <AccordionTrigger
+                                        aria-label={category.name}
+                                        className="flex items-center gap-4 px-8 py-6 hover:cursor-pointer hover:bg-muted/50 transition-all"
+                                    >
                                         <div className="flex items-center gap-4 flex-1">
                                             <div className="p-3 bg-muted rounded-2xl text-muted-foreground transition-all duration-300">
                                                 {getCategoryIcon(category.name)}

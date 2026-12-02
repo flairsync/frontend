@@ -43,7 +43,11 @@ export default function Page() {
           liveAuthCheck
         />
       </ClientOnly>
-      <div
+      {/* KAN-122: no <main> landmark before this — screen reader/keyboard users had no way
+          to jump past the header+nav straight to content (the skip link in LayoutDefault
+          targets this id). */}
+      <main
+        id='main'
         className='pt-50 md:pt-20 gap-10 flex flex-col'
       >
         <div
@@ -85,7 +89,7 @@ export default function Page() {
           <LandingFaqSection />
         </div>
 
-      </div>
+      </main>
       <WebsiteFooter />
     </div>
   );

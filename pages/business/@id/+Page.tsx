@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion'
 import { usePageContext } from 'vike-react/usePageContext';
 import { withFallback } from 'vike-react-query';
@@ -45,10 +46,18 @@ const BusinessContent = withFallback(
 
         const { profile, menu } = data;
 
+        // KAN-122: there's no +title.js here because the profile is only fetched client-side
+        // (no +data.ts hook) — see pages/manage/@id/owner/+title.js for why a blocking
+        // server-side fetch just for a <title> isn't worth the navigation-hang risk. Every
+        // business page shared the generic root "FlairSync" title until JS set this.
+        useEffect(() => {
+            if (profile?.name) document.title = `${profile.name} | FlairSync`;
+        }, [profile?.name]);
+
         return (
             <>
                 <BusinessDetailsSectionNav hasMenu={!!menu} hasReservations={profile.allowReservations} />
-                <main className="pt-10 pb-20">
+                <main id="main" className="pt-10 pb-20">
                     <motion.div
                         variants={container}
                         initial="hidden"
@@ -111,7 +120,7 @@ const BusinessContent = withFallback(
     },
     // Loading fallback — skeleton layout
     () => (
-        <main className="pt-24 pb-20">
+        <main id="main" className="pt-24 pb-20">
             <div className="max-w-6xl mx-auto px-6 space-y-12">
                 <Skeleton className="h-[400px] w-full rounded-[2.5rem]" />
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -127,7 +136,7 @@ const BusinessContent = withFallback(
     ({ retry }) => {
         const { t } = useTranslation("feed");
         return (
-            <main className="pt-24 pb-20 flex items-center justify-center min-h-[60vh]">
+            <main id="main" className="pt-24 pb-20 flex items-center justify-center min-h-[60vh]">
                 <div className="max-w-md w-full px-6">
                     <Alert variant="destructive" className="rounded-3xl p-6">
                         <AlertCircle className="h-6 w-6" />

@@ -14,9 +14,10 @@ const IntegrationSection = () => {
                 <div className="w-full bg-primary rounded-3xl p-6 sm:p-10 md:p-16 flex flex-col lg:flex-row items-center justify-between relative overflow-hidden shadow-2xl">
                     {/* Left Section */}
                     <div className="flex-1 max-w-lg z-10 text-center lg:text-left mb-10 lg:mb-0">
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 md:mb-6 leading-tight">
+                        {/* KAN-122: was an h1 — the page has one real h1 (LandingHero). */}
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 md:mb-6 leading-tight">
                             {t("landing_page.integration.title")}
-                        </h1>
+                        </h2>
                         <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 md:mb-10">
                             {t("landing_page.integration.subtitle")}
                         </p>

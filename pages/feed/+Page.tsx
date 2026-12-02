@@ -69,7 +69,9 @@ const BusinessGrid = withFallback(
                         <div className="p-2 bg-primary/10 rounded-xl text-primary">
                             <LayoutGrid size={20} />
                         </div>
-                        <span className="text-sm font-semibold text-foreground/70">
+                        {/* KAN-122: announce the result count to screen readers as it changes
+                            (filtering/paging), not just visually. */}
+                        <span aria-live="polite" className="text-sm font-semibold text-foreground/70">
                             <Trans i18nKey="public_feed.resultsFound" count={totalResults} t={t}>
                                 Found <span className="text-foreground font-bold text-lg">{totalResults}</span> results
                             </Trans>
@@ -287,7 +289,7 @@ const FeedPage = () => {
         <div className="min-h-screen bg-background">
             <PublicFeedHeader />
 
-            <main className="pt-20 pb-20 space-y-12">
+            <main id="main" className="pt-20 pb-20 space-y-12">
                 <div className="relative">
                     <PublicFeedSearchHero
                         searchQuery={searchInput}

@@ -241,9 +241,10 @@ const ProblemSolutionSection = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="landing_prob_sol_section">
                 {/* Top Section */}
                 <div className="mb-10 md:mb-16">
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-[1.3]" id="prob_solution_title">
+                    {/* KAN-122: was an h1 — the page has one real h1 (LandingHero). */}
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-[1.3]" id="prob_solution_title">
                         {t("landing_page.problemSolution.title")}
-                    </h1>
+                    </h2>
                     <p className="text-base sm:text-lg text-muted-foreground max-w-3xl" id="prob_solution_subtitle">
                         {t("landing_page.problemSolution.subtitle")}
                     </p>

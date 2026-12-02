@@ -92,7 +92,8 @@
       "aria_label_unread_one": "Notifications, {{count}} non lue",
       "aria_label_unread_other": "Notifications, {{count}} non lues",
       "aria_label_empty": "Notifications"
-    }
+    },
+    "skip_to_content": "Passer au contenu"
   },
   "errors": {
     "404": {

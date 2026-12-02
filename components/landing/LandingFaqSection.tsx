@@ -24,9 +24,11 @@ const LandingFaqSection = () => {
                     <span className="text-base font-medium text-primary mb-2 block">
                         <span role="img" aria-label="fire" className="mr-2">🔥</span>FAQ
                     </span>
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+                    {/* KAN-122: was an h1 — the page has one real h1 (LandingHero); every
+                        other section heading is an h2. */}
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
                         {t('landing_page.faq.title')}
-                    </h1>
+                    </h2>
                     <p className="text-base sm:text-lg text-muted-foreground mb-6 md:mb-8 leading-relaxed">
                         {t('landing_page.faq.subtitle')}
                     </p>

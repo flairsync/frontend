@@ -124,13 +124,14 @@ const LandingPricingSection = () => {
                         {pack.name}
                     </CardTitle>
                     <div className="flex items-baseline gap-1">
-                        <h2 className={cn("text-4xl font-extrabold", isHighlighted ? 'text-white' : 'text-foreground')}>
+                        {/* KAN-122: a price amount isn't document structure — was an h2. */}
+                        <p className={cn("text-4xl font-extrabold", isHighlighted ? 'text-white' : 'text-foreground')}>
                             {/* Decision (2026-11-19): follow the in-app Plans page's pricing story
                                 (DB-driven included/extra businesses), not a flat "/ business" rate
                                 that doesn't match how packs with includedBusinesses > 1 actually
                                 bill — this used to claim "{{price}} / business / {{period}}". */}
                             {isFree ? t('landing_page.pricing.free_price') : t('landing_page.pricing.price_per_period', { price: pack.getFormattedPrice(i18n.language), period: periodSuffix })}
-                        </h2>
+                        </p>
                     </div>
                     {!isFree && (
                         <p className={cn("text-xs font-medium mt-1", isHighlighted ? "text-white" : "text-muted-foreground")}>
@@ -214,9 +215,10 @@ const LandingPricingSection = () => {
     return (
         <div className="bg-muted/50 font-sans text-foreground flex flex-col items-center justify-center px-4 sm:px-8 py-16 sm:py-20">
             <div className="text-center mb-10">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2" id='landing_pricing_title'>
+                {/* KAN-122: was an h1 — the page has one real h1 (LandingHero). */}
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2" id='landing_pricing_title'>
                     {t('landing_page.pricing.title')}
-                </h1>
+                </h2>
             </div>
 
             {/* Toggle Buttons */}

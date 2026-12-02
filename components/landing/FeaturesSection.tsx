@@ -54,9 +54,10 @@ const FeaturesSection = () => {
 
                     {/* Text Section */}
                     <div className="flex-1 text-center md:text-left">
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground leading-[1.2] mb-6">
+                        {/* KAN-122: was an h1 — the page has one real h1 (LandingHero). */}
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground leading-[1.2] mb-6">
                             {t("landing_page.features.globalTitle")}
-                        </h1>
+                        </h2>
                         <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
                             {t("landing_page.features.globalSubtitle")}
                         </p>
