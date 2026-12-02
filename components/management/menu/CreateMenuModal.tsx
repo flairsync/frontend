@@ -127,14 +127,24 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                 <div className="space-y-4 mt-2">
                     {/* Name */}
                     <div>
-                        <Label>{t('menu_management.modal.name')}</Label>
-                        <Input value={name} onChange={e => setName(e.target.value)} placeholder={t('menu_management.modal.name')} />
+                        <Label htmlFor="menu-name">
+                            {t('menu_management.modal.name')}
+                            <span aria-hidden="true" className="text-destructive ml-0.5">*</span>
+                        </Label>
+                        <Input
+                            id="menu-name"
+                            required
+                            aria-required="true"
+                            value={name}
+                            onChange={e => setName(e.target.value)}
+                            placeholder={t('menu_management.modal.name')}
+                        />
                     </div>
 
                     {/* Description */}
                     <div>
-                        <Label>{t('menu_management.modal.description')}</Label>
-                        <Input value={description} onChange={e => setDescription(e.target.value)} placeholder={t('menu_management.modal.description')} />
+                        <Label htmlFor="menu-description">{t('menu_management.modal.description')}</Label>
+                        <Input id="menu-description" value={description} onChange={e => setDescription(e.target.value)} placeholder={t('menu_management.modal.description')} />
                     </div>
 
                     {/* Icon */}
@@ -172,7 +182,7 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                     {/* Active Dates */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <Label>
+                            <Label htmlFor="menu-start-date">
                                 {t('menu_management.modal.start_date')}
                                 <Tooltip>
                                     <TooltipTrigger asChild>
@@ -183,11 +193,11 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                                     </TooltipContent>
                                 </Tooltip>
                             </Label>
-                            <Input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="mt-1" />
+                            <Input id="menu-start-date" type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="mt-1" />
                         </div>
 
                         <div>
-                            <Label>
+                            <Label htmlFor="menu-end-date">
                                 {t('menu_management.modal.end_date')}
                                 <Tooltip>
                                     <TooltipTrigger asChild>
@@ -198,14 +208,14 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                                     </TooltipContent>
                                 </Tooltip>
                             </Label>
-                            <Input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="mt-1" />
+                            <Input id="menu-end-date" type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="mt-1" />
                         </div>
                     </div>
 
                     {/* Active Times */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <Label>
+                            <Label htmlFor="menu-start-time">
                                 {t('menu_management.modal.start_time')}
                                 <Tooltip>
                                     <TooltipTrigger asChild>
@@ -216,11 +226,11 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                                     </TooltipContent>
                                 </Tooltip>
                             </Label>
-                            <Input type="time" value={startTime} onChange={e => setStartTime(e.target.value)} className="mt-1" />
+                            <Input id="menu-start-time" type="time" value={startTime} onChange={e => setStartTime(e.target.value)} className="mt-1" />
                         </div>
 
                         <div>
-                            <Label>
+                            <Label htmlFor="menu-end-time">
                                 {t('menu_management.modal.end_time')}
                                 <Tooltip>
                                     <TooltipTrigger asChild>
@@ -231,7 +241,7 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                                     </TooltipContent>
                                 </Tooltip>
                             </Label>
-                            <Input type="time" value={endTime} onChange={e => setEndTime(e.target.value)} className="mt-1" />
+                            <Input id="menu-end-time" type="time" value={endTime} onChange={e => setEndTime(e.target.value)} className="mt-1" />
                         </div>
                     </div>
 

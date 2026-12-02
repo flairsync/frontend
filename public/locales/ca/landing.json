@@ -27,7 +27,8 @@
     },
     "newsletter": {
       "title": "Subscriu-te al nostre butlletí",
-      "placeholder": "Introdueix el teu correu"
+      "placeholder": "Introdueix el teu correu",
+      "email_aria_label": "Adreça de correu electrònic"
     },
     "rights": "Tots els drets reservats.",
     "contact_address_line1": "Andorra la Vella, AD500, Andorra"

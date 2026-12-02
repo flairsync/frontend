@@ -67,7 +67,8 @@
         "coffee_drinks": "Café & Boissons",
         "food": "Nourriture"
       },
-      "add_button": "Ajouter"
+      "add_button": "Ajouter",
+      "search_aria_label": "Rechercher dans le menu"
     },
     "timing": {
       "section_title": "Horaires d'ouverture",

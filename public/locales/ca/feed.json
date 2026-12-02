@@ -67,7 +67,8 @@
         "coffee_drinks": "Cafè i Begudes",
         "food": "Menjar"
       },
-      "add_button": "Afegir"
+      "add_button": "Afegir",
+      "search_aria_label": "Cercar al menú"
     },
     "timing": {
       "section_title": "Horari d'obertura",

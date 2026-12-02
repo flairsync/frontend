@@ -93,6 +93,7 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
                     <Input
                         placeholder={t("shared.actions.search_placeholder", "Search...")}
+                        aria-label={t("business_page.menu.search_aria_label", "Search menu")}
                         className="pl-10 h-11 rounded-xl bg-card border-border/50 focus:ring-primary/20"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}

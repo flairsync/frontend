@@ -63,6 +63,7 @@ const PublicFeedSearchHero = ({
                                     }}
                                     className="w-full px-4 py-3 bg-transparent border-none focus:outline-none focus:ring-0 text-foreground placeholder:text-muted-foreground transition-all"
                                     placeholder={t("public_feed.searchHero.searchPlaceholder")}
+                                    aria-label={t("public_feed.searchHero.searchPlaceholder")}
                                 />
                             </div>
                             <button

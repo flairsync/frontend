@@ -67,7 +67,8 @@
         "coffee_drinks": "Coffee & Drinks",
         "food": "Food"
       },
-      "add_button": "Add"
+      "add_button": "Add",
+      "search_aria_label": "Search menu"
     },
     "timing": {
       "section_title": "Opening Hours",

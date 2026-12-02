@@ -119,6 +119,7 @@ const WebsiteFooter = () => {
                                 <Input
                                     type="email"
                                     placeholder={t("footer.newsletter.placeholder", { defaultValue: "Enter your email" })}
+                                    aria-label={t("footer.newsletter.email_aria_label", { defaultValue: "Email address" })}
                                     className="h-11 border-input focus-visible:ring-0 focus-visible:border-primary"
                                     required
                                 />

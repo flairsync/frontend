@@ -312,10 +312,12 @@ const BusinessSettingsPage = () => {
                     <div className="divide-y divide-border">
                         <div className="flex items-center justify-between py-3 rounded-sm transition-colors hover:bg-muted/50">
                             <div className="space-y-0.5">
-                                <Label>{t("settings_page.reservations_orders.enable_reservations.label")}</Label>
-                                <p className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.enable_reservations.desc")}</p>
+                                <Label id="enable-reservations-label">{t("settings_page.reservations_orders.enable_reservations.label")}</Label>
+                                <p id="enable-reservations-desc" className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.enable_reservations.desc")}</p>
                             </div>
                             <Switch
+                                aria-labelledby="enable-reservations-label"
+                                aria-describedby="enable-reservations-desc"
                                 checked={resSettings.allowReservations}
                                 onCheckedChange={(val) => setRes("allowReservations", val)}
                                 disabled={updatingMyBusiness}
@@ -460,10 +462,12 @@ const BusinessSettingsPage = () => {
                     <div className="divide-y divide-border">
                         <div className="flex items-center justify-between py-3 rounded-sm transition-colors hover:bg-muted/50">
                             <div className="space-y-0.5">
-                                <Label>{t("settings_page.reservations_orders.enable_ordering.label")}</Label>
-                                <p className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.enable_ordering.desc")}</p>
+                                <Label id="enable-ordering-label">{t("settings_page.reservations_orders.enable_ordering.label")}</Label>
+                                <p id="enable-ordering-desc" className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.enable_ordering.desc")}</p>
                             </div>
                             <Switch
+                                aria-labelledby="enable-ordering-label"
+                                aria-describedby="enable-ordering-desc"
                                 checked={resSettings.allowOrders}
                                 onCheckedChange={(val) => setRes("allowOrders", val)}
                                 disabled={updatingMyBusiness}
