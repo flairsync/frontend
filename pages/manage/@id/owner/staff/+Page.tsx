@@ -70,7 +70,9 @@ const OwnerStaffManagementPage: React.FC = () => {
     }, [activeTab, isInitialized]);
 
     return (
-        <div className="space-y-6">
+        // pb-24: clears the fixed bottom-left Page Tour button (KAN-113) so it never
+        // overlaps this page's own bottom content/actions.
+        <div className="space-y-6 pb-24">
             <h1 className="text-3xl font-bold tracking-tight">{t("staff_management_page.heading")}</h1>
 
             <Separator />

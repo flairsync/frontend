@@ -226,7 +226,10 @@ const BusinessSettingsPage = () => {
     useParamFromAction("section", openSection)
 
     return (
-        <div className="space-y-6">
+        // pb-24: clears the fixed bottom-left Page Tour button (KAN-113) — without it, expanding
+        // a section near the end of the accordion (e.g. Reservations & Orders) puts that
+        // section's own Save button right under the floating tour button.
+        <div className="space-y-6 pb-24">
         <div className="flex items-center gap-3">
             <h1 className="text-3xl font-bold">{t("settings_page.title")}</h1>
             <AuditLogHint

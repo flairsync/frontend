@@ -98,7 +98,9 @@ export default function OwnerManageSchedulesPage() {
     }, [activeTab, isInitialized]);
 
     return (
-        <div className="space-y-6">
+        // pb-24: clears the fixed bottom-left Page Tour button (KAN-113) so it never
+        // overlaps this page's own bottom content/actions.
+        <div className="space-y-6 pb-24">
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold tracking-tight">{t("schedule_page.title")}</h1>
             </div>
