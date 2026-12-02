@@ -236,8 +236,11 @@ const MenusPage: React.FC = () => {
                         {/* Create Menu Card */}
                         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                             <Card
+                                role="button"
+                                tabIndex={0}
+                                aria-label={t('menu_management.list.create_new_menu_card')}
                                 className={cn(
-                                    "flex flex-col items-center justify-center cursor-pointer p-6 border-dashed border-2 transition rounded-xl",
+                                    "flex flex-col items-center justify-center cursor-pointer p-6 border-dashed border-2 transition rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                                     canCreateMenu
                                         ? "border-border hover:bg-muted"
                                         : "border-border opacity-60 bg-muted cursor-not-allowed"
@@ -247,6 +250,16 @@ const MenusPage: React.FC = () => {
                                         setCreateModal(true);
                                     } else {
                                         openUpgradeModal(`The business plan allows up to ${plan?.allowed.menus ?? 0} menus. The owner needs to upgrade to add more.`);
+                                    }
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        if (canCreateMenu) {
+                                            setCreateModal(true);
+                                        } else {
+                                            openUpgradeModal(`The business plan allows up to ${plan?.allowed.menus ?? 0} menus. The owner needs to upgrade to add more.`);
+                                        }
                                     }
                                 }}
                             >

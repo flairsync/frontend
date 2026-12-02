@@ -175,8 +175,17 @@ const ManagePage: React.FC = () => {
                                         transition={{ duration: 0.2 }}
                                     >
                                         <Card
-                                            className="cursor-pointer hover:shadow-md transition-all border-border/80 bg-card group flex flex-col"
+                                            role="button"
+                                            tabIndex={0}
+                                            aria-label={biz.name}
+                                            className="cursor-pointer hover:shadow-md transition-all border-border/80 bg-card group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                             onClick={() => (window.location.href = `/manage/${biz.id}/owner/home`)}
+                                            onKeyDown={(e) => {
+                                                if (e.key === "Enter" || e.key === " ") {
+                                                    e.preventDefault();
+                                                    window.location.href = `/manage/${biz.id}/owner/home`;
+                                                }
+                                            }}
                                         >
                                             <CardContent className="p-6">
                                                 <div className="flex items-center justify-between mb-4">
@@ -233,8 +242,17 @@ const ManagePage: React.FC = () => {
                                         transition={{ duration: 0.2 }}
                                     >
                                         <Card
-                                            className="cursor-pointer hover:shadow-md transition-all border-border/80 bg-card group"
+                                            role="button"
+                                            tabIndex={0}
+                                            aria-label={emp.business.name}
+                                            className="cursor-pointer hover:shadow-md transition-all border-border/80 bg-card group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                             onClick={() => (window.location.href = `/manage/${emp.business.id}/staff/dashboard`)}
+                                            onKeyDown={(e) => {
+                                                if (e.key === "Enter" || e.key === " ") {
+                                                    e.preventDefault();
+                                                    window.location.href = `/manage/${emp.business.id}/staff/dashboard`;
+                                                }
+                                            }}
                                         >
                                             <CardContent className="flex items-center justify-between p-6">
                                                 <div className="flex items-center gap-4">
