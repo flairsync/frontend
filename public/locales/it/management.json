@@ -3616,13 +3616,15 @@
     "title": "Abbonamenti",
     "not_available": "N/D",
     "status": {
-      "active": "Attivo — si rinnova il {{date}}",
-      "trial": "Prova — termina il {{date}}",
-      "canceled_with_access": "Annullato — accesso fino al {{date}}",
+      "active": "Attivo",
+      "trial": "Prova",
       "canceled": "Annullato",
       "payment_failed": "Pagamento non riuscito",
       "activating": "Attivazione in corso…",
-      "expired": "Scaduto"
+      "expired": "Scaduto",
+      "active_detail": "Si rinnova il {{date}}",
+      "trial_detail": "Termina il {{date}}",
+      "canceled_with_access_detail": "Accesso fino al {{date}}"
     },
     "col_plan": "Piano",
     "col_started": "Iniziato",

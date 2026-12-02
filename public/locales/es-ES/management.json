@@ -3543,13 +3543,15 @@
     "title": "Suscripciones",
     "not_available": "N/D",
     "status": {
-      "active": "Activa — se renueva el {{date}}",
-      "trial": "Prueba — termina el {{date}}",
-      "canceled_with_access": "Cancelada — acceso hasta el {{date}}",
+      "active": "Activa",
+      "trial": "Prueba",
       "canceled": "Cancelada",
       "payment_failed": "Pago fallido",
       "activating": "Activando…",
-      "expired": "Expirada"
+      "expired": "Expirada",
+      "active_detail": "Se renueva el {{date}}",
+      "trial_detail": "Termina el {{date}}",
+      "canceled_with_access_detail": "Acceso hasta el {{date}}"
     },
     "col_plan": "Plan",
     "col_started": "Iniciada",

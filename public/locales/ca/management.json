@@ -3543,13 +3543,15 @@
     "title": "Subscripcions",
     "not_available": "N/D",
     "status": {
-      "active": "Activa — es renova el {{date}}",
-      "trial": "Prova — acaba el {{date}}",
-      "canceled_with_access": "Cancel·lada — accés fins al {{date}}",
+      "active": "Activa",
+      "trial": "Prova",
       "canceled": "Cancel·lada",
       "payment_failed": "Pagament fallit",
       "activating": "Activant…",
-      "expired": "Expirada"
+      "expired": "Expirada",
+      "active_detail": "Es renova el {{date}}",
+      "trial_detail": "Acaba el {{date}}",
+      "canceled_with_access_detail": "Accés fins al {{date}}"
     },
     "col_plan": "Pla",
     "col_started": "Iniciada",

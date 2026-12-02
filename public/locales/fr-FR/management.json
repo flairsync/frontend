@@ -3543,13 +3543,15 @@
     "title": "Abonnements",
     "not_available": "N/D",
     "status": {
-      "active": "Actif — renouvellement le {{date}}",
-      "trial": "Essai — se termine le {{date}}",
-      "canceled_with_access": "Annulé — accès jusqu'au {{date}}",
+      "active": "Actif",
+      "trial": "Essai",
       "canceled": "Annulé",
       "payment_failed": "Échec du paiement",
       "activating": "Activation…",
-      "expired": "Expiré"
+      "expired": "Expiré",
+      "active_detail": "Renouvellement le {{date}}",
+      "trial_detail": "Se termine le {{date}}",
+      "canceled_with_access_detail": "Accès jusqu'au {{date}}"
     },
     "col_plan": "Formule",
     "col_started": "Débuté le",

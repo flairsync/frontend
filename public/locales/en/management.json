@@ -3616,13 +3616,15 @@
     "title": "Subscriptions",
     "not_available": "N/A",
     "status": {
-      "active": "Active — renews {{date}}",
-      "trial": "Trial — ends {{date}}",
-      "canceled_with_access": "Cancelled — access until {{date}}",
+      "active": "Active",
+      "trial": "Trial",
       "canceled": "Cancelled",
       "payment_failed": "Payment failed",
       "activating": "Activating…",
-      "expired": "Expired"
+      "expired": "Expired",
+      "active_detail": "Renews {{date}}",
+      "trial_detail": "Ends {{date}}",
+      "canceled_with_access_detail": "Access until {{date}}"
     },
     "col_plan": "Plan",
     "col_started": "Started",

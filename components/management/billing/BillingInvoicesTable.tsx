@@ -59,50 +59,68 @@ const PLAN_CHANGEABLE_STATUSES: SubscriptionStatus[] = [
     SubscriptionStatus.TRIALING,
 ];
 
+// KAN-116: the pill used to carry the date inline ("Active — renews July 12, 2027"),
+// which wrapped onto up to 5 lines at 935px. Keep the pill itself to one short,
+// non-wrapping word and put the date in muted text underneath instead.
 function StatusBadge({ subscription }: { subscription: Subscription }) {
     const { t, i18n } = useTranslation("management");
+
+    const withDetail = (badge: React.ReactNode, detail?: string | null) => (
+        <div className="flex flex-col gap-0.5">
+            {badge}
+            {detail && <span className="text-xs text-muted-foreground whitespace-nowrap">{detail}</span>}
+        </div>
+    );
+
     switch (subscription.status) {
-        case SubscriptionStatus.ACTIVE:
-            return (
-                <Badge className="bg-green-100 text-green-700 border border-green-200 hover:bg-green-100">
-                    {t("billing_invoices_table.status.active", { date: subscription.getRenewalDate(i18n.language) ?? t("billing_invoices_table.not_available") })}
-                </Badge>
+        case SubscriptionStatus.ACTIVE: {
+            const renewsAt = subscription.getRenewalDate(i18n.language);
+            return withDetail(
+                <Badge className="bg-green-100 text-green-700 border border-green-200 hover:bg-green-100 whitespace-nowrap">
+                    {t("billing_invoices_table.status.active")}
+                </Badge>,
+                renewsAt ? t("billing_invoices_table.status.active_detail", { date: renewsAt }) : null
             );
+        }
         case SubscriptionStatus.ON_TRIAL:
-        case SubscriptionStatus.TRIALING:
-            return (
-                <Badge className="bg-blue-100 text-blue-700 border border-blue-200 hover:bg-blue-100">
-                    {t("billing_invoices_table.status.trial", { date: subscription.getRenewalDate(i18n.language) ?? t("billing_invoices_table.not_available") })}
-                </Badge>
+        case SubscriptionStatus.TRIALING: {
+            const endsAt = subscription.getRenewalDate(i18n.language);
+            return withDetail(
+                <Badge className="bg-blue-100 text-blue-700 border border-blue-200 hover:bg-blue-100 whitespace-nowrap">
+                    {t("billing_invoices_table.status.trial")}
+                </Badge>,
+                endsAt ? t("billing_invoices_table.status.trial_detail", { date: endsAt }) : null
             );
+        }
         case SubscriptionStatus.CANCELED: {
             const endsAt = subscription.getEndDate(i18n.language);
-            return (
-                <Badge className="bg-amber-100 text-amber-700 border border-amber-200 hover:bg-amber-100">
-                    {endsAt ? t("billing_invoices_table.status.canceled_with_access", { date: endsAt }) : t("billing_invoices_table.status.canceled")}
-                </Badge>
+            return withDetail(
+                <Badge className="bg-amber-100 text-amber-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">
+                    {t("billing_invoices_table.status.canceled")}
+                </Badge>,
+                endsAt ? t("billing_invoices_table.status.canceled_with_access_detail", { date: endsAt }) : null
             );
         }
         case SubscriptionStatus.PAST_DUE:
             return (
-                <Badge className="bg-red-100 text-red-700 border border-red-200 hover:bg-red-100">
+                <Badge className="bg-red-100 text-red-700 border border-red-200 hover:bg-red-100 whitespace-nowrap">
                     {t("billing_invoices_table.status.payment_failed")}
                 </Badge>
             );
         case SubscriptionStatus.PENDING:
             return (
-                <Badge className="bg-zinc-100 text-zinc-600 border border-zinc-200 hover:bg-zinc-100">
+                <Badge className="bg-zinc-100 text-zinc-600 border border-zinc-200 hover:bg-zinc-100 whitespace-nowrap">
                     {t("billing_invoices_table.status.activating")}
                 </Badge>
             );
         case SubscriptionStatus.EXPIRED:
             return (
-                <Badge className="bg-zinc-100 text-zinc-500 border border-zinc-200 hover:bg-zinc-100">
+                <Badge className="bg-zinc-100 text-zinc-500 border border-zinc-200 hover:bg-zinc-100 whitespace-nowrap">
                     {t("billing_invoices_table.status.expired")}
                 </Badge>
             );
         default:
-            return <Badge variant="outline">{subscription.status}</Badge>;
+            return <Badge variant="outline" className="whitespace-nowrap">{subscription.status}</Badge>;
     }
 }
 
@@ -180,14 +198,17 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                 </CardHeader>
                 <CardContent>
                     {subscriptions.length > 0 ? (
+                        /* KAN-116: px-4 (the shadcn default) on 5 columns added up to real
+                           width at 935px — px-3 plus the shorter status pill above gets this
+                           fitting without horizontal scroll at that width and up. */
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>{t("billing_invoices_table.col_plan")}</TableHead>
-                                    <TableHead>{t("billing_invoices_table.col_started")}</TableHead>
-                                    <TableHead>{t("billing_invoices_table.col_price")}</TableHead>
-                                    <TableHead>{t("billing_invoices_table.col_status")}</TableHead>
-                                    <TableHead>{t("billing_invoices_table.col_actions")}</TableHead>
+                                    <TableHead className="px-3">{t("billing_invoices_table.col_plan")}</TableHead>
+                                    <TableHead className="px-3">{t("billing_invoices_table.col_started")}</TableHead>
+                                    <TableHead className="px-3">{t("billing_invoices_table.col_price")}</TableHead>
+                                    <TableHead className="px-3">{t("billing_invoices_table.col_status")}</TableHead>
+                                    <TableHead className="px-3">{t("billing_invoices_table.col_actions")}</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -206,19 +227,19 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                                     return (
                                         <React.Fragment key={sub.id}>
                                             <TableRow className={cn(isCancelled && "bg-amber-50/50")}>
-                                                <TableCell className="font-medium">
+                                                <TableCell className="px-3 font-medium">
                                                     {sub.pack?.name}
                                                     <span className="text-xs text-muted-foreground ml-1">
                                                         ({sub.pack?.pricingType})
                                                     </span>
                                                 </TableCell>
-                                                <TableCell className="text-sm text-muted-foreground">
+                                                <TableCell className="px-3 text-sm text-muted-foreground whitespace-nowrap">
                                                     {sub.getStartDate(i18n.language)}
                                                 </TableCell>
-                                                <TableCell className="text-sm">
+                                                <TableCell className="px-3 text-sm whitespace-nowrap">
                                                     {sub.pack?.price} {sub.pack?.currency}
                                                 </TableCell>
-                                                <TableCell>
+                                                <TableCell className="px-3">
                                                     <div className="flex items-center gap-2">
                                                         <StatusBadge subscription={sub} />
                                                         <Button
@@ -233,7 +254,7 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                                                         </Button>
                                                     </div>
                                                 </TableCell>
-                                                <TableCell>
+                                                <TableCell className="px-3">
                                                     <div className="flex items-center gap-2">
                                                         {/* Primary CTA button per status */}
                                                         {isPending && (
