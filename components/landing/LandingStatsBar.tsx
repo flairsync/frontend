@@ -13,7 +13,9 @@ const stats = [
         valueKey: "landing_page.stats.items[0].value",
         labelKey: "landing_page.stats.items[0].label",
         subKey: "landing_page.stats.items[0].sub",
-        color: "text-emerald-500",
+        // KAN-121: emerald-500 on this section's near-white background measured 2.30:1 —
+        // emerald-700 clears 4.5:1 (the icon's tinted box background is unchanged).
+        color: "text-emerald-700 dark:text-emerald-400",
         bg: "bg-emerald-500/10",
     },
     {
@@ -31,7 +33,9 @@ const stats = [
         valueKey: "landing_page.stats.items[2].value",
         labelKey: "landing_page.stats.items[2].label",
         subKey: "landing_page.stats.items[2].sub",
-        color: "text-amber-500",
+        // KAN-121: amber-500 on this section's near-white background measured 1.99:1 —
+        // amber-700 clears 4.5:1 (the icon's tinted box background is unchanged).
+        color: "text-amber-700 dark:text-amber-400",
         bg: "bg-amber-500/10",
     },
     {

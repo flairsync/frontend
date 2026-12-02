@@ -84,7 +84,8 @@ const PublicFeedBusinessCard = memo(({ businessDetails }: Props) => {
                     ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center gap-2">
                             <ImageOff size={36} className="text-muted-foreground/30" />
-                            <p className="text-xs text-muted-foreground/40 font-medium">{t("feed_card.no_photo_yet")}</p>
+                            {/* KAN-121: /40 opacity measured 1.76:1; full-opacity text-muted-foreground clears 4.5:1. */}
+                            <p className="text-xs text-muted-foreground font-medium">{t("feed_card.no_photo_yet")}</p>
                         </div>
                     )}
 
@@ -161,7 +162,8 @@ const PublicFeedBusinessCard = memo(({ businessDetails }: Props) => {
 
                     <div className="pt-2 mt-auto border-t border-border/30 flex items-center justify-between">
                         <p className="text-sm font-bold text-foreground/90">
-                            {"$".repeat(businessDetails.priceLevel)} <span className="text-muted-foreground/50 font-medium ml-1">{t("feed_card.price_level")}</span>
+                            {/* KAN-121: /50 opacity measured 2.14:1; full-opacity text-muted-foreground clears 4.5:1. */}
+                            {"$".repeat(businessDetails.priceLevel)} <span className="text-muted-foreground font-medium ml-1">{t("feed_card.price_level")}</span>
                         </p>
                         {businessDetails.rating !== null && businessDetails.reviewCount > 0 && (
                             <p className="text-[10px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-md">

@@ -201,7 +201,7 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                                     )}
                                     {!fetchingMyBusinessFullDetails && myBusinessFullDetails && (
                                         myBusinessFullDetails.isPublished ? (
-                                            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-600 border border-green-500/20 font-medium">
+                                            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-700 border border-green-500/20 font-medium">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                                                 {t('owner_layout.status.live')}
                                             </span>
@@ -209,7 +209,7 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                                             <button
                                                 type="button"
                                                 onClick={() => navigate(`/manage/${routeParams.id}/owner/settings?section=general-info`)}
-                                                className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 border border-amber-500/20 font-medium hover:bg-amber-500/20 transition-colors cursor-pointer"
+                                                className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20 font-medium hover:bg-amber-500/20 transition-colors cursor-pointer"
                                                 title={t('owner_layout.status.draft_tooltip')}
                                             >
                                                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />

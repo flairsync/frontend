@@ -22,7 +22,9 @@ const InfoCard = ({ icon: Icon, title, content, subContent, action, contentClass
                     <div className="flex items-center gap-2">
                         <span className={`text-xl font-bold text-foreground ${contentClassName}`}>{content}</span>
                     </div>
-                    {subContent && <p className="text-sm text-muted-foreground/80">{subContent}</p>}
+                    {/* KAN-121: the /80 opacity measured 3.81:1 against this card's background;
+                        full-opacity text-muted-foreground clears 4.5:1. */}
+                    {subContent && <p className="text-sm text-muted-foreground">{subContent}</p>}
                     {action && <div className="pt-2">{action}</div>}
                 </div>
             </div>
@@ -59,7 +61,7 @@ const BusinessDetailsInfoCards = ({ profile }: BusinessDetailsInfoCardsProps) =>
                 icon={Clock}
                 title={t("business_page.info_cards.status_title")}
                 content={profile.isOpen ? t("business_page.info_cards.status_open_now") : t("business_page.info_cards.status_closed")}
-                contentClassName={profile.isOpen ? "text-emerald-500" : "text-rose-500"}
+                contentClassName={profile.isOpen ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}
                 subContent={profile.changeType === 'closes'
                     ? t("business_page.info_cards.status_closes_at", { time: formatTimeString(profile.changesAt!, i18n.language) })
                     : profile.changeType === 'opens'

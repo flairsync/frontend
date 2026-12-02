@@ -61,9 +61,11 @@ const InventoryVisual = () => {
                         <span className="text-sm font-medium text-foreground truncate">{t(`problemSolution.inventoryDemo.items.${item.nameKey}`)}</span>
                         <span className={cn(
                             "text-xs font-semibold px-1.5 py-0.5 rounded ml-2 shrink-0",
-                            item.status === "critical" ? "bg-red-100 text-red-600"
-                            : item.status === "low"    ? "bg-amber-100 text-amber-600"
-                            : "bg-green-100 text-green-600"
+                            // KAN-121: the -600/-100 pairing measured ~2.9:1 for amber and just
+                            // under 4.5:1 for green — -700 clears 4.5:1 against the same -100 bg.
+                            item.status === "critical" ? "bg-red-100 text-red-700"
+                            : item.status === "low"    ? "bg-amber-100 text-amber-700"
+                            : "bg-green-100 text-green-700"
                         )}>
                             {item.status === "critical" ? t("problemSolution.inventoryDemo.status.critical") : item.status === "low" ? t("problemSolution.inventoryDemo.status.low") : `${new Intl.NumberFormat(i18n.language).format(item.qty)} ${item.unitLabel}`}
                         </span>

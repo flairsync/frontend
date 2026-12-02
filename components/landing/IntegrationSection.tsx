@@ -35,7 +35,8 @@ const IntegrationSection = () => {
                                     <span className="text-sm text-gray-500 font-medium">
                                         {t("landing_page.integration.mainCard.title")}
                                     </span>
-                                    <span className="text-xs text-green-600 font-semibold bg-green-100 px-2 py-1 rounded-full">
+                                    {/* KAN-121: green-600 on green-100 measured under 4.5:1; -700 clears it. */}
+                                    <span className="text-xs text-green-700 font-semibold bg-green-100 px-2 py-1 rounded-full">
                                         {t("landing_page.integration.mainCard.status")}
                                     </span>
                                 </div>

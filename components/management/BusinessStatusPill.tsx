@@ -33,8 +33,8 @@ const BusinessStatusPill = ({ status, isOpen, canEdit, onChange, saving }: Props
     const pill = (
         <span
             className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border font-medium transition-colors ${isOpen
-                ? "bg-green-500/10 text-green-600 border-green-500/20"
-                : "bg-rose-500/10 text-rose-600 border-rose-500/20"
+                ? "bg-green-500/10 text-green-700 border-green-500/20"
+                : "bg-rose-500/10 text-rose-700 border-rose-500/20"
                 } ${canEdit ? "hover:opacity-80 cursor-pointer" : ""}`}
         >
             <span className={`w-1.5 h-1.5 rounded-full ${isOpen ? "bg-green-500" : "bg-rose-500"}`} />

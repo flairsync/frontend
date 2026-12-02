@@ -57,7 +57,9 @@ const BusinessDetailsTiming: React.FC<BusinessDetailsTimingProps> = ({ openingHo
                                 </div>
                                 <div className="flex items-center gap-2 sm:gap-4">
                                     {dayHour.isClosed ? (
-                                        <span className="font-black text-muted-foreground/60 bg-muted/30 px-3 sm:px-5 py-1.5 sm:py-2 rounded-2xl text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em]">
+                                        // KAN-121: the /60 opacity measured well under 4.5:1; full-opacity
+                                        // text-muted-foreground clears it.
+                                        <span className="font-black text-muted-foreground bg-muted/30 px-3 sm:px-5 py-1.5 sm:py-2 rounded-2xl text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em]">
                                             {t("business_page.timing.closed", "Closed")}
                                         </span>
                                     ) : (

@@ -231,7 +231,8 @@ export function AppLauncher({ businessId, role }: Props) {
                                     <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                                         {t(section.labelKey)}
                                     </h2>
-                                    <p className="text-xs text-muted-foreground/80">
+                                    {/* KAN-121: /80 opacity measured 3.70:1; full-opacity text-muted-foreground clears 4.5:1. */}
+                                    <p className="text-xs text-muted-foreground">
                                         {t(section.descriptionKey)}
                                     </p>
                                 </div>

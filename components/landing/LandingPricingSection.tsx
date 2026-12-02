@@ -15,7 +15,10 @@ import { formatCurrency } from '@/lib/formatCurrency';
 // Sanctioned exception (see DESIGN_SYSTEM.md): the featured pricing card uses this
 // specific gradient/ring hex pair instead of design tokens. Kept as a single constant
 // so the two usages (gradient background + ring) can't drift independently.
-const FEATURED_GRADIENT_CLASS = "bg-gradient-to-b from-[#8A89F9] to-[#6366F1] ring-[#8A89F9]/50";
+// KAN-121: the original from-[#8A89F9] stop only hit ~2.98:1 against opaque white, and the
+// white/90 + white/80 text on top of it was worse still (~2.7–3.3:1). Darkened to
+// indigo-600/700 so opaque white clears 4.5:1 even against the lighter stop.
+const FEATURED_GRADIENT_CLASS = "bg-gradient-to-b from-[#4F46E5] to-[#4338CA] ring-[#4F46E5]/50";
 
 const LandingPricingSection = () => {
     // "management" is needed to reuse the in-app Plans page's included/extra-business
@@ -130,14 +133,14 @@ const LandingPricingSection = () => {
                         </h2>
                     </div>
                     {!isFree && (
-                        <p className={cn("text-xs font-medium mt-1", isHighlighted ? "text-white/80" : "text-muted-foreground")}>
+                        <p className={cn("text-xs font-medium mt-1", isHighlighted ? "text-white" : "text-muted-foreground")}>
                             {t("management:plans_page.included_businesses", { count: pack.includedBusinesses })}
                             {pack.extraBusinessPrice > 0 && (
                                 <> · {t("management:plans_page.extra_business_price", { price: formatCurrency(pack.extraBusinessPrice, pack.currency, i18n.language) })}</>
                             )}
                         </p>
                     )}
-                    <CardDescription className={cn("text-sm mt-4 min-h-[40px]", isHighlighted ? 'text-white/90' : 'text-muted-foreground')}>
+                    <CardDescription className={cn("text-sm mt-4 min-h-[40px]", isHighlighted ? 'text-white' : 'text-muted-foreground')}>
                         {/* P1-7 (QA, 2026-11-18): pack.description comes straight from the DB
                             (seeded/admin-entered, English-only — Pack has no per-locale column),
                             so it never translated. Looks up a translation by plan name for the
@@ -199,7 +202,7 @@ const LandingPricingSection = () => {
                         </Button>
                     </div>
                     {!isFree && (
-                        <p className={cn("text-xs mt-3 text-center", isHighlighted ? 'text-white/70' : 'text-muted-foreground')}>
+                        <p className={cn("text-xs mt-3 text-center", isHighlighted ? 'text-white' : 'text-muted-foreground')}>
                             {t(`landing_page.pricing.billed_note.${billingType}`)}
                         </p>
                     )}

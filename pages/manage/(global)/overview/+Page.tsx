@@ -62,7 +62,8 @@ const ManagePage: React.FC = () => {
                                                 className={cn(
                                                     "rounded-full",
                                                     (currentUserSubscription.status === SubscriptionStatus.ACTIVE || currentUserSubscription.isDefault)
-                                                        ? "bg-green-600 hover:bg-green-700"
+                                                        // KAN-121: green-600 + the badge's white text measured 3.04:1; -700 clears 4.5:1.
+                                                        ? "bg-green-700 hover:bg-green-800"
                                                         : currentUserSubscription.status === SubscriptionStatus.ON_TRIAL
                                                             ? "bg-blue-600 hover:bg-blue-700"
                                                             : ""
