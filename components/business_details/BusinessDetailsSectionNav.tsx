@@ -40,6 +40,7 @@ const BusinessDetailsSectionNav: React.FC<BusinessDetailsSectionNavProps> = ({ h
                             key={item.id}
                             href={`#${item.id}`}
                             onClick={(e) => handleClick(e, item.id)}
+                            aria-current={activeId === item.id ? "true" : undefined}
                             className={cn(
                                 "px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all",
                                 activeId === item.id

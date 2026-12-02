@@ -37,16 +37,25 @@ function FilterSection({
     title,
     children,
     defaultOpen = true,
+    sectionId,
 }: {
     title: string
     children: React.ReactNode
     defaultOpen?: boolean
+    // KAN-120: used to wire aria-controls/aria-expanded between the trigger and its
+    // panel — must be unique per section, so callers pass a stable slug (not the
+    // translated title, which can repeat/change).
+    sectionId: string
 }) {
     const [open, setOpen] = useState(defaultOpen)
+    const panelId = `filter-section-${sectionId}`
     return (
         <div className="space-y-3">
             <button
+                type="button"
                 onClick={() => setOpen(o => !o)}
+                aria-expanded={open}
+                aria-controls={panelId}
                 className="w-full flex items-center justify-between group"
             >
                 <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70 group-hover:text-muted-foreground transition-colors">
@@ -57,13 +66,14 @@ function FilterSection({
                     transition={{ duration: 0.2, ease: "easeInOut" }}
                     className="inline-flex text-muted-foreground/50"
                 >
-                    <ChevronDown size={14} />
+                    <ChevronDown size={14} aria-hidden="true" />
                 </motion.span>
             </button>
             <AnimatePresence initial={false}>
                 {open && (
                     <motion.div
                         key="content"
+                        id={panelId}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -89,8 +99,11 @@ function RatingFilter({
     const { t } = useTranslation("feed")
     const options = [2, 3, 4, 5]
     return (
-        <div className="flex flex-wrap gap-2">
+        <div role="radiogroup" aria-label={t("public_feed.sidebar.ratingTitle")} className="flex flex-wrap gap-2">
             <button
+                type="button"
+                role="radio"
+                aria-checked={selected === undefined}
                 onClick={() => onChange(undefined)}
                 className={cn(
                     "flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition-all",
@@ -104,6 +117,9 @@ function RatingFilter({
             {options.map(r => (
                 <button
                     key={r}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected === r}
                     onClick={() => onChange(selected === r ? undefined : r)}
                     className={cn(
                         "flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition-all",
@@ -112,7 +128,7 @@ function RatingFilter({
                             : "bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                     )}
                 >
-                    <Star size={11} className={selected === r ? "fill-primary-foreground text-primary-foreground" : "fill-yellow-400 text-yellow-400"} />
+                    <Star size={11} aria-hidden="true" className={selected === r ? "fill-primary-foreground text-primary-foreground" : "fill-yellow-400 text-yellow-400"} />
                     {r}+
                 </button>
             ))}
@@ -147,7 +163,9 @@ function TagPills({
                     return (
                         <motion.button
                             key={tag.id}
+                            type="button"
                             layout
+                            aria-pressed={active}
                             onClick={() => onTagToggle(tag.id)}
                             className={cn(
                                 "px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors",
@@ -166,7 +184,9 @@ function TagPills({
                         return (
                             <motion.button
                                 key={tag.id}
+                                type="button"
                                 layout
+                                aria-pressed={active}
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.8 }}
@@ -249,7 +269,7 @@ const PublicFeedSidebar = ({
             <Separator className="bg-border/50" />
 
             {/* Location */}
-            <FilterSection title={t("public_feed.sidebar.locationTitle")}>
+            <FilterSection sectionId="location" title={t("public_feed.sidebar.locationTitle")}>
                 <button
                     onClick={onLocationClick}
                     className="w-full flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-transparent hover:border-primary/20 hover:bg-muted transition-all group"
@@ -269,14 +289,14 @@ const PublicFeedSidebar = ({
             <Separator className="bg-border/30" />
 
             {/* Rating */}
-            <FilterSection title={t("public_feed.sidebar.ratingTitle")}>
+            <FilterSection sectionId="rating" title={t("public_feed.sidebar.ratingTitle")}>
                 <RatingFilter selected={selectedMinRating} onChange={onMinRatingChange} />
             </FilterSection>
 
             <Separator className="bg-border/30" />
 
             {/* Type */}
-            <FilterSection title={t("public_feed.sidebar.typeTitle")}>
+            <FilterSection sectionId="type" title={t("public_feed.sidebar.typeTitle")}>
                 <RadioGroup
                     value={selectedTypeId || 'all'}
                     onValueChange={onTypeChange}
@@ -299,7 +319,7 @@ const PublicFeedSidebar = ({
             <Separator className="bg-border/30" />
 
             {/* Tags */}
-            <FilterSection title={t("public_feed.sidebar.tagsTitle")}>
+            <FilterSection sectionId="tags" title={t("public_feed.sidebar.tagsTitle")}>
                 <TagPills
                     tags={tags}
                     selectedTagIds={selectedTagIds}

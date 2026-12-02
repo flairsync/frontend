@@ -286,7 +286,9 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                             {daysOfWeek.map(day => (
                                 <Button
                                     key={day.value}
+                                    type="button"
                                     size="sm"
+                                    aria-pressed={repeatDays.includes(day.value)}
                                     variant={repeatDays.includes(day.value) ? "default" : "outline"}
                                     onClick={() => toggleDay(day.value)}
                                 >

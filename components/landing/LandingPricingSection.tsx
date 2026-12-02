@@ -217,8 +217,16 @@ const LandingPricingSection = () => {
             </div>
 
             {/* Toggle Buttons */}
-            <div className="flex bg-muted p-1 rounded-full mb-16 relative gap-3" id='landing_pricing_selector'>
+            <div
+                role="radiogroup"
+                aria-label={t('landing_page.pricing.title')}
+                className="flex bg-muted p-1 rounded-full mb-16 relative gap-3"
+                id='landing_pricing_selector'
+            >
                 <Button
+                    type="button"
+                    role="radio"
+                    aria-checked={billingType === PricingType.MONTHLY}
                     onClick={() => setBillingType(PricingType.MONTHLY)}
                     className={cn(
                         "rounded-full px-6 py-2 transition-all duration-300 hover:cursor-pointer hover:scale-105",
@@ -228,6 +236,9 @@ const LandingPricingSection = () => {
                     {t('landing_page.pricing.monthly_label')}
                 </Button>
                 <Button
+                    type="button"
+                    role="radio"
+                    aria-checked={billingType === PricingType.QUARTERLY}
                     onClick={() => setBillingType(PricingType.QUARTERLY)}
                     className={cn(
                         "rounded-full px-6 py-2 transition-all duration-300 relative hover:cursor-pointer hover:scale-105",
@@ -237,6 +248,9 @@ const LandingPricingSection = () => {
                     {t('landing_page.pricing.quarterly_label')}
                 </Button>
                 <Button
+                    type="button"
+                    role="radio"
+                    aria-checked={billingType === PricingType.YEARLY}
                     onClick={() => setBillingType(PricingType.YEARLY)}
                     className={cn(
                         "rounded-full px-6 py-2 transition-all duration-300 relative hover:cursor-pointer hover:scale-105",
