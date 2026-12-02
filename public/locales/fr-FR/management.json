@@ -5115,6 +5115,26 @@
         "label": "Données et sauvegardes",
         "description": "Téléchargez tout ce qui concerne cet établissement",
         "synonyms": "sauvegarde, export, télécharger, données, copie"
+      },
+      "settings_online_ordering": {
+        "label": "Commande en ligne",
+        "description": "Activez ou désactivez la commande en ligne pour cet établissement",
+        "synonyms": "commande en ligne, activer les commandes, désactiver les commandes"
+      },
+      "settings_reservations": {
+        "label": "Réservations de table",
+        "description": "Activez ou désactivez les réservations de table et définissez les règles",
+        "synonyms": "réservations, réservation, réservation de table, activer les réservations"
+      },
+      "settings_tax": {
+        "label": "Configuration des taxes",
+        "description": "Définissez les taux de taxe et votre numéro fiscal pour les reçus et factures",
+        "synonyms": "taxe, tva, numéro fiscal, taux de taxe"
+      },
+      "settings_opening_hours": {
+        "label": "Horaires d'ouverture",
+        "description": "Définissez les jours et heures d'ouverture de cet établissement",
+        "synonyms": "horaires, heures, horaires d'ouverture, horaires commerciaux"
       }
     },
     "actions": {

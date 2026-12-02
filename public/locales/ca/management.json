@@ -5115,6 +5115,26 @@
         "label": "Dades i còpies",
         "description": "Descarrega tot el d'aquest negoci",
         "synonyms": "còpia, seguretat, exportar, descarregar, dades, desar"
+      },
+      "settings_online_ordering": {
+        "label": "Comandes en línia",
+        "description": "Activa o desactiva les comandes en línia per a aquest negoci",
+        "synonyms": "comandes en línia, comanda en línia, activar comandes, desactivar comandes"
+      },
+      "settings_reservations": {
+        "label": "Reserves de taula",
+        "description": "Activa o desactiva les reserves de taula i configura les regles",
+        "synonyms": "reserves, reserva, reserva de taula, activar reserves, desactivar reserves"
+      },
+      "settings_tax": {
+        "label": "Configuració d'impostos",
+        "description": "Configura els tipus d'impostos i el teu NIF per a rebuts i factures",
+        "synonyms": "impostos, nif, iva, tipus d'impost"
+      },
+      "settings_opening_hours": {
+        "label": "Horari d'obertura",
+        "description": "Configura els dies i hores en què aquest negoci està obert",
+        "synonyms": "horari, hores, horari d'obertura, horari comercial"
       }
     },
     "actions": {

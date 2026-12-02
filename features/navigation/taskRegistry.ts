@@ -184,6 +184,22 @@ export type AppTile = {
     permission?: PermissionRequirement;
     /** Absolute path, for things that aren't under /manage/:id/:role/:key. */
     hrefOverride?: string;
+    /**
+     * KAN-114: a handful of specific settings (Enable Online Ordering, Enable Table
+     * Reservations, Tax Configuration, Opening Hours...) are buried inside Settings'
+     * accordion and had no searchable entry of their own — "online ordering" returned
+     * nothing, and "tax" only worked by luck of "tax" appearing in the Settings tile's own
+     * description. Each gets its own tile here with this set, which always routes to
+     * Settings with that accordion section pre-opened (?section=<value>) instead of the
+     * tile's own key-derived route — see buildTileHref.
+     */
+    settingsSection?: string;
+    /**
+     * Findable by search but left out of the normal grid — for a setting that's part of
+     * a bigger page (like the Settings tile above) rather than its own destination, so it
+     * would just be visual noise sitting next to real apps.
+     */
+    searchOnly?: boolean;
     /** Opens in a new tab — used for the POS and kitchen screens. */
     external?: boolean;
     actions?: TaskAction[];
@@ -562,6 +578,56 @@ export const APP_TILES: AppTile[] = [
             },
         ],
     },
+    // KAN-114: searchable shortcuts straight into a specific Settings accordion
+    // section — see AppTile.settingsSection for how these route.
+    {
+        key: "settings-online-ordering",
+        labelKey: "simple_mode.tiles.settings_online_ordering.label",
+        descriptionKey: "simple_mode.tiles.settings_online_ordering.description",
+        synonymsKey: "simple_mode.tiles.settings_online_ordering.synonyms",
+        icon: ShoppingBag,
+        accent: "slate",
+        section: "house",
+        roles: ["owner"],
+        settingsSection: "reservations",
+        searchOnly: true,
+    },
+    {
+        key: "settings-reservations",
+        labelKey: "simple_mode.tiles.settings_reservations.label",
+        descriptionKey: "simple_mode.tiles.settings_reservations.description",
+        synonymsKey: "simple_mode.tiles.settings_reservations.synonyms",
+        icon: CalendarCheck,
+        accent: "slate",
+        section: "house",
+        roles: ["owner"],
+        settingsSection: "reservations",
+        searchOnly: true,
+    },
+    {
+        key: "settings-tax",
+        labelKey: "simple_mode.tiles.settings_tax.label",
+        descriptionKey: "simple_mode.tiles.settings_tax.description",
+        synonymsKey: "simple_mode.tiles.settings_tax.synonyms",
+        icon: Receipt,
+        accent: "slate",
+        section: "house",
+        roles: ["owner"],
+        settingsSection: "tax",
+        searchOnly: true,
+    },
+    {
+        key: "settings-opening-hours",
+        labelKey: "simple_mode.tiles.settings_opening_hours.label",
+        descriptionKey: "simple_mode.tiles.settings_opening_hours.description",
+        synonymsKey: "simple_mode.tiles.settings_opening_hours.synonyms",
+        icon: AlarmClock,
+        accent: "slate",
+        section: "house",
+        roles: ["owner"],
+        settingsSection: "open-periods",
+        searchOnly: true,
+    },
 
     // ── Money & growth ───────────────────────────────────────────────────────
     {
@@ -812,6 +878,7 @@ export function getTileByKey(key: string): AppTile | undefined {
 }
 
 export function buildTileHref(tile: AppTile, businessId: string, role: TaskRole): string {
+    if (tile.settingsSection) return `/manage/${businessId}/${role}/settings?section=${tile.settingsSection}`;
     if (tile.hrefOverride) return tile.hrefOverride;
     return `/manage/${businessId}/${role}/${tile.key}`;
 }

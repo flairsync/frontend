@@ -222,6 +222,9 @@ export function AppLauncher({ businessId, role }: Props) {
                         const sectionTiles = allTiles.filter(
                             (tile) =>
                                 tile.section === section.key &&
+                                // KAN-114: searchOnly tiles (settings deep-links) are findable but
+                                // shouldn't clutter the normal grid next to real apps.
+                                !tile.searchOnly &&
                                 (customizing || !isTileHidden(tile.key))
                         );
                         if (sectionTiles.length === 0) return null;

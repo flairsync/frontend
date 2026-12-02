@@ -5188,6 +5188,26 @@
         "label": "Data & backups",
         "description": "Download everything in this business",
         "synonyms": "backup, export, download, data, copy, save"
+      },
+      "settings_online_ordering": {
+        "label": "Online Ordering",
+        "description": "Turn online ordering on or off for this business",
+        "synonyms": "online ordering, order online, enable ordering, disable ordering, web ordering"
+      },
+      "settings_reservations": {
+        "label": "Table Reservations",
+        "description": "Turn table reservations on or off and set booking rules",
+        "synonyms": "reservations, booking, bookings, table booking, enable reservations, disable reservations"
+      },
+      "settings_tax": {
+        "label": "Tax Configuration",
+        "description": "Set tax rates and your tax ID for receipts and invoices",
+        "synonyms": "tax, tax id, vat, nif, nrt, tax rate"
+      },
+      "settings_opening_hours": {
+        "label": "Opening Hours",
+        "description": "Set the days and times this business is open",
+        "synonyms": "opening hours, hours, business hours, open periods, schedule"
       }
     },
     "actions": {

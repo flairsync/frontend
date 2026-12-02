@@ -5188,6 +5188,26 @@
         "label": "Dati e backup",
         "description": "Scarica tutto quello che riguarda questa attività",
         "synonyms": "backup, esportazione, download, dati, copia, salvataggio"
+      },
+      "settings_online_ordering": {
+        "label": "Ordini online",
+        "description": "Attiva o disattiva gli ordini online per questa attività",
+        "synonyms": "ordini online, attivare ordini, disattivare ordini"
+      },
+      "settings_reservations": {
+        "label": "Prenotazioni tavolo",
+        "description": "Attiva o disattiva le prenotazioni dei tavoli e imposta le regole",
+        "synonyms": "prenotazioni, prenotazione, prenotazione tavolo, attivare prenotazioni"
+      },
+      "settings_tax": {
+        "label": "Configurazione fiscale",
+        "description": "Imposta le aliquote fiscali e la partita IVA per ricevute e fatture",
+        "synonyms": "tasse, iva, partita iva, aliquota fiscale"
+      },
+      "settings_opening_hours": {
+        "label": "Orari di apertura",
+        "description": "Imposta i giorni e gli orari di apertura di questa attività",
+        "synonyms": "orari, ore, orari di apertura, orari commerciali"
       }
     },
     "actions": {

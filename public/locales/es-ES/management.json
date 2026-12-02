@@ -5115,6 +5115,26 @@
         "label": "Datos y copias",
         "description": "Descarga todo lo de este negocio",
         "synonyms": "copia, seguridad, exportar, descargar, datos, guardar"
+      },
+      "settings_online_ordering": {
+        "label": "Pedidos en línea",
+        "description": "Activa o desactiva los pedidos en línea para este negocio",
+        "synonyms": "pedidos en línea, pedido online, activar pedidos, desactivar pedidos"
+      },
+      "settings_reservations": {
+        "label": "Reservas de mesa",
+        "description": "Activa o desactiva las reservas de mesa y configura las reglas",
+        "synonyms": "reservas, reserva, reserva de mesa, activar reservas, desactivar reservas"
+      },
+      "settings_tax": {
+        "label": "Configuración de impuestos",
+        "description": "Configura las tasas de impuestos y tu NIF para recibos y facturas",
+        "synonyms": "impuestos, nif, iva, tasa de impuestos"
+      },
+      "settings_opening_hours": {
+        "label": "Horario de apertura",
+        "description": "Configura los días y horas en que este negocio está abierto",
+        "synonyms": "horario, horas, horario de apertura, horario comercial"
       }
     },
     "actions": {
