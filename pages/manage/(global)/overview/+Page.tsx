@@ -28,7 +28,15 @@ const ManagePage: React.FC = () => {
         (emp: MyEmployment) => emp.type === "INVITED" && emp.status === "ACTIVE" && emp.business
     ) || [];
 
-    const canCreateBusiness = usage?.canCreateBusiness ?? (currentUserSubscription ? true : false);
+    // KAN-108: usage.current.businesses comes from the backend's raw creatorId count, which can
+    // include businesses this user no longer actively owns (transferred away, etc) and so can
+    // run ahead of what "My businesses" actually lists. Derive both the displayed count and the
+    // create-gate from the same list the user sees, so they can never disagree with it.
+    const ownedBusinessCount = myBusinesses?.length ?? 0;
+    const allowedBusinessCount = usage?.allowed.businesses;
+    const canCreateBusiness = allowedBusinessCount != null
+        ? ownedBusinessCount < allowedBusinessCount
+        : (usage?.canCreateBusiness ?? (currentUserSubscription ? true : false));
 
     return (
         <div className="min-h-screen bg-background p-4 sm:p-8">
@@ -112,7 +120,7 @@ const ManagePage: React.FC = () => {
                                 <div className="grid grid-cols-1 gap-x-12 gap-y-8">
                                     <UsageItem
                                         label={t("manage_overview.usage_labels.businesses")}
-                                        current={usage.current.businesses}
+                                        current={ownedBusinessCount}
                                         allowed={usage.allowed.businesses}
                                     />
                                 </div>
