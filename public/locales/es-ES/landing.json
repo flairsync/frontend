@@ -50,7 +50,9 @@
       "joinUsButton": "Regístrate",
       "jobs": "Empleos",
       "findBusinessButton": "Encuentra tu negocio favorito",
-      "explore": "Explorar"
+      "explore": "Explorar",
+      "openMenuAriaLabel": "Abrir menú",
+      "closeMenuAriaLabel": "Cerrar menú"
     },
     "hero": {
       "title": "Mejora la gestión de tu café y restaurante",

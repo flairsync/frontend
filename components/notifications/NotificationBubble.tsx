@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useNotifications } from '@/features/notifications/useNotifications';
 import { useNotificationSocket } from '@/features/notifications/useNotificationSocket';
@@ -37,6 +38,7 @@ type NotificationBubbleProps = {
 };
 
 export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) => {
+    const { t } = useTranslation();
     // Initialize socket connection mapping to the user
     useNotificationSocket();
 
@@ -100,11 +102,19 @@ export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) =>
             <PopoverTrigger asChild>
                 <button
                     className="relative p-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-full transition-colors flex items-center justify-center"
+                    aria-label={
+                        unreadCount > 0
+                            ? t("shared.notification_bell.aria_label_unread", { count: unreadCount })
+                            : t("shared.notification_bell.aria_label_empty")
+                    }
                 >
-                    <Bell className="w-5 h-5" />
+                    <Bell className="w-5 h-5" aria-hidden="true" />
 
                     {unreadCount > 0 && (
-                        <span className="absolute top-0 right-0 inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 rounded-full border-2 border-background transform translate-x-1/4 -translate-y-1/4">
+                        <span
+                            aria-hidden="true"
+                            className="absolute top-0 right-0 inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 rounded-full border-2 border-background transform translate-x-1/4 -translate-y-1/4"
+                        >
                             {unreadCount > 99 ? '99+' : unreadCount}
                         </span>
                     )}

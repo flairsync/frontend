@@ -72,7 +72,7 @@
       "joined_businesses": "Joined",
       "logout": "Logout",
       "unverified_account": "Unverified Account",
-      "profile_aria_label": "Profile",
+      "account_menu_aria_label": "Account menu",
       "verify_email": "Verify Email"
     },
     "theme": {
@@ -87,7 +87,12 @@
     },
     "tags_label": "Tags",
     "tags_placeholder": "Select or type tags...",
-    "close_button": "Close"
+    "close_button": "Close",
+    "notification_bell": {
+      "aria_label_unread_one": "Notifications, {{count}} unread",
+      "aria_label_unread_other": "Notifications, {{count}} unread",
+      "aria_label_empty": "Notifications"
+    }
   },
   "errors": {
     "404": {

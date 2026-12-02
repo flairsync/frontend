@@ -619,6 +619,15 @@
         "icon": "Tria una icona per representar aquest menú.",
         "date_empty": "Deixar buit per a un menú sempre actiu.",
         "time_empty": "Deixar buit per a un menú actiu tot el dia."
+      },
+      "icon_names": {
+        "coffee_cup": "Tassa de cafè",
+        "moon": "Lluna",
+        "sun": "Sol",
+        "cutlery": "Coberts",
+        "ice_cream": "Gelat",
+        "drink": "Beguda",
+        "pizza": "Pizza"
       }
     },
     "list": {

@@ -328,7 +328,9 @@
     "no_photo_yet": "Encara no hi ha foto",
     "open_now": "Obert ara",
     "closed": "Tancat",
-    "price_level": "Nivell de preu"
+    "price_level": "Nivell de preu",
+    "add_favorite_aria_label": "Desa {{name}} als preferits",
+    "remove_favorite_aria_label": "Elimina {{name}} dels preferits"
   },
   "join_business_page": {
     "title": "Unir-te a {{businessName}}",

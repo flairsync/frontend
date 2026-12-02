@@ -328,7 +328,9 @@
     "no_photo_yet": "Ancora nessuna foto",
     "open_now": "Aperto ora",
     "closed": "Chiuso",
-    "price_level": "Fascia di prezzo"
+    "price_level": "Fascia di prezzo",
+    "add_favorite_aria_label": "Salva {{name}} nei preferiti",
+    "remove_favorite_aria_label": "Rimuovi {{name}} dai preferiti"
   },
   "join_business_page": {
     "title": "Unisciti a {{businessName}}",

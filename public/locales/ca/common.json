@@ -72,7 +72,7 @@
       "joined_businesses": "Negocis on treballo",
       "logout": "Tanca la sessió",
       "unverified_account": "Compte no verificat",
-      "profile_aria_label": "Perfil",
+      "account_menu_aria_label": "Menú del compte",
       "verify_email": "Verifica el correu"
     },
     "theme": {
@@ -87,7 +87,12 @@
     },
     "tags_label": "Etiquetes",
     "tags_placeholder": "Selecciona o escriu etiquetes...",
-    "close_button": "Tanca"
+    "close_button": "Tanca",
+    "notification_bell": {
+      "aria_label_unread_one": "Notificacions, {{count}} sense llegir",
+      "aria_label_unread_other": "Notificacions, {{count}} sense llegir",
+      "aria_label_empty": "Notificacions"
+    }
   },
   "errors": {
     "404": {

@@ -57,12 +57,12 @@ const MobileProfileSheet = () => {
     return (
         <Sheet>
             <SheetTrigger asChild>
-                <button className="relative rounded-full" aria-label={t("shared.user_menu.profile_aria_label", "Profile")}>
+                <button className="relative rounded-full" aria-label={t("shared.user_menu.account_menu_aria_label", "Account menu")}>
                     <Avatar className="h-8 w-8 hover:cursor-pointer">
                         <AvatarFallback className="text-xs">{userProfile?.getInitials()}</AvatarFallback>
                     </Avatar>
                     {user?.verified === false && (
-                        <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-background rounded-full" />
+                        <span aria-hidden="true" className="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-background rounded-full" />
                     )}
                 </button>
             </SheetTrigger>

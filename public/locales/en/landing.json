@@ -50,7 +50,9 @@
       "joinUsButton": "Join us",
       "jobs": "Jobs",
       "findBusinessButton": "Find your favorite business",
-      "explore": "Explore"
+      "explore": "Explore",
+      "openMenuAriaLabel": "Open menu",
+      "closeMenuAriaLabel": "Close menu"
     },
     "hero": {
       "title": "Upgrade your café & restaurant management",

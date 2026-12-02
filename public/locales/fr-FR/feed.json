@@ -328,7 +328,9 @@
     "no_photo_yet": "Pas encore de photo",
     "open_now": "Ouvert maintenant",
     "closed": "Fermé",
-    "price_level": "Niveau de prix"
+    "price_level": "Niveau de prix",
+    "add_favorite_aria_label": "Ajouter {{name}} aux favoris",
+    "remove_favorite_aria_label": "Retirer {{name}} des favoris"
   },
   "join_business_page": {
     "title": "Rejoindre {{businessName}}",

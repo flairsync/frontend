@@ -13,6 +13,18 @@ import { cn } from "@/lib/utils";
 
 const allIcons = { Coffee, Moon, Sun, ForkKnife, IceCream, Beer, Pizza };
 
+// KAN-118/120: the picker only shows these as bare glyphs, so each needs its own
+// accessible name — these map 1:1 to the translated menu_management.modal.icon_names keys.
+const iconNameKeys: Record<keyof typeof allIcons, string> = {
+    Coffee: "coffee_cup",
+    Moon: "moon",
+    Sun: "sun",
+    ForkKnife: "cutlery",
+    IceCream: "ice_cream",
+    Beer: "drink",
+    Pizza: "pizza",
+};
+
 const daysOfWeek = [
     { value: 0, label: "Sun" },
     { value: 1, label: "Mon" },
@@ -149,7 +161,7 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
 
                     {/* Icon */}
                     <div>
-                        <Label>
+                        <Label id="menu-icon-label">
                             {t('menu_management.modal.icon')}
                             <Tooltip>
                                 <TooltipTrigger asChild>
@@ -160,22 +172,33 @@ export const MenuModal: React.FC<CreateMenuModalProps> = ({ onSubmit, isOpen, on
                                 </TooltipContent>
                             </Tooltip>
                         </Label>
-                        <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 mt-1 max-h-40 overflow-y-auto border p-2 rounded-md">
-                            {Object.entries(allIcons).map(([key, IconComponent]) => (
-                                <button
-                                    key={key}
-                                    type="button"
-                                    onClick={() => setIcon(key)}
-                                    className={cn(
-                                        "p-2 rounded-md border cursor-pointer hover:bg-primary/10",
-                                        icon === key
-                                            ? "border-primary bg-primary/10"
-                                            : "border-border"
-                                    )}
-                                >
-                                    <IconComponent className="h-5 w-5 text-primary" />
-                                </button>
-                            ))}
+                        <div
+                            role="radiogroup"
+                            aria-labelledby="menu-icon-label"
+                            className="grid grid-cols-4 sm:grid-cols-6 gap-2 mt-1 max-h-40 overflow-y-auto border p-2 rounded-md"
+                        >
+                            {Object.entries(allIcons).map(([key, IconComponent]) => {
+                                const iconName = t(`menu_management.modal.icon_names.${iconNameKeys[key as keyof typeof allIcons]}`);
+                                return (
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={icon === key}
+                                        aria-label={iconName}
+                                        title={iconName}
+                                        onClick={() => setIcon(key)}
+                                        className={cn(
+                                            "p-2 rounded-md border cursor-pointer hover:bg-primary/10",
+                                            icon === key
+                                                ? "border-primary bg-primary/10"
+                                                : "border-border"
+                                        )}
+                                    >
+                                        <IconComponent className="h-5 w-5 text-primary" aria-hidden="true" />
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
 

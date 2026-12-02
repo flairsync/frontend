@@ -102,6 +102,12 @@ const PublicFeedBusinessCard = memo(({ businessDetails }: Props) => {
                         <div className="absolute top-4 right-4">
                             <button
                                 onClick={toggleFavorite}
+                                aria-pressed={businessDetails.isFavorite}
+                                aria-label={
+                                    businessDetails.isFavorite
+                                        ? t("feed_card.remove_favorite_aria_label", { name: businessDetails.name, defaultValue: "Remove {{name}} from favourites" })
+                                        : t("feed_card.add_favorite_aria_label", { name: businessDetails.name, defaultValue: "Save {{name}} to favourites" })
+                                }
                                 className={cn(
                                     "flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300",
                                     businessDetails.isFavorite
@@ -113,6 +119,7 @@ const PublicFeedBusinessCard = memo(({ businessDetails }: Props) => {
                             >
                                 <Heart
                                     size={18}
+                                    aria-hidden="true"
                                     className={cn(
                                         "transition-transform duration-300",
                                         businessDetails.isFavorite && "fill-current scale-110"

@@ -50,7 +50,9 @@
       "joinUsButton": "Iscriviti",
       "jobs": "Lavori",
       "findBusinessButton": "Trova la tua attività preferita",
-      "explore": "Esplora"
+      "explore": "Esplora",
+      "openMenuAriaLabel": "Apri il menu",
+      "closeMenuAriaLabel": "Chiudi il menu"
     },
     "hero": {
       "title": "Migliora la gestione del tuo bar e ristorante",

@@ -72,7 +72,7 @@
       "joined_businesses": "Dove lavori",
       "logout": "Esci",
       "unverified_account": "Account non verificato",
-      "profile_aria_label": "Profilo",
+      "account_menu_aria_label": "Menu account",
       "verify_email": "Verifica email"
     },
     "theme": {
@@ -87,7 +87,12 @@
     },
     "tags_label": "Tag",
     "tags_placeholder": "Seleziona o digita i tag...",
-    "close_button": "Chiudi"
+    "close_button": "Chiudi",
+    "notification_bell": {
+      "aria_label_unread_one": "Notifiche, {{count}} non letta",
+      "aria_label_unread_other": "Notifiche, {{count}} non lette",
+      "aria_label_empty": "Notifiche"
+    }
   },
   "errors": {
     "404": {

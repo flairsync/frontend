@@ -619,6 +619,15 @@
         "icon": "Pick an icon to represent this menu in the UI.",
         "date_empty": "Leave empty for a menu that is always active.",
         "time_empty": "Leave empty for this menu to be active all day."
+      },
+      "icon_names": {
+        "coffee_cup": "Coffee cup",
+        "moon": "Moon",
+        "sun": "Sun",
+        "cutlery": "Cutlery",
+        "ice_cream": "Ice cream",
+        "drink": "Drink",
+        "pizza": "Pizza"
       }
     },
     "list": {

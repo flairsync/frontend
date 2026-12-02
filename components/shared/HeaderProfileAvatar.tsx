@@ -84,7 +84,7 @@ const ProfileDropdownMenu = () => {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger>
+            <DropdownMenuTrigger aria-label={i18n.t("shared.user_menu.account_menu_aria_label", "Account menu")}>
                 <div className="relative">
                     <Avatar className='hover:cursor-pointer'>
                         <AvatarFallback className="bg-primary/10 text-primary font-semibold">
@@ -92,7 +92,7 @@ const ProfileDropdownMenu = () => {
                         </AvatarFallback>
                     </Avatar>
                     {user && user.verified === false && (
-                        <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 border-2 border-white rounded-full"></span>
+                        <span aria-hidden="true" className="absolute top-0 right-0 w-3 h-3 bg-red-500 border-2 border-white rounded-full"></span>
                     )}
                 </div>
             </DropdownMenuTrigger>

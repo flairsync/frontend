@@ -230,8 +230,11 @@ const LandingHeader = ({ activeTag, showSectionNav = true, disableEntryAnimation
                         <button
                             className="lg:hidden p-2 text-foreground/80 hover:text-primary hover:bg-primary/10 rounded-md transition-colors"
                             onClick={() => setIsOpen(!isOpen)}
+                            aria-label={isOpen ? t("landing_page.header.closeMenuAriaLabel", "Close menu") : t("landing_page.header.openMenuAriaLabel", "Open menu")}
+                            aria-expanded={isOpen}
+                            aria-controls="landing-mobile-nav"
                         >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
+                            {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                         </button>
                     </div>
                 </div>
@@ -241,6 +244,7 @@ const LandingHeader = ({ activeTag, showSectionNav = true, disableEntryAnimation
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="landing-mobile-nav"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}

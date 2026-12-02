@@ -619,6 +619,15 @@
         "icon": "Scegli un'icona per rappresentare questo menu nell'interfaccia.",
         "date_empty": "Lascia vuoto per un menu sempre attivo.",
         "time_empty": "Lascia vuoto per un menu attivo tutto il giorno."
+      },
+      "icon_names": {
+        "coffee_cup": "Tazza di caffè",
+        "moon": "Luna",
+        "sun": "Sole",
+        "cutlery": "Posate",
+        "ice_cream": "Gelato",
+        "drink": "Bevanda",
+        "pizza": "Pizza"
       }
     },
     "list": {

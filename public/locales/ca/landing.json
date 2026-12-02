@@ -50,7 +50,9 @@
       "joinUsButton": "Uneix-te a nosaltres",
       "jobs": "Feina",
       "findBusinessButton": "Troba el teu negoci preferit",
-      "explore": "Explorar"
+      "explore": "Explorar",
+      "openMenuAriaLabel": "Obrir menú",
+      "closeMenuAriaLabel": "Tancar menú"
     },
     "hero": {
       "title": "Millora la gestió del teu cafè i restaurant",
