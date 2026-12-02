@@ -154,3 +154,14 @@
     font-family: var(--font-sans);
   }
 }
+
+/* KAN-110: LandingHero's title_text/description_text are run through animejs's text.split()
+   with { chars: true } for the reveal animation, which wraps every character in its own
+   inline span. The per-word wrapper it generates ([data-word]) has no white-space rule, so
+   the browser could insert a line break between any two of those char spans — breaking
+   words mid-letter. nowrap on the word wrapper keeps each word atomic; line breaks can still
+   happen between word wrappers as normal. */
+.title_text [data-word],
+.description_text [data-word] {
+  white-space: nowrap;
+}
