@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import {
@@ -59,20 +59,12 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
     const [selectedItem, setSelectedItem] = useState<BusinessMenuItem | null>(null);
     const [isCartOpen, setIsCartOpen] = useState(false);
     const itemTriggerRef = useRef<HTMLButtonElement | null>(null);
+    // The floating cart button unmounts while the cart sheet is open (`!isCartOpen` in
+    // its render condition below) and remounts once isCartOpen flips back to false —
+    // that remount happens in the same render as the sheet starting to close, well
+    // before BusinessOrderCartSheet's onCloseAutoFocus fires at the end of the close
+    // animation, so the ref is already populated by the time it runs.
     const cartTriggerRef = useRef<HTMLButtonElement | null>(null);
-
-    // KAN-124 follow-up: unlike the item buttons above, the floating cart button itself
-    // unmounts while the cart sheet is open (`!isCartOpen` in its render condition below),
-    // so a ref captured at click time is already gone by the time the sheet closes —
-    // this instead waits for it to remount (effect runs after render) and focuses it then,
-    // only on an actual close (not on initial mount, when isCartOpen starts false).
-    const wasCartOpenRef = useRef(false);
-    useEffect(() => {
-        if (wasCartOpenRef.current && !isCartOpen) {
-            cartTriggerRef.current?.focus();
-        }
-        wasCartOpenRef.current = isCartOpen;
-    }, [isCartOpen]);
     const cart = usePublicOrderCart();
 
     // Dine-in is only offered here if this guest actually scanned this business's
@@ -242,12 +234,10 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
 
             <DinerMenuItemSheet
                 item={selectedItem}
-                onClose={() => {
-                    setSelectedItem(null);
-                    itemTriggerRef.current?.focus();
-                }}
+                onClose={() => setSelectedItem(null)}
                 currency={business.currency || "EUR"}
                 onAdd={cart.addToCart}
+                returnFocusRef={itemTriggerRef}
             />
 
             <BusinessOrderCartSheet
@@ -258,6 +248,7 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                 removeFromCart={cart.removeFromCart}
                 updateCartItemQuantity={cart.updateCartItemQuantity}
                 clearCart={cart.clearCart}
+                returnFocusRef={cartTriggerRef}
             />
 
             {cart.cart.length > 0 && !isCartOpen && (

@@ -25,9 +25,18 @@ interface DinerMenuItemSheetProps {
     // Defaults to Diner Mode's own cart store; the public business page
     // passes its own handler to add into a page-local cart instead (KAN-101).
     onAdd?: (item: CartItem) => void;
+    // KAN-124 follow-up: the element to return focus to once this sheet closes (Escape,
+    // X, or "Add to order"). Radix's Dialog only restores focus automatically when it
+    // opened via its own Trigger — this opens via controlled `item` state instead, so
+    // without this it drops focus to <body>. Handled as onCloseAutoFocus on the Content,
+    // not a manual .focus() call in onClose, because Radix runs its own (no-op here)
+    // focus restoration on close too; calling .focus() from onClose races against that
+    // and can lose. onCloseAutoFocus runs at the exact point in Radix's close sequence
+    // meant for this and lets us preventDefault() its own behavior.
+    returnFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
-export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: DinerMenuItemSheetProps) {
+export default function DinerMenuItemSheet({ item, onClose, currency, onAdd, returnFocusRef }: DinerMenuItemSheetProps) {
     const { t, i18n } = useTranslation('diner');
     const { addToCart } = useDinerModeStore();
     const handleAddToCart = onAdd ?? addToCart;
@@ -119,7 +128,15 @@ export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: D
 
     return (
         <Sheet open={!!item} onOpenChange={(open) => { if (!open) onClose(); }}>
-            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <SheetContent
+                side="bottom"
+                className="rounded-t-2xl max-h-[90dvh] overflow-y-auto pb-[max(1rem,env(safe-area-inset-bottom))]"
+                onCloseAutoFocus={(e) => {
+                    if (!returnFocusRef?.current) return;
+                    e.preventDefault();
+                    returnFocusRef.current.focus();
+                }}
+            >
                 {item && (
                     <>
                         {item.media?.[0]?.url ? (

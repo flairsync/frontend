@@ -148,6 +148,25 @@ test.describe("Public business page lets a guest order directly (KAN-73, KAN-101
         await expect(page.getByRole("button", { name: /your order/i })).toBeFocused();
     });
 
+    test("closing the Order Received dialog returns focus to the cart button, not <body> (KAN-124 follow-up)", async ({ page }) => {
+        await page.goto(`/business/${BUSINESS_SLUG}`);
+        await page.locator("#menu-section").scrollIntoViewIfNeeded();
+
+        const firstItemRow = page.locator("#menu-section .cursor-pointer, #menu-section button").first();
+        await firstItemRow.click();
+        await page.getByRole("button", { name: /add to order/i }).click();
+
+        const cartButton = page.getByRole("button", { name: /your order/i });
+        await cartButton.click();
+        await page.getByRole("button", { name: /confirm order/i }).click();
+
+        const closeButton = page.getByRole("button", { name: /close/i });
+        await expect(closeButton).toBeVisible();
+        await closeButton.click();
+
+        await expect(page.getByRole("button", { name: /your order/i })).toBeFocused();
+    });
+
     test("menu items show a visible, always-on Add control (not hover-only) and open a real cart", async ({ page }) => {
         await page.goto(`/business/${BUSINESS_SLUG}`);
         await page.locator("#menu-section").scrollIntoViewIfNeeded();

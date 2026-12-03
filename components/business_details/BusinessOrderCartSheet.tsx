@@ -28,6 +28,11 @@ interface Props {
     removeFromCart: (index: number) => void;
     updateCartItemQuantity: (index: number, delta: number) => void;
     clearCart: () => void;
+    // KAN-124 follow-up: the floating cart button that opened this sheet — focus returns
+    // there on close (Escape, X, or the "Order Received" dialog's Close button), via
+    // onCloseAutoFocus rather than a manual .focus() call, since Radix runs its own focus
+    // restoration on close too and a manual call from onClose can lose that race.
+    returnFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
 type OrderType = "dine_in" | "takeaway";
@@ -44,9 +49,16 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
     removeFromCart,
     updateCartItemQuantity,
     clearCart,
+    returnFocusRef,
 }) => {
     const { t, i18n } = useTranslation("feed");
     const currency = business.currency || "EUR";
+
+    const onCloseAutoFocus = (e: Event) => {
+        if (!returnFocusRef?.current) return;
+        e.preventDefault();
+        returnFocusRef.current.focus();
+    };
 
     // Dine-in only makes sense here if this guest actually scanned this business's table
     // QR (the same proof assertTableAccessProven requires server-side) — there's no other
@@ -147,7 +159,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
     if (isSuccess) {
         return (
             <Sheet open={open} onOpenChange={(val) => !val && handleClose()}>
-                <SheetContent side="bottom" className="rounded-t-2xl text-center py-10">
+                <SheetContent side="bottom" className="rounded-t-2xl text-center py-10" onCloseAutoFocus={onCloseAutoFocus}>
                     <div className="flex flex-col items-center gap-4">
                         <div className="h-16 w-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
                             <CheckCircle2 size={40} />
@@ -171,7 +183,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
 
     return (
         <Sheet open={open} onOpenChange={(val) => !val && onClose()}>
-            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <SheetContent side="bottom" className="rounded-t-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden px-4 pb-[max(1rem,env(safe-area-inset-bottom))]" onCloseAutoFocus={onCloseAutoFocus}>
                 <SheetHeader className="text-left px-0">
                     <SheetTitle className="text-xl">{t("business_page.order_modal.cart_heading", "Your order")}</SheetTitle>
                 </SheetHeader>
