@@ -24,6 +24,9 @@ If these aren't set, the specs that need them are skipped (reported, not silentl
 than failing on missing fixtures — this suite can't invent a seeded business in a staging DB it
 doesn't control.
 
+`page-tour-button.spec.ts` (KAN-113) reuses the same `E2E_OWNER_EMAIL` / `E2E_OWNER_PASSWORD` /
+`E2E_BUSINESS_SLUG` and is skipped under the same condition.
+
 ## What's NOT automated here
 
 - **Kitchen Display Station (KDS) verification** (`/station/kds`) needs a paired station device

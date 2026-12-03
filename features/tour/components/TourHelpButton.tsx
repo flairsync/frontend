@@ -36,8 +36,21 @@ export function TourHelpButton() {
   // section's own Save button) that happens to scroll into this exact corner. Instead of
   // guessing every page's layout, actually check what's sitting under the button's rest
   // position and lift it above that element's top edge whenever something is there.
+  //
+  // KAN-113 follow-up (QA round 15): restricting the blocker search to interactive
+  // elements (button/link/role=button) caught Save buttons but missed plain row/field
+  // labels ("Tax Configuration", "Allow Takeaway Ordering") sitting at the same spot —
+  // those aren't interactive, so the old check never found them and never lifted. A
+  // label is still something the button must not sit on top of, so any element that
+  // renders its own visible text at that point counts as a blocker too, not just ones
+  // with a click handler.
   useEffect(() => {
     if (!hasSteps || dismissed) return;
+
+    const hasOwnVisibleText = (el: Element) =>
+      Array.from(el.childNodes).some(
+        (node) => node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim(),
+      );
 
     const recalc = () => {
       const vh = window.innerHeight;
@@ -46,18 +59,25 @@ export function TourHelpButton() {
       const y = Math.max(vh - CORNER_MARGIN - REST_SIZE / 2, 0);
 
       const hits = document.elementsFromPoint(x, y);
-      const blocker = hits.find((el) => {
-        if (wrapperRef.current?.contains(el)) return false;
-        return el.closest('button, a[href], [role="button"]') != null;
-      });
+      let blockerRect: DOMRect | null = null;
+      for (const el of hits) {
+        if (wrapperRef.current?.contains(el)) continue;
+        const interactiveAncestor = el.closest('button, a[href], [role="button"]') as HTMLElement | null;
+        if (interactiveAncestor) {
+          blockerRect = interactiveAncestor.getBoundingClientRect();
+          break;
+        }
+        if (hasOwnVisibleText(el)) {
+          blockerRect = el.getBoundingClientRect();
+          break;
+        }
+      }
 
-      if (!blocker) {
+      if (!blockerRect) {
         setLiftPx(0);
         return;
       }
-      const target = blocker.closest('button, a[href], [role="button"]') as HTMLElement;
-      const rect = target.getBoundingClientRect();
-      setLiftPx(Math.max(0, vh - rect.top + CLEARANCE));
+      setLiftPx(Math.max(0, vh - blockerRect.top + CLEARANCE));
     };
 
     // elementsFromPoint + getBoundingClientRect on every raw mutation/scroll event
