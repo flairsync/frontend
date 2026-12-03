@@ -3852,6 +3852,8 @@
     "included_businesses_one": "{{count}} negocio incluido",
     "included_businesses_other": "{{count}} negocios incluidos",
     "extra_business_price": "+{{price}} por negocio adicional",
+    "businesses_summary_included_up_to_one": "Incluye {{count}} negocio, hasta {{max}} por +{{price}} cada uno",
+    "businesses_summary_included_up_to_other": "Incluye {{count}} negocios, hasta {{max}} por +{{price}} cada uno",
     "estimated_at_checkout": "Estimado — se confirma al pagar",
     "businesses": "Negocios",
     "staff": "Personal",

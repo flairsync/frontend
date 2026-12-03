@@ -159,12 +159,14 @@ const UpgradeModal: React.FC = () => {
                                                     </span>
                                                 )}
                                             </div>
-                                            {!isFree && (
+                                            {/* KAN-84: a separate "included" line here, next to the
+                                                "limits.businesses" feature-list bullet below, read as
+                                                contradictory — one combined line when there's a gap
+                                                between included and max to explain; nothing extra when
+                                                the bullet alone already covers it. */}
+                                            {!isFree && pack.getBusinessesScalingNote(t, i18n.language) && (
                                                 <p className="text-xs text-muted-foreground mt-1">
-                                                    {t("plans_page.included_businesses", { count: pack.includedBusinesses })}
-                                                    {pack.extraBusinessPrice > 0 && (
-                                                        <> · {t("plans_page.extra_business_price", { price: formatCurrency(pack.extraBusinessPrice, pack.currency, i18n.language) })}</>
-                                                    )}
+                                                    {pack.getBusinessesScalingNote(t, i18n.language)}
                                                 </p>
                                             )}
                                         </div>

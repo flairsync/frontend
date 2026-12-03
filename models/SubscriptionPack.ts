@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { getBusinessesScalingNote } from "./businessesScalingNote";
 
 export enum PricingType {
   MONTHLY = "monthly",
@@ -190,6 +191,25 @@ export class SubscriptionPack {
       default:
         return "";
     }
+  }
+
+  /** KAN-84: pricing cards used to show two business-related numbers that read as
+   * contradictory — "{{includedBusinesses}} included" right next to a separate
+   * "{{maxBusinesses}} businesses" feature-list line — because they're unrelated facts
+   * in the pricing model (how much of the base price is bundled vs. the hard cap you
+   * can pay up to add more), shown with nothing connecting them. This returns one
+   * combined line explaining the relationship, or null when there's nothing to explain
+   * (unlimited, or no per-extra pricing/no room between included and max) — in that
+   * case the plain "{{maxBusinesses}} businesses" feature-list line already says
+   * everything there is to say, and a caller should skip rendering anything extra.
+   * `keyPrefix` lets a caller outside the "management" i18n namespace (where this key
+   * lives) pass e.g. "management:plans_page." instead of the default "plans_page.". */
+  getBusinessesScalingNote(
+    t: (key: string, opts?: Record<string, unknown>) => string,
+    locale?: string,
+    keyPrefix: string = "plans_page."
+  ): string | null {
+    return getBusinessesScalingNote(this, t, locale, keyPrefix);
   }
 
   getFeatureList(): string {

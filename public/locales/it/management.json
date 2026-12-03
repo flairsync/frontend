@@ -3925,6 +3925,8 @@
     "included_businesses_one": "{{count}} attività incluse",
     "included_businesses_other": "{{count}} attività incluse",
     "extra_business_price": "+{{price}} per ogni attività aggiuntiva",
+    "businesses_summary_included_up_to_one": "Include {{count}} attività, fino a {{max}} per +{{price}} ciascuna",
+    "businesses_summary_included_up_to_other": "Include {{count}} attività, fino a {{max}} per +{{price}} ciascuna",
     "estimated_at_checkout": "Stimato — confermato al momento del pagamento",
     "businesses": "Attività",
     "staff": "Personale",

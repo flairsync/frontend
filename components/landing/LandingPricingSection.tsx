@@ -10,7 +10,6 @@ import { useSubscriptions } from '@/features/subscriptions/useSubscriptions';
 import { PricingType } from '@/models/SubscriptionPack';
 import { usePageContext } from 'vike-react/usePageContext';
 import { navigate } from 'vike/client/router';
-import { formatCurrency } from '@/lib/formatCurrency';
 
 // Sanctioned exception (see DESIGN_SYSTEM.md): the featured pricing card uses this
 // specific gradient/ring hex pair instead of design tokens. Kept as a single constant
@@ -133,12 +132,16 @@ const LandingPricingSection = () => {
                             {isFree ? t('landing_page.pricing.free_price') : t('landing_page.pricing.price_per_period', { price: pack.getFormattedPrice(i18n.language), period: periodSuffix })}
                         </p>
                     </div>
-                    {!isFree && (
+                    {/* KAN-84: a separate "{{includedBusinesses}} included" line here, next to
+                        the "{{maxBusinesses}} businesses" feature-list bullet below, read as
+                        contradictory — they're unrelated pricing-model facts (what the base
+                        price bundles vs. the hard cap you can pay up to add more) shown with
+                        nothing connecting them. One combined line now explains the relationship
+                        when there's actually a gap to explain; otherwise the feature-list bullet
+                        alone already says everything there is to say. */}
+                    {!isFree && pack.getBusinessesScalingNote(t, i18n.language, "management:plans_page.") && (
                         <p className={cn("text-xs font-medium mt-1", isHighlighted ? "text-white" : "text-muted-foreground")}>
-                            {t("management:plans_page.included_businesses", { count: pack.includedBusinesses })}
-                            {pack.extraBusinessPrice > 0 && (
-                                <> · {t("management:plans_page.extra_business_price", { price: formatCurrency(pack.extraBusinessPrice, pack.currency, i18n.language) })}</>
-                            )}
+                            {pack.getBusinessesScalingNote(t, i18n.language, "management:plans_page.")}
                         </p>
                     )}
                     <CardDescription className={cn("text-sm mt-4 min-h-[40px]", isHighlighted ? 'text-white' : 'text-muted-foreground')}>

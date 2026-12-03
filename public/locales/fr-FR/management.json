@@ -3852,6 +3852,8 @@
     "included_businesses_one": "{{count}} établissement inclus",
     "included_businesses_other": "{{count}} établissements inclus",
     "extra_business_price": "+{{price}} par établissement supplémentaire",
+    "businesses_summary_included_up_to_one": "Inclut {{count}} établissement, jusqu'à {{max}} pour +{{price}} chacun",
+    "businesses_summary_included_up_to_other": "Inclut {{count}} établissements, jusqu'à {{max}} pour +{{price}} chacun",
     "estimated_at_checkout": "Estimé — confirmé au paiement",
     "businesses": "Établissements",
     "staff": "Personnel",

@@ -294,12 +294,15 @@ const PlansPage: React.FC = () => {
                       {t("plans_page.minimum_businesses", { count: pack.minBusinesses })}
                     </p>
                   )}
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {t("plans_page.included_businesses", { count: pack.includedBusinesses })}
-                    {pack.extraBusinessPrice > 0 && (
-                      <> · {t("plans_page.extra_business_price", { price: formatCurrency(pack.extraBusinessPrice, pack.currency, i18n.language) })}</>
-                    )}
-                  </p>
+                  {/* KAN-84: a separate "included" line here, next to the spec grid's own
+                      "Businesses: {{maxBusinesses}}" entry below, read as contradictory — one
+                      combined line when there's a gap between included and max to explain;
+                      nothing extra when the spec grid alone already covers it. */}
+                  {pack.getBusinessesScalingNote(t, i18n.language) && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {pack.getBusinessesScalingNote(t, i18n.language)}
+                    </p>
+                  )}
                   {/* P1-23 (QA round 4, 2026-11-19): rendered unconditionally, even for the €0
                       Free plan, where "confirmed at checkout" makes no sense — nothing is
                       charged. */}

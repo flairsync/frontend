@@ -115,12 +115,16 @@ export function ChangePlanModal({ open, onOpenChange, subscription }: ChangePlan
                                                 /{pack.pricingType === "monthly" ? "mo" : pack.pricingType === "yearly" ? "yr" : "qtr"}
                                             </span>
                                         </div>
-                                        <p className="text-xs text-muted-foreground mb-4">
-                                            {t("plans_page.included_businesses", { count: pack.includedBusinesses })}
-                                            {pack.extraBusinessPrice > 0 && (
-                                                <> · {t("plans_page.extra_business_price", { price: formatCurrency(pack.extraBusinessPrice, pack.currency, i18n.language) })}</>
-                                            )}
-                                        </p>
+                                        {/* KAN-84: a separate "included" line here, next to the
+                                            "businesses_count" feature-list bullet below, read as
+                                            contradictory (unrelated pricing facts shown with nothing
+                                            connecting them) — one combined line when there's a gap to
+                                            explain; nothing extra when the bullet alone covers it.
+                                            The wrapper keeps the mb-4 spacing either way, so cards
+                                            without a note don't lose the gap above the feature list. */}
+                                        <div className="text-xs text-muted-foreground mb-4">
+                                            {pack.getBusinessesScalingNote(t, i18n.language)}
+                                        </div>
                                         <ul className="text-sm space-y-1.5 mb-6 flex-1 text-muted-foreground">
                                             <li className="flex items-center gap-2">
                                                 <Check className="h-4 w-4 text-primary shrink-0" />

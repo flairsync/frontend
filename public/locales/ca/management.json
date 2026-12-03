@@ -3852,6 +3852,8 @@
     "included_businesses_one": "{{count}} negoci inclòs",
     "included_businesses_other": "{{count}} negocis inclosos",
     "extra_business_price": "+{{price}} per negoci addicional",
+    "businesses_summary_included_up_to_one": "Inclou {{count}} negoci, fins a {{max}} per +{{price}} cadascun",
+    "businesses_summary_included_up_to_other": "Inclou {{count}} negocis, fins a {{max}} per +{{price}} cadascun",
     "estimated_at_checkout": "Estimat — es confirma en pagar",
     "businesses": "Negocis",
     "staff": "Personal",
