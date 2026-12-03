@@ -113,6 +113,41 @@ test.describe("Public business page lets a guest order directly (KAN-73, KAN-101
         await expect(favoriteButton).toHaveAttribute("aria-pressed", /true|false/);
     });
 
+    test("closing the item sheet returns focus to the item that opened it, not <body> (KAN-124 follow-up)", async ({ page }) => {
+        await page.goto(`/business/${BUSINESS_SLUG}`);
+        await page.locator("#menu-section").scrollIntoViewIfNeeded();
+
+        const firstItemRow = page.locator("#menu-section .cursor-pointer, #menu-section button").first();
+        await firstItemRow.focus();
+        await firstItemRow.press("Enter");
+
+        const sheet = page.getByRole("dialog");
+        await expect(sheet).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(sheet).not.toBeVisible();
+
+        await expect(firstItemRow).toBeFocused();
+    });
+
+    test("closing the cart sheet returns focus to the floating cart button, not <body> (KAN-124 follow-up)", async ({ page }) => {
+        await page.goto(`/business/${BUSINESS_SLUG}`);
+        await page.locator("#menu-section").scrollIntoViewIfNeeded();
+
+        const firstItemRow = page.locator("#menu-section .cursor-pointer, #menu-section button").first();
+        await firstItemRow.click();
+        await page.getByRole("button", { name: /add to order/i }).click();
+
+        const cartButton = page.getByRole("button", { name: /your order/i });
+        await cartButton.click();
+
+        const sheet = page.getByRole("dialog");
+        await expect(sheet).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(sheet).not.toBeVisible();
+
+        await expect(page.getByRole("button", { name: /your order/i })).toBeFocused();
+    });
+
     test("menu items show a visible, always-on Add control (not hover-only) and open a real cart", async ({ page }) => {
         await page.goto(`/business/${BUSINESS_SLUG}`);
         await page.locator("#menu-section").scrollIntoViewIfNeeded();

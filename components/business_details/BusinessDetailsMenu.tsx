@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import {
@@ -57,6 +57,21 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedItem, setSelectedItem] = useState<BusinessMenuItem | null>(null);
     const [isCartOpen, setIsCartOpen] = useState(false);
+    const itemTriggerRef = useRef<HTMLButtonElement | null>(null);
+    const cartTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+    // KAN-124 follow-up: unlike the item buttons above, the floating cart button itself
+    // unmounts while the cart sheet is open (`!isCartOpen` in its render condition below),
+    // so a ref captured at click time is already gone by the time the sheet closes —
+    // this instead waits for it to remount (effect runs after render) and focuses it then,
+    // only on an actual close (not on initial mount, when isCartOpen starts false).
+    const wasCartOpenRef = useRef(false);
+    useEffect(() => {
+        if (wasCartOpenRef.current && !isCartOpen) {
+            cartTriggerRef.current?.focus();
+        }
+        wasCartOpenRef.current = isCartOpen;
+    }, [isCartOpen]);
     const cart = usePublicOrderCart();
 
     // Dine-in is only offered here if this guest actually scanned this business's
@@ -157,8 +172,13 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                                                                 : undefined
                                                         }
                                                         className="group flex justify-between items-center p-4 rounded-2xl hover:bg-card hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-border/50 transition-all w-full text-left disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-                                                        onClick={() => {
+                                                        onClick={(e) => {
                                                             if (allowOrders) {
+                                                                // KAN-124 follow-up: these items open DinerMenuItemSheet via
+                                                                // controlled `open` state, not a real Radix Dialog.Trigger —
+                                                                // Radix's own focus-restore-on-close only knows about the
+                                                                // latter, so without this it drops focus to <body>.
+                                                                itemTriggerRef.current = e.currentTarget;
                                                                 setSelectedItem(item);
                                                             }
                                                         }}
@@ -209,7 +229,10 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
 
             <DinerMenuItemSheet
                 item={selectedItem}
-                onClose={() => setSelectedItem(null)}
+                onClose={() => {
+                    setSelectedItem(null);
+                    itemTriggerRef.current?.focus();
+                }}
                 currency={business.currency || "EUR"}
                 onAdd={cart.addToCart}
             />
@@ -230,6 +253,7 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                 // always reserves the row above it rather than risk the two overlapping.
                 <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-50">
                     <Button
+                        ref={cartTriggerRef}
                         onClick={() => setIsCartOpen(true)}
                         className="rounded-full shadow-xl px-5 py-3.5 gap-3 text-base font-semibold h-auto"
                     >
