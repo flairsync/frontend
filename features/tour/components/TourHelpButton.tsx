@@ -52,14 +52,24 @@ export function TourHelpButton() {
             <span className="absolute inset-0 rounded-full bg-primary/25 group-hover:animate-ping pointer-events-none" />
           )}
 
+          {/* KAN-113: idle, this used to be a full pill (icon + label) at rest, which was
+              wide/tall enough to land on top of in-page Save buttons that happen to fall
+              into this same bottom-left corner once an accordion section expands (global
+              bottom padding on the scroll container only helps overlaps at the very end
+              of the page, not a mid-page one). Collapsing to a round icon-only button at
+              rest — label only reveals on hover/focus, like a standard FAB — shrinks the
+              footprint instead of trying to guess every page's layout. */}
           <motion.button
             onClick={handleClick}
+            aria-label={isActive ? t('tour_help_button.end') : t('tour_help_button.start')}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className={`
-              relative flex items-center gap-2 rounded-full shadow-lg px-4 py-2.5
-              text-sm font-medium transition-colors duration-200
-              ring-1 ring-white/10
+              group/btn relative flex items-center gap-2 rounded-full shadow-lg
+              h-11 w-11 hover:w-auto hover:px-4 focus-visible:w-auto focus-visible:px-4
+              text-sm font-medium transition-[width,padding] duration-200
+              justify-center hover:justify-start focus-visible:justify-start
+              ring-1 ring-white/10 overflow-hidden
               ${isActive
                 ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90'
                 : 'bg-primary text-primary-foreground hover:bg-primary/90'
@@ -71,23 +81,14 @@ export function TourHelpButton() {
               initial={{ rotate: -30, opacity: 0 }}
               animate={{ rotate: 0, opacity: 1 }}
               transition={{ duration: 0.2 }}
-              className="flex items-center"
+              className="flex items-center shrink-0"
             >
               {isActive ? <X size={15} /> : <Compass size={15} />}
             </motion.span>
 
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={isActive ? 'end' : 'start'}
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                transition={{ duration: 0.15 }}
-                className="overflow-hidden whitespace-nowrap"
-              >
-                {isActive ? t('tour_help_button.end') : t('tour_help_button.start')}
-              </motion.span>
-            </AnimatePresence>
+            <span className="hidden group-hover/btn:inline group-focus-visible/btn:inline overflow-hidden whitespace-nowrap">
+              {isActive ? t('tour_help_button.end') : t('tour_help_button.start')}
+            </span>
           </motion.button>
 
           {!isActive && (
