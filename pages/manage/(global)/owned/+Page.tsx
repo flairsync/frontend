@@ -79,8 +79,17 @@ const OwnedPage = () => {
                                     than Overview/Billing — now the shared helper.
                                     KAN-115 (round 14): `truncate` cut the name to one line even when
                                     the card had room for two — line-clamp-2 uses that room first and
-                                    only ellipsizes once it's genuinely out of space. */}
-                                <CardHeader className="flex flex-row items-start justify-between gap-3 pb-2">
+                                    only ellipsizes once it's genuinely out of space.
+                                    KAN-115 (round 15): the name+avatar group had no flex-grow and
+                                    CardTitle had no min-w-0/break-words, so a single-word name (no
+                                    spaces to wrap at) was squeezed into whatever sliver of width was
+                                    left beside the date and then hard-clipped by the Card's own
+                                    overflow-hidden (rounded corners) instead of wrapping within its
+                                    2 allowed lines — the name now gets the full row width, and
+                                    break-words lets a long single word wrap mid-word rather than
+                                    overflow. The date moves below the name so it never competes with
+                                    it for width in the first place. */}
+                                <CardHeader className="flex flex-col gap-1 pb-2">
                                     <div className="flex items-start gap-3 min-w-0">
                                         <Avatar className="h-10 w-10 border border-border shadow-sm shrink-0">
                                             <AvatarImage src={biz.logo} alt={biz.name} />
@@ -88,11 +97,11 @@ const OwnedPage = () => {
                                                 {biz.name.charAt(0).toUpperCase()}
                                             </AvatarFallback>
                                         </Avatar>
-                                        <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-2">
+                                        <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-2 min-w-0 flex-1 break-words">
                                             {biz.name}
                                         </CardTitle>
                                     </div>
-                                    <span className="text-xs text-muted-foreground font-medium whitespace-nowrap shrink-0">
+                                    <span className="text-xs text-muted-foreground font-medium pl-[52px]">
                                         {formatDate(biz.createdAt, i18n.language)}
                                     </span>
                                 </CardHeader>
