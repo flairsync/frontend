@@ -187,6 +187,126 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
     const isCanceledWithFutureAccess = (sub: Subscription) =>
         sub.status === SubscriptionStatus.CANCELED && sub.endsAt != null && sub.endsAt > new Date();
 
+    // KAN-116 (round 14): the earlier fix (tighter padding, a shorter status pill) still
+    // left a 5-column table — Plan, Started, Price, Status, Actions, every cell pinned to
+    // whitespace-nowrap — too wide for a 935px card regardless of padding. Below lg, this
+    // renders as stacked cards instead of a table at all, so there's nothing to scroll and
+    // Actions is never pushed off-screen; the Status/Actions cell content is shared between
+    // both layouts so there's one place that knows what a subscription's actions are.
+    const renderActions = (sub: Subscription) => {
+        const isCancelled = isCanceledWithFutureAccess(sub);
+        const canCancel = CANCELLABLE_STATUSES.includes(sub.status);
+        const canResume = isCancelled;
+        const canChangePlan = PLAN_CHANGEABLE_STATUSES.includes(sub.status);
+        const isPending = sub.status === SubscriptionStatus.PENDING;
+        const isExpired = sub.status === SubscriptionStatus.EXPIRED;
+        const isPastDue = sub.status === SubscriptionStatus.PAST_DUE;
+        const syncingThis = activeSyncId === sub.id;
+        const resumingThis = activeResumeId === sub.id;
+        const cancelingThis = activeCancelId === sub.id;
+
+        return (
+            <div className="flex items-center gap-2">
+                {isPending && (
+                    <Button size="sm" variant="outline" disabled={syncingThis} onClick={() => handleSync(sub)}>
+                        <RefreshCw className={cn("h-3.5 w-3.5 mr-1", syncingThis && "animate-spin")} />
+                        {t("billing_invoices_table.refresh_status")}
+                    </Button>
+                )}
+                {isExpired && (
+                    <a href="/manage/plans">
+                        <Button size="sm" variant="default">
+                            {t("billing_invoices_table.re_subscribe")}
+                        </Button>
+                    </a>
+                )}
+                {canResume && (
+                    <Button size="sm" variant="default" disabled={resumingThis} onClick={() => handleResume(sub)}>
+                        {resumingThis ? (
+                            <RefreshCw className="h-3.5 w-3.5 animate-spin mr-1" />
+                        ) : (
+                            <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                        )}
+                        {t("billing_invoices_table.resume")}
+                    </Button>
+                )}
+
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <span className="sr-only">{t("billing_invoices_table.open_menu")}</span>
+                            <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-48">
+                        <DropdownMenuLabel>{t("billing_invoices_table.col_actions")}</DropdownMenuLabel>
+
+                        <DropdownMenuItem onClick={() => handleShowInvoices(sub)}>
+                            <FileText className="mr-2 h-4 w-4 text-indigo-600" />
+                            {t("billing_invoices_table.show_invoices")}
+                        </DropdownMenuItem>
+
+                        {canChangePlan && (
+                            <DropdownMenuItem onClick={() => setChangePlanSub(sub)}>
+                                <LayoutGrid className="mr-2 h-4 w-4 text-violet-600" />
+                                {t("billing_invoices_table.change_plan")}
+                            </DropdownMenuItem>
+                        )}
+
+                        {isPastDue && (
+                            <DropdownMenuItem onClick={handleOpenPortal}>
+                                <ExternalLink className="mr-2 h-4 w-4 text-orange-600" />
+                                {t("billing_invoices_table.billing_portal")}
+                            </DropdownMenuItem>
+                        )}
+
+                        <DropdownMenuSeparator />
+
+                        <DropdownMenuItem onClick={() => handleSync(sub)} disabled={syncingThis}>
+                            <RefreshCw className={cn("mr-2 h-4 w-4 text-green-600", syncingThis && "animate-spin")} />
+                            {syncingThis ? t("billing_invoices_table.syncing") : t("billing_invoices_table.refresh_status")}
+                        </DropdownMenuItem>
+
+                        <DropdownMenuItem>
+                            <LifeBuoy className="mr-2 h-4 w-4 text-blue-600" />
+                            {t("billing_invoices_table.contact_support")}
+                        </DropdownMenuItem>
+
+                        {canCancel && (
+                            <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                    disabled={cancelingThis}
+                                    className="text-destructive focus:text-destructive focus:bg-destructive/10"
+                                    onClick={() => setCancelConfirmSub(sub)}
+                                >
+                                    <XCircle className="mr-2 h-4 w-4" />
+                                    {cancelingThis ? t("billing_invoices_table.cancelling") : t("billing_invoices_table.cancel_subscription")}
+                                </DropdownMenuItem>
+                            </>
+                        )}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+        );
+    };
+
+    const renderStatus = (sub: Subscription) => (
+        <div className="flex items-center gap-2">
+            <StatusBadge subscription={sub} />
+            <Button
+                variant="ghost"
+                size="icon"
+                className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+                title={t("billing_invoices_table.refresh_status")}
+                disabled={activeSyncId === sub.id}
+                onClick={() => handleSync(sub)}
+            >
+                <RefreshCw className={cn("h-3.5 w-3.5", activeSyncId === sub.id && "animate-spin")} />
+            </Button>
+        </div>
+    );
+
     return (
         <>
             <Card className="border border-zinc-200 shadow-sm">
@@ -198,181 +318,113 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                 </CardHeader>
                 <CardContent>
                     {subscriptions.length > 0 ? (
-                        /* KAN-116: px-4 (the shadcn default) on 5 columns added up to real
-                           width at 935px — px-3 plus the shorter status pill above gets this
-                           fitting without horizontal scroll at that width and up. */
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="px-3">{t("billing_invoices_table.col_plan")}</TableHead>
-                                    <TableHead className="px-3">{t("billing_invoices_table.col_started")}</TableHead>
-                                    <TableHead className="px-3">{t("billing_invoices_table.col_price")}</TableHead>
-                                    <TableHead className="px-3">{t("billing_invoices_table.col_status")}</TableHead>
-                                    <TableHead className="px-3">{t("billing_invoices_table.col_actions")}</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
+                        <>
+                            {/* Desktop/wide: a real table. KAN-116 (round 14): below lg this table
+                                stops rendering at all (see the stacked-card layout further down) —
+                                the earlier fix (tighter padding, a shorter status pill) still left
+                                this too wide for a 935px card regardless of padding. */}
+                            <div className="hidden lg:block">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="px-3">{t("billing_invoices_table.col_plan")}</TableHead>
+                                            <TableHead className="px-3">{t("billing_invoices_table.col_started")}</TableHead>
+                                            <TableHead className="px-3">{t("billing_invoices_table.col_price")}</TableHead>
+                                            <TableHead className="px-3">{t("billing_invoices_table.col_status")}</TableHead>
+                                            <TableHead className="px-3">{t("billing_invoices_table.col_actions")}</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {subscriptions.map((sub) => {
+                                            const isCancelled = isCanceledWithFutureAccess(sub);
+
+                                            return (
+                                                <React.Fragment key={sub.id}>
+                                                    <TableRow className={cn(isCancelled && "bg-amber-50/50")}>
+                                                        <TableCell className="px-3 font-medium">
+                                                            {sub.pack?.name}
+                                                            <span className="text-xs text-muted-foreground ml-1">
+                                                                ({sub.pack?.pricingType})
+                                                            </span>
+                                                        </TableCell>
+                                                        <TableCell className="px-3 text-sm text-muted-foreground whitespace-nowrap">
+                                                            {sub.getStartDate(i18n.language)}
+                                                        </TableCell>
+                                                        <TableCell className="px-3 text-sm whitespace-nowrap">
+                                                            {sub.pack?.price} {sub.pack?.currency}
+                                                        </TableCell>
+                                                        <TableCell className="px-3">{renderStatus(sub)}</TableCell>
+                                                        <TableCell className="px-3">{renderActions(sub)}</TableCell>
+                                                    </TableRow>
+
+                                                    {/* Warning banner for canceled subscriptions with future access */}
+                                                    {isCancelled && (
+                                                        <TableRow className="bg-amber-50 hover:bg-amber-50">
+                                                            <TableCell colSpan={5} className="py-2 px-4">
+                                                                <p className="text-amber-700 text-sm">
+                                                                    {t("billing_invoices_table.cancelled_banner_prefix")}{" "}
+                                                                    <strong>{sub.getEndDate(i18n.language)}</strong>.
+                                                                    {" "}{t("billing_invoices_table.cancelled_banner_suffix")}
+                                                                </p>
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    )}
+                                                </React.Fragment>
+                                            );
+                                        })}
+                                    </TableBody>
+                                </Table>
+                            </div>
+
+                            {/* Narrow: stacked cards, one per subscription — Plan/Started/Price/Status
+                                all fit the card's own width since nothing has to share a row with
+                                anything else, and Actions is a normal block-level row, never clipped
+                                or pushed off-screen. */}
+                            <div className="lg:hidden space-y-3">
                                 {subscriptions.map((sub) => {
                                     const isCancelled = isCanceledWithFutureAccess(sub);
-                                    const canCancel = CANCELLABLE_STATUSES.includes(sub.status);
-                                    const canResume = isCancelled;
-                                    const canChangePlan = PLAN_CHANGEABLE_STATUSES.includes(sub.status);
-                                    const isPending = sub.status === SubscriptionStatus.PENDING;
-                                    const isExpired = sub.status === SubscriptionStatus.EXPIRED;
-                                    const isPastDue = sub.status === SubscriptionStatus.PAST_DUE;
-                                    const syncingThis = activeSyncId === sub.id;
-                                    const cancelingThis = activeCancelId === sub.id;
-                                    const resumingThis = activeResumeId === sub.id;
 
                                     return (
-                                        <React.Fragment key={sub.id}>
-                                            <TableRow className={cn(isCancelled && "bg-amber-50/50")}>
-                                                <TableCell className="px-3 font-medium">
-                                                    {sub.pack?.name}
-                                                    <span className="text-xs text-muted-foreground ml-1">
-                                                        ({sub.pack?.pricingType})
-                                                    </span>
-                                                </TableCell>
-                                                <TableCell className="px-3 text-sm text-muted-foreground whitespace-nowrap">
-                                                    {sub.getStartDate(i18n.language)}
-                                                </TableCell>
-                                                <TableCell className="px-3 text-sm whitespace-nowrap">
-                                                    {sub.pack?.price} {sub.pack?.currency}
-                                                </TableCell>
-                                                <TableCell className="px-3">
-                                                    <div className="flex items-center gap-2">
-                                                        <StatusBadge subscription={sub} />
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="icon"
-                                                            className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
-                                                            title={t("billing_invoices_table.refresh_status")}
-                                                            disabled={syncingThis}
-                                                            onClick={() => handleSync(sub)}
-                                                        >
-                                                            <RefreshCw className={cn("h-3.5 w-3.5", syncingThis && "animate-spin")} />
-                                                        </Button>
-                                                    </div>
-                                                </TableCell>
-                                                <TableCell className="px-3">
-                                                    <div className="flex items-center gap-2">
-                                                        {/* Primary CTA button per status */}
-                                                        {isPending && (
-                                                            <Button
-                                                                size="sm"
-                                                                variant="outline"
-                                                                disabled={syncingThis}
-                                                                onClick={() => handleSync(sub)}
-                                                            >
-                                                                {syncingThis ? (
-                                                                    <RefreshCw className="h-3.5 w-3.5 animate-spin mr-1" />
-                                                                ) : (
-                                                                    <RefreshCw className="h-3.5 w-3.5 mr-1" />
-                                                                )}
-                                                                {t("billing_invoices_table.refresh_status")}
-                                                            </Button>
-                                                        )}
-                                                        {isExpired && (
-                                                            <a href="/manage/plans">
-                                                                <Button size="sm" variant="default">
-                                                                    {t("billing_invoices_table.re_subscribe")}
-                                                                </Button>
-                                                            </a>
-                                                        )}
-                                                        {canResume && (
-                                                            <Button
-                                                                size="sm"
-                                                                variant="default"
-                                                                disabled={resumingThis}
-                                                                onClick={() => handleResume(sub)}
-                                                            >
-                                                                {resumingThis ? (
-                                                                    <RefreshCw className="h-3.5 w-3.5 animate-spin mr-1" />
-                                                                ) : (
-                                                                    <RotateCcw className="h-3.5 w-3.5 mr-1" />
-                                                                )}
-                                                                {t("billing_invoices_table.resume")}
-                                                            </Button>
-                                                        )}
-
-                                                        {/* Dropdown for secondary actions */}
-                                                        <DropdownMenu>
-                                                            <DropdownMenuTrigger asChild>
-                                                                <Button variant="ghost" className="h-8 w-8 p-0">
-                                                                    <span className="sr-only">{t("billing_invoices_table.open_menu")}</span>
-                                                                    <MoreHorizontal className="h-4 w-4" />
-                                                                </Button>
-                                                            </DropdownMenuTrigger>
-                                                            <DropdownMenuContent align="end" className="w-48">
-                                                                <DropdownMenuLabel>{t("billing_invoices_table.col_actions")}</DropdownMenuLabel>
-
-                                                                <DropdownMenuItem onClick={() => handleShowInvoices(sub)}>
-                                                                    <FileText className="mr-2 h-4 w-4 text-indigo-600" />
-                                                                    {t("billing_invoices_table.show_invoices")}
-                                                                </DropdownMenuItem>
-
-                                                                {canChangePlan && (
-                                                                    <DropdownMenuItem onClick={() => setChangePlanSub(sub)}>
-                                                                        <LayoutGrid className="mr-2 h-4 w-4 text-violet-600" />
-                                                                        {t("billing_invoices_table.change_plan")}
-                                                                    </DropdownMenuItem>
-                                                                )}
-
-                                                                {isPastDue && (
-                                                                    <DropdownMenuItem onClick={handleOpenPortal}>
-                                                                        <ExternalLink className="mr-2 h-4 w-4 text-orange-600" />
-                                                                        {t("billing_invoices_table.billing_portal")}
-                                                                    </DropdownMenuItem>
-                                                                )}
-
-                                                                <DropdownMenuSeparator />
-
-                                                                <DropdownMenuItem onClick={() => handleSync(sub)} disabled={syncingThis}>
-                                                                    <RefreshCw className={cn("mr-2 h-4 w-4 text-green-600", syncingThis && "animate-spin")} />
-                                                                    {syncingThis ? t("billing_invoices_table.syncing") : t("billing_invoices_table.refresh_status")}
-                                                                </DropdownMenuItem>
-
-                                                                <DropdownMenuItem>
-                                                                    <LifeBuoy className="mr-2 h-4 w-4 text-blue-600" />
-                                                                    {t("billing_invoices_table.contact_support")}
-                                                                </DropdownMenuItem>
-
-                                                                {canCancel && (
-                                                                    <>
-                                                                        <DropdownMenuSeparator />
-                                                                        <DropdownMenuItem
-                                                                            disabled={cancelingThis}
-                                                                            className="text-destructive focus:text-destructive focus:bg-destructive/10"
-                                                                            onClick={() => setCancelConfirmSub(sub)}
-                                                                        >
-                                                                            <XCircle className="mr-2 h-4 w-4" />
-                                                                            {cancelingThis ? t("billing_invoices_table.cancelling") : t("billing_invoices_table.cancel_subscription")}
-                                                                        </DropdownMenuItem>
-                                                                    </>
-                                                                )}
-                                                            </DropdownMenuContent>
-                                                        </DropdownMenu>
-                                                    </div>
-                                                </TableCell>
-                                            </TableRow>
-
-                                            {/* Warning banner for canceled subscriptions with future access */}
-                                            {isCancelled && (
-                                                <TableRow className="bg-amber-50 hover:bg-amber-50">
-                                                    <TableCell colSpan={5} className="py-2 px-4">
-                                                        <p className="text-amber-700 text-sm">
-                                                            {t("billing_invoices_table.cancelled_banner_prefix")}{" "}
-                                                            <strong>{sub.getEndDate(i18n.language)}</strong>.
-                                                            {" "}{t("billing_invoices_table.cancelled_banner_suffix")}
-                                                        </p>
-                                                    </TableCell>
-                                                </TableRow>
+                                        <div
+                                            key={sub.id}
+                                            className={cn(
+                                                "rounded-lg border border-zinc-200 p-4 space-y-3",
+                                                isCancelled && "bg-amber-50/50 border-amber-200"
                                             )}
-                                        </React.Fragment>
+                                        >
+                                            <div className="flex items-start justify-between gap-3">
+                                                <div>
+                                                    <p className="font-medium">
+                                                        {sub.pack?.name}
+                                                        <span className="text-xs text-muted-foreground ml-1">
+                                                            ({sub.pack?.pricingType})
+                                                        </span>
+                                                    </p>
+                                                    <p className="text-sm text-muted-foreground mt-0.5">
+                                                        {t("billing_invoices_table.col_started")}: {sub.getStartDate(i18n.language)}
+                                                        {" · "}
+                                                        {sub.pack?.price} {sub.pack?.currency}
+                                                    </p>
+                                                </div>
+                                                {renderStatus(sub)}
+                                            </div>
+
+                                            {isCancelled && (
+                                                <p className="text-amber-700 text-sm">
+                                                    {t("billing_invoices_table.cancelled_banner_prefix")}{" "}
+                                                    <strong>{sub.getEndDate(i18n.language)}</strong>.
+                                                    {" "}{t("billing_invoices_table.cancelled_banner_suffix")}
+                                                </p>
+                                            )}
+
+                                            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border">
+                                                {renderActions(sub)}
+                                            </div>
+                                        </div>
                                     );
                                 })}
-                            </TableBody>
-                        </Table>
+                            </div>
+                        </>
                     ) : (
                         <p className="text-zinc-500 text-sm">{t("billing_invoices_table.empty")}</p>
                     )}
