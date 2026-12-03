@@ -107,6 +107,12 @@ test.describe("Public business page lets a guest order directly (KAN-73, KAN-101
         expect(name?.trim()).not.toMatch(/item/i);
     });
 
+    test("favourite button exposes its toggle state via aria-pressed (KAN-120)", async ({ page }) => {
+        await page.goto(`/business/${BUSINESS_SLUG}`);
+        const favoriteButton = page.getByRole("button", { name: /favorite/i });
+        await expect(favoriteButton).toHaveAttribute("aria-pressed", /true|false/);
+    });
+
     test("menu items show a visible, always-on Add control (not hover-only) and open a real cart", async ({ page }) => {
         await page.goto(`/business/${BUSINESS_SLUG}`);
         await page.locator("#menu-section").scrollIntoViewIfNeeded();

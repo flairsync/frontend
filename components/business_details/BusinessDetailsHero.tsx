@@ -144,6 +144,7 @@ const BusinessDetailsHero = ({ profile }: BusinessDetailsHeroProps) => {
                             variant="outline"
                             size="icon"
                             onClick={toggleFavorite}
+                            aria-pressed={profile.isFavorite}
                             aria-label={t(profile.isFavorite ? "business_page.hero.unfavorite_button" : "business_page.hero.favorite_button", profile.isFavorite ? "Remove from favorites" : "Add to favorites")}
                             className={cn(
                                 "rounded-full transition-all duration-300",
