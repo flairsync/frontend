@@ -69,7 +69,8 @@
       },
       "add_button": "Aggiungi",
       "add_item_aria_label": "Aggiungi {{name}}, {{price}}",
-      "search_aria_label": "Cerca nel menù"
+      "search_aria_label": "Cerca nel menù",
+      "table_only_ordering_notice": "Ordinare qui è possibile solo scansionando il QR code del tuo tavolo."
     },
     "timing": {
       "section_title": "Orari di apertura",

@@ -69,7 +69,8 @@
       },
       "add_button": "Afegir",
       "add_item_aria_label": "Afegir {{name}}, {{price}}",
-      "search_aria_label": "Cercar al menú"
+      "search_aria_label": "Cercar al menú",
+      "table_only_ordering_notice": "Demanar aquí només està disponible escanejant el codi QR de la teva taula."
     },
     "timing": {
       "section_title": "Horari d'obertura",

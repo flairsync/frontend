@@ -34,6 +34,7 @@ import DinerMenuItemSheet from "@/components/diner-mode/DinerMenuItemSheet";
 import { BusinessOrderCartSheet } from "./BusinessOrderCartSheet";
 import { usePublicOrderCart } from "@/features/business-page/usePublicOrderCart";
 import { getTableCookie } from "@/utils/cookies";
+import { getPublicOrderingAvailability } from "@/lib/publicOrderingAvailability";
 
 interface BusinessDetailsMenuProps {
     menu: BusinessMenu;
@@ -79,9 +80,12 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
     // (KAN-73/KAN-92's same bug, here on the public page) — either is enough to let
     // the "Add"/click-to-order affordance show (KAN-101).
     const hasTableContext = getTableCookie()?.businessId === business.id;
-    const allowOrders =
-        business.allowOrders &&
-        (business.allowTakeawayOrdering || (business.allowTableOrdering && hasTableContext));
+    const { canOrder: allowOrders, tableOnlyNoTableContext } = getPublicOrderingAvailability({
+        allowOrders: business.allowOrders,
+        allowTableOrdering: business.allowTableOrdering,
+        allowTakeawayOrdering: business.allowTakeawayOrdering,
+        hasTableContext,
+    });
     const categories = menu.getOrderedCategories();
 
     const filteredCategories = categories.map(cat => {
@@ -116,6 +120,15 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                     />
                 </div>
             </div>
+
+            {tableOnlyNoTableContext && (
+                <div className="flex items-start gap-3 p-4 bg-muted rounded-2xl border border-border/50" role="status">
+                    <Info className="text-muted-foreground mt-0.5 shrink-0" size={18} />
+                    <p className="text-sm text-muted-foreground">
+                        {t("business_page.menu.table_only_ordering_notice", "Ordering here is only available by scanning the QR code on your table.")}
+                    </p>
+                </div>
+            )}
 
             {filteredCategories.length > 0 ? (
                 <Card className="border-border/50 shadow-2xl shadow-primary/5 rounded-[2rem] overflow-hidden">

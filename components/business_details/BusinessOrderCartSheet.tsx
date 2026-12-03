@@ -15,6 +15,7 @@ import { CartItem } from "@/features/diner-mode/DinerModeStore";
 import { DiscoveryBusinessProfile } from "@/models/discovery/DiscoveryBusinessProfile";
 import { useSubmitOrder } from "@/features/discovery/useDiscovery";
 import { getTableCookie } from "@/utils/cookies";
+import { getPublicOrderingAvailability } from "@/lib/publicOrderingAvailability";
 import { getDistanceInMeters } from "@/lib/locationUtils";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { toast } from "sonner";
@@ -51,8 +52,13 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
     // QR (the same proof assertTableAccessProven requires server-side) — there's no other
     // way to know which table they're at from this page.
     const tableCookie = useMemo(() => getTableCookie(), []);
-    const canDineIn = business.allowTableOrdering && tableCookie?.businessId === business.id;
-    const canTakeaway = business.allowTakeawayOrdering;
+    const hasTableContext = tableCookie?.businessId === business.id;
+    const { canDineIn, canTakeaway } = getPublicOrderingAvailability({
+        allowOrders: business.allowOrders,
+        allowTableOrdering: business.allowTableOrdering,
+        allowTakeawayOrdering: business.allowTakeawayOrdering,
+        hasTableContext,
+    });
 
     const [orderType, setOrderType] = useState<OrderType>(canDineIn ? "dine_in" : "takeaway");
     const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -132,7 +138,11 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
         onClose();
     };
 
-    const canSubmit = cart.length > 0 && !submitOrder.isPending && (business.allowOnlyNearbyOrders ? !!location : true);
+    // Mirrors BusinessDetailsMenu's tableOnlyNoTableContext gate: if neither order type is
+    // actually valid right now (e.g. the business later switched to table-only after items
+    // were already in the cart), there is nothing a submit here could succeed at (KAN-102).
+    const noValidOrderType = !canDineIn && !canTakeaway;
+    const canSubmit = cart.length > 0 && !noValidOrderType && !submitOrder.isPending && (business.allowOnlyNearbyOrders ? !!location : true);
 
     if (isSuccess) {
         return (
@@ -242,7 +252,16 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                             </div>
                         )}
 
-                        {business.allowOnlyNearbyOrders && orderType === "takeaway" && (
+                        {noValidOrderType && (
+                            <div className="flex items-start gap-3 p-4 bg-muted rounded-lg border border-border mb-4" role="status">
+                                <MapPin className="text-muted-foreground mt-1 shrink-0" size={18} />
+                                <p className="text-sm text-muted-foreground">
+                                    {t("business_page.menu.table_only_ordering_notice", "Ordering here is only available by scanning the QR code on your table.")}
+                                </p>
+                            </div>
+                        )}
+
+                        {!noValidOrderType && business.allowOnlyNearbyOrders && orderType === "takeaway" && (
                             <div className="space-y-3 p-4 bg-muted rounded-lg border border-border mb-4">
                                 <div className="flex items-start gap-3">
                                     <MapPin className="text-primary mt-1 shrink-0" size={18} />
