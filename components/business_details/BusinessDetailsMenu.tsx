@@ -1,11 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
-    AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -16,6 +16,7 @@ import {
     Pizza,
     CupSoda,
     ChevronRight,
+    ChevronDown,
     Search,
     Utensils,
     Info
@@ -107,29 +108,35 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                         <Accordion type="multiple" defaultValue={[categories[0]?.id]} className="divide-y divide-border/50">
                             {filteredCategories.map((category) => (
                                 <AccordionItem key={category.id} value={category.id} className="border-none">
-                                    {/* KAN-122: Radix wraps this trigger in an h3, and its default accessible
-                                        name is its full text content — which included the "N items available"
-                                        line below the category name. aria-label overrides that to just the
-                                        name; the count stays visible/readable in place, just not folded into
-                                        the heading's name. */}
-                                    <AccordionTrigger
-                                        aria-label={category.name}
-                                        className="flex items-center gap-4 px-8 py-6 hover:cursor-pointer hover:bg-muted/50 transition-all"
-                                    >
-                                        <div className="flex items-center gap-4 flex-1">
-                                            <div className="p-3 bg-muted rounded-2xl text-muted-foreground transition-all duration-300">
-                                                {getCategoryIcon(category.name)}
-                                            </div>
-                                            <div className="text-left">
-                                                <span className="text-lg font-bold block">
-                                                    {category.name}
-                                                </span>
-                                                <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
-                                                    {t("business_page.menu.items_count", { count: category.filteredItems.length })}
-                                                </span>
-                                            </div>
+                                    {/* KAN-122: Radix's own AccordionTrigger wraps everything passed to it
+                                        (including the "N items available" count below the name) inside an
+                                        h3, so the count was structurally part of the heading element, not
+                                        just its accessible name. asChild on the Header replaces that default
+                                        h3 with a plain div, and a real <h3> is placed by hand around just
+                                        the category name — the count stays visible in the same spot, as a
+                                        sibling, outside the heading entirely. */}
+                                    <AccordionPrimitive.Header asChild>
+                                        <div className="flex">
+                                            <AccordionPrimitive.Trigger
+                                                className="flex flex-1 items-center gap-4 px-8 py-6 hover:cursor-pointer hover:bg-muted/50 transition-all [&[data-state=open]>svg]:rotate-180"
+                                            >
+                                                <div className="flex items-center gap-4 flex-1">
+                                                    <div className="p-3 bg-muted rounded-2xl text-muted-foreground transition-all duration-300">
+                                                        {getCategoryIcon(category.name)}
+                                                    </div>
+                                                    <div className="text-left">
+                                                        <h3 className="text-lg font-bold block">
+                                                            {category.name}
+                                                        </h3>
+                                                        <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
+                                                            {t("business_page.menu.items_count", { count: category.filteredItems.length })}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
+                                            </AccordionPrimitive.Trigger>
                                         </div>
-                                    </AccordionTrigger>
+                                    </AccordionPrimitive.Header>
 
                                     <AccordionContent className="p-0">
                                         <div className="px-8 py-4 grid gap-4 border-t border-border/10">

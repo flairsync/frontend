@@ -73,6 +73,15 @@ const BusinessDetailsHero = ({ profile }: BusinessDetailsHeroProps) => {
 
     return (
         <div className="relative space-y-8">
+            {/* KAN-122: the business name below is also styled into 3 responsive variants
+                (desktop-with-media overlay, desktop-no-media, mobile) that all stay mounted
+                at once — only CSS visibility switches between them — so marking all three as
+                <h1> put 2 real h1 elements in the DOM at any given time. One real, always-
+                present heading here (visually hidden, not styled text) is the page's single
+                h1; the 3 variants below are demoted to plain text since they're purely
+                presentational duplicates of this name. */}
+            <h1 className="sr-only">{profile.name}</h1>
+
             {/* Carousel / Placeholder Section */}
             <div className="relative group">
                 {hasMedia ? (
@@ -188,7 +197,7 @@ const BusinessDetailsHero = ({ profile }: BusinessDetailsHeroProps) => {
                                                 className="w-12 h-12 rounded-2xl object-cover border-2 border-white/30 shadow-lg shrink-0"
                                             />
                                         )}
-                                        <h1 className="text-4xl lg:text-5xl font-bold text-white tracking-tight">{profile.name}</h1>
+                                        <p className="text-4xl lg:text-5xl font-bold text-white tracking-tight">{profile.name}</p>
                                     </div>
                                     <div className="flex items-center gap-4 text-white/70 flex-wrap">
                                         <div className="flex items-center gap-1">
@@ -261,7 +270,7 @@ const BusinessDetailsHero = ({ profile }: BusinessDetailsHeroProps) => {
                                     className="w-12 h-12 rounded-2xl object-cover border border-border/50 shadow-sm shrink-0"
                                 />
                             )}
-                            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight">{profile.name}</h1>
+                            <p className="text-4xl lg:text-5xl font-bold tracking-tight">{profile.name}</p>
                         </div>
                         <div className="flex items-center gap-4 text-muted-foreground flex-wrap">
                             <div className="flex items-center gap-1">
@@ -315,7 +324,7 @@ const BusinessDetailsHero = ({ profile }: BusinessDetailsHeroProps) => {
                                 className="w-10 h-10 rounded-xl object-cover border border-border/50 shadow-sm shrink-0"
                             />
                         )}
-                        <h1 className="text-3xl font-bold tracking-tight">{profile.name}</h1>
+                        <p className="text-3xl font-bold tracking-tight">{profile.name}</p>
                     </div>
                     <div className="flex items-center gap-3 text-muted-foreground text-sm flex-wrap">
                         <div className="flex items-center gap-1">

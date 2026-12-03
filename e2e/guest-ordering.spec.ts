@@ -96,6 +96,17 @@ test.describe("Guest ordering via scanned table (KAN-72, KAN-88)", () => {
 test.describe("Public business page lets a guest order directly (KAN-73, KAN-101)", () => {
     test.skip(!BUSINESS_SLUG, "Needs E2E_BUSINESS_SLUG — see e2e/README.md");
 
+    test("exactly one h1, and menu category headings don't fold the item count into their accessible name (KAN-122)", async ({ page }) => {
+        await page.goto(`/business/${BUSINESS_SLUG}`);
+        await expect(page.locator("h1")).toHaveCount(1);
+
+        await page.locator("#menu-section").scrollIntoViewIfNeeded();
+        const categoryHeading = page.locator("#menu-section").getByRole("heading").first();
+        await expect(categoryHeading).toBeVisible();
+        const name = await categoryHeading.textContent();
+        expect(name?.trim()).not.toMatch(/item/i);
+    });
+
     test("menu items show a visible, always-on Add control (not hover-only) and open a real cart", async ({ page }) => {
         await page.goto(`/business/${BUSINESS_SLUG}`);
         await page.locator("#menu-section").scrollIntoViewIfNeeded();
