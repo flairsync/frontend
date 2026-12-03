@@ -68,6 +68,7 @@
         "food": "Menjar"
       },
       "add_button": "Afegir",
+      "add_item_aria_label": "Afegir {{name}}, {{price}}",
       "search_aria_label": "Cercar al menú"
     },
     "timing": {

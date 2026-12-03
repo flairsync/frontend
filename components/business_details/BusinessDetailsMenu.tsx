@@ -133,46 +133,60 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
 
                                     <AccordionContent className="p-0">
                                         <div className="px-8 py-4 grid gap-4 border-t border-border/10">
-                                            {category.filteredItems.map((item) => (
-                                                <div
-                                                    key={item.id}
-                                                    className="group flex justify-between items-center p-4 rounded-2xl hover:bg-card hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-border/50 transition-all cursor-pointer"
-                                                    onClick={() => {
-                                                        if (allowOrders) {
-                                                            setSelectedItem(item);
+                                            {category.filteredItems.map((item) => {
+                                                const priceLabel = formatCurrency(item.price, business.currency || "EUR", i18n.language);
+                                                // KAN-124: a real <button> (not a clickable div) so keyboard/screen-reader
+                                                // users can reach and activate each item, not just mouse users. The
+                                                // accessible name names both the item and its price, since the visible
+                                                // "Add" badge alone wouldn't say which item it adds.
+                                                return (
+                                                    <button
+                                                        key={item.id}
+                                                        type="button"
+                                                        disabled={!allowOrders}
+                                                        aria-label={
+                                                            allowOrders
+                                                                ? t("business_page.menu.add_item_aria_label", "Add {{name}}, {{price}}", { name: item.name, price: priceLabel })
+                                                                : undefined
                                                         }
-                                                    }}
-                                                >
-                                                    <div className="space-y-1 flex-1">
-                                                        <div className="flex items-center gap-2">
-                                                            <span className="font-bold text-foreground block">{item.name}</span>
-                                                            {item.allergies && item.allergies.length > 0 && (
-                                                                <Badge variant="outline" className="h-5 px-1.5 border-amber-200 bg-amber-50 text-amber-700 text-[10px]">
-                                                                    <Info size={10} className="mr-1" />
-                                                                    {t("business_page.menu.allergy_badge", "Allergy Info")}
+                                                        className="group flex justify-between items-center p-4 rounded-2xl hover:bg-card hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-border/50 transition-all w-full text-left disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                                                        onClick={() => {
+                                                            if (allowOrders) {
+                                                                setSelectedItem(item);
+                                                            }
+                                                        }}
+                                                    >
+                                                        <div className="space-y-1 flex-1">
+                                                            <div className="flex items-center gap-2">
+                                                                <span className="font-bold text-foreground block">{item.name}</span>
+                                                                {item.allergies && item.allergies.length > 0 && (
+                                                                    <Badge variant="outline" className="h-5 px-1.5 border-amber-200 bg-amber-50 text-amber-700 text-[10px]">
+                                                                        <Info size={10} className="mr-1" />
+                                                                        {t("business_page.menu.allergy_badge", "Allergy Info")}
+                                                                    </Badge>
+                                                                )}
+                                                            </div>
+                                                            {item.description && (
+                                                                <span className="text-sm text-muted-foreground line-clamp-1">{item.description}</span>
+                                                            )}
+                                                        </div>
+                                                        <div className="flex items-center gap-4 ml-4">
+                                                            <span className="font-black text-primary bg-primary/5 px-3 py-1 rounded-lg">
+                                                                {priceLabel}
+                                                            </span>
+                                                            {allowOrders && (
+                                                                <Badge
+                                                                    variant="outline"
+                                                                    className="h-8 px-3 border-primary/30 bg-primary/10 text-primary font-semibold gap-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                                                                >
+                                                                    {t("business_page.menu.add_button", "Add")}
+                                                                    <ChevronRight size={14} />
                                                                 </Badge>
                                                             )}
                                                         </div>
-                                                        {item.description && (
-                                                            <span className="text-sm text-muted-foreground line-clamp-1">{item.description}</span>
-                                                        )}
-                                                    </div>
-                                                    <div className="flex items-center gap-4 ml-4">
-                                                        <span className="font-black text-primary bg-primary/5 px-3 py-1 rounded-lg">
-                                                            {formatCurrency(item.price, business.currency || "EUR", i18n.language)}
-                                                        </span>
-                                                        {allowOrders && (
-                                                            <Badge
-                                                                variant="outline"
-                                                                className="h-8 px-3 border-primary/30 bg-primary/10 text-primary font-semibold gap-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                                                            >
-                                                                {t("business_page.menu.add_button", "Add")}
-                                                                <ChevronRight size={14} />
-                                                            </Badge>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            ))}
+                                                    </button>
+                                                );
+                                            })}
                                         </div>
                                     </AccordionContent>
                                 </AccordionItem>

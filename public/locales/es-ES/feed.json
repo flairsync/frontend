@@ -68,6 +68,7 @@
         "food": "Comida"
       },
       "add_button": "Añadir",
+      "add_item_aria_label": "Añadir {{name}}, {{price}}",
       "search_aria_label": "Buscar en el menú"
     },
     "timing": {

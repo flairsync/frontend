@@ -68,6 +68,7 @@
         "food": "Food"
       },
       "add_button": "Add",
+      "add_item_aria_label": "Add {{name}}, {{price}}",
       "search_aria_label": "Search menu"
     },
     "timing": {
