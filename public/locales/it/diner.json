@@ -164,6 +164,7 @@
     "add_item_aria_label": "Aggiungi {{name}}"
   },
   "menu_page": {
+    "tab_title": "Menu – {{business}} | FlairSync",
     "unavailable_title": "Menu non disponibile",
     "unavailable_description": "Il menu non può essere caricato in questo momento.",
     "retry": "Riprova"

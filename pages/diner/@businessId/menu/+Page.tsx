@@ -1,5 +1,6 @@
 import React from 'react';
 import { usePageContext } from 'vike-react/usePageContext';
+import { useConfig } from 'vike-react/useConfig';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useDiscoveryMenu, useDiscoveryProfile } from '@/features/discovery/useDiscovery';
@@ -15,6 +16,14 @@ export default function DinerMenuPage() {
 
     const { data: profile } = useDiscoveryProfile(businessId);
     const { data: menu, isLoading, error, refetch } = useDiscoveryMenu(businessId);
+
+    // KAN-122: the tab title was a bare "FlairSync" regardless of which business's
+    // menu is open — not useful with several diner tabs open at once. Falls back to
+    // the generic title while the profile is still loading.
+    const config = useConfig();
+    if (profile?.name) {
+        config({ title: t('menu_page.tab_title', { business: profile.name }) });
+    }
 
     if (isLoading) {
         return (
