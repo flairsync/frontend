@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Compass, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTourStore } from '../tourStore';
+
+const REST_SIZE = 44; // h-11/w-11
+const CORNER_MARGIN = 24; // bottom-6/left-6
+const CLEARANCE = 12;
 
 export function TourHelpButton() {
   const { t } = useTranslation();
@@ -12,6 +16,8 @@ export function TourHelpButton() {
   const endTour = useTourStore((s) => s.endTour);
 
   const hasSteps = !!registeredSteps?.length;
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [liftPx, setLiftPx] = useState(0);
 
   // P1-18 (QA round 4, 2026-11-19): bottom-24/right-6 still wasn't enough clearance on short
   // pages (e.g. Staff -> Invitations, where the table's own pagination row also lands in that
@@ -25,6 +31,64 @@ export function TourHelpButton() {
     setDismissed(false);
   }, [registeredSteps]);
 
+  // KAN-113: per-page bottom padding only keeps this clear of content at the very end
+  // of the document — it does nothing for a mid-page primary action (e.g. an accordion
+  // section's own Save button) that happens to scroll into this exact corner. Instead of
+  // guessing every page's layout, actually check what's sitting under the button's rest
+  // position and lift it above that element's top edge whenever something is there.
+  useEffect(() => {
+    if (!hasSteps || dismissed) return;
+
+    const recalc = () => {
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      const x = Math.min(CORNER_MARGIN + REST_SIZE / 2, vw - 1);
+      const y = Math.max(vh - CORNER_MARGIN - REST_SIZE / 2, 0);
+
+      const hits = document.elementsFromPoint(x, y);
+      const blocker = hits.find((el) => {
+        if (wrapperRef.current?.contains(el)) return false;
+        return el.closest('button, a[href], [role="button"]') != null;
+      });
+
+      if (!blocker) {
+        setLiftPx(0);
+        return;
+      }
+      const target = blocker.closest('button, a[href], [role="button"]') as HTMLElement;
+      const rect = target.getBoundingClientRect();
+      setLiftPx(Math.max(0, vh - rect.top + CLEARANCE));
+    };
+
+    // elementsFromPoint + getBoundingClientRect on every raw mutation/scroll event
+    // would be wasteful (and MutationObserver fires on this very button's own style
+    // changes) — one rAF-coalesced recalc per frame is plenty for something that
+    // only needs to track where the viewport/layout currently stands.
+    let frame: number | null = null;
+    const schedule = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        recalc();
+      });
+    };
+
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true, capture: true });
+    window.addEventListener('resize', schedule);
+    // Catches layout shifts with no scroll/resize event at all (accordion expand,
+    // async content load) without needing every call site to report back.
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule, { capture: true });
+      window.removeEventListener('resize', schedule);
+      observer.disconnect();
+    };
+  }, [hasSteps, dismissed]);
+
   const handleClick = () => {
     if (isActive) {
       endTour();
@@ -37,11 +101,17 @@ export function TourHelpButton() {
     <AnimatePresence>
       {hasSteps && !dismissed && (
         <motion.div
+          ref={wrapperRef}
           // Several pages (e.g. the Rota) put their primary action — Publish,
           // Save — in that same bottom-right corner, either in-flow near the
           // page's end or in their own sticky footer. bottom-24 floats this
           // well clear of both, instead of sitting on top of them.
-          className="fixed bottom-6 left-6 z-[9990] flex items-center group"
+          //
+          // KAN-113: liftPx additionally clears whatever the collision check above
+          // found sitting under the button's rest position right now (a mid-page
+          // Save button that scrolled into this corner, a sticky action bar, etc).
+          className="fixed left-6 z-[9990] flex items-center group"
+          style={{ bottom: 24 + liftPx }}
           initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.9 }}
