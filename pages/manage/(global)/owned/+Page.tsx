@@ -74,18 +74,21 @@ const OwnedPage = () => {
                                 className="hover:shadow-lg transition-all border border-border group overflow-hidden"
                             >
                                 {/* KAN-115: name + date had no gap and could run together for a long
-                                    name; truncate the name and keep the date on its own line, pinned
-                                    to not wrap/shrink. KAN-111: toLocaleDateString() with no args gave
-                                    a different format than Overview/Billing — now the shared helper. */}
+                                    name; keep the date on its own line, pinned to not wrap/shrink.
+                                    KAN-111: toLocaleDateString() with no args gave a different format
+                                    than Overview/Billing — now the shared helper.
+                                    KAN-115 (round 14): `truncate` cut the name to one line even when
+                                    the card had room for two — line-clamp-2 uses that room first and
+                                    only ellipsizes once it's genuinely out of space. */}
                                 <CardHeader className="flex flex-row items-start justify-between gap-3 pb-2">
-                                    <div className="flex items-center gap-3 min-w-0">
+                                    <div className="flex items-start gap-3 min-w-0">
                                         <Avatar className="h-10 w-10 border border-border shadow-sm shrink-0">
                                             <AvatarImage src={biz.logo} alt={biz.name} />
                                             <AvatarFallback className="bg-blue-50 text-blue-600 font-bold">
                                                 {biz.name.charAt(0).toUpperCase()}
                                             </AvatarFallback>
                                         </Avatar>
-                                        <CardTitle className="text-lg group-hover:text-primary transition-colors truncate">
+                                        <CardTitle className="text-lg group-hover:text-primary transition-colors line-clamp-2">
                                             {biz.name}
                                         </CardTitle>
                                     </div>
@@ -108,8 +111,13 @@ const OwnedPage = () => {
                                         </div>
 
                                         {/* KAN-115: "View Dashboard" was wrapping onto two lines next to
-                                            Settings on narrower cards — keep both actions on one line. */}
-                                        <div className="pt-4 flex items-center justify-between gap-2 border-t border-border">
+                                            Settings on narrower cards — keep both actions on one line
+                                            where there's room. KAN-115 (round 14): at 935px there wasn't
+                                            room, and the Card's own overflow-hidden (for its rounded
+                                            corners/hover effect) clipped "Settings" to "Setting" instead
+                                            of wrapping — flex-wrap lets this row drop to two lines
+                                            instead of overflowing the card at all. */}
+                                        <div className="pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border">
                                             <a
                                                 href={`/manage/${biz.id}/owner/home`}
                                                 className="inline-flex items-center whitespace-nowrap text-primary text-sm font-semibold hover:text-primary/80 transition-colors gap-1 group/link"
