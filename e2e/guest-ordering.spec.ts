@@ -128,6 +128,13 @@ test.describe("Public business page lets a guest order directly (KAN-73, KAN-101
         await cartButton.click();
 
         await expect(page.getByRole("button", { name: /confirm order/i })).toBeVisible();
+
+        // KAN-102 regression: with no table context, the cart must not offer an
+        // Order Type choice at all (dine-in is never valid here) — it must create
+        // takeaway orders only. If a shared order-type component or a bad merge ever
+        // reintroduces the dine-in/takeaway radio on this bare page visit, this fails.
+        await expect(page.getByRole("radiogroup")).toHaveCount(0);
+        await expect(page.getByText(/dine.?in/i)).toHaveCount(0);
     });
 });
 
