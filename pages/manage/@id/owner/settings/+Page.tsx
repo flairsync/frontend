@@ -477,10 +477,12 @@ const BusinessSettingsPage = () => {
                             <div className="divide-y divide-border/60 pl-6 border-l-2 border-muted">
                                 <div className="flex items-center justify-between py-2.5 rounded-sm transition-colors hover:bg-muted/50">
                                     <div className="space-y-0.5">
-                                        <Label>{t("settings_page.reservations_orders.require_order_confirmation.label")}</Label>
-                                        <p className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.require_order_confirmation.desc")}</p>
+                                        <Label id="require-order-confirmation-label">{t("settings_page.reservations_orders.require_order_confirmation.label")}</Label>
+                                        <p id="require-order-confirmation-desc" className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.require_order_confirmation.desc")}</p>
                                     </div>
                                     <Switch
+                                        aria-labelledby="require-order-confirmation-label"
+                                        aria-describedby="require-order-confirmation-desc"
                                         checked={resSettings.requireOrderConfirmation}
                                         onCheckedChange={(val) => setRes("requireOrderConfirmation", val)}
                                         disabled={updatingMyBusiness}
@@ -488,10 +490,12 @@ const BusinessSettingsPage = () => {
                                 </div>
                                 <div className="flex items-center justify-between py-2.5 rounded-sm transition-colors hover:bg-muted/50">
                                     <div className="space-y-0.5">
-                                        <Label>{t("settings_page.reservations_orders.allow_table_ordering.label")}</Label>
-                                        <p className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.allow_table_ordering.desc")}</p>
+                                        <Label id="allow-table-ordering-label">{t("settings_page.reservations_orders.allow_table_ordering.label")}</Label>
+                                        <p id="allow-table-ordering-desc" className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.allow_table_ordering.desc")}</p>
                                     </div>
                                     <Switch
+                                        aria-labelledby="allow-table-ordering-label"
+                                        aria-describedby="allow-table-ordering-desc"
                                         checked={resSettings.allowTableOrdering}
                                         onCheckedChange={(val) => setRes("allowTableOrdering", val)}
                                         disabled={updatingMyBusiness}
@@ -499,10 +503,12 @@ const BusinessSettingsPage = () => {
                                 </div>
                                 <div className="flex items-center justify-between py-2.5 rounded-sm transition-colors hover:bg-muted/50">
                                     <div className="space-y-0.5">
-                                        <Label>{t("settings_page.reservations_orders.allow_takeaway_ordering.label")}</Label>
-                                        <p className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.allow_takeaway_ordering.desc")}</p>
+                                        <Label id="allow-takeaway-ordering-label">{t("settings_page.reservations_orders.allow_takeaway_ordering.label")}</Label>
+                                        <p id="allow-takeaway-ordering-desc" className="text-xs text-muted-foreground">{t("settings_page.reservations_orders.allow_takeaway_ordering.desc")}</p>
                                     </div>
                                     <Switch
+                                        aria-labelledby="allow-takeaway-ordering-label"
+                                        aria-describedby="allow-takeaway-ordering-desc"
                                         checked={resSettings.allowTakeawayOrdering}
                                         onCheckedChange={(val) => setRes("allowTakeawayOrdering", val)}
                                         disabled={updatingMyBusiness}
