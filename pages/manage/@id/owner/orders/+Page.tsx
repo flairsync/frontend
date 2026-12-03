@@ -105,6 +105,10 @@ const OwnerOrdersPage: React.FC = () => {
 
             if (t) setFilterType(t);
             if (s === "ongoing" || s === "all") setStatusFilter(s);
+            // KAN-123: a notification's orderId could point at any status (e.g. already
+            // completed by the time it's clicked) — default to "all" so it's findable,
+            // unless the link already specified a status explicitly.
+            else if (params.get("orderId")) setStatusFilter("all");
             if (start || end) {
                 setDateRange({
                     from: start ? new Date(`${start}T00:00:00`) : undefined,
@@ -116,7 +120,9 @@ const OwnerOrdersPage: React.FC = () => {
             // "action" is the Easy View deep link (see useActionParam); it is
             // consumed and removed by whichever child handles it, so it must
             // survive this cleanup rather than being stripped on arrival.
-            const allowedParams = ["type", "status", "startDate", "endDate", "action"];
+            // "orderId" (KAN-123: notification deep link) is consumed and stripped
+            // by the effect below once the matching order is found, not here.
+            const allowedParams = ["type", "status", "startDate", "endDate", "action", "orderId"];
             let changed = false;
             for (const key of Array.from(params.keys())) {
                 if (!allowedParams.includes(key)) {
@@ -226,6 +232,23 @@ const OwnerOrdersPage: React.FC = () => {
         true,
         page,
     );
+
+    // KAN-123: a notification click lands here with ?orderId=... — open that
+    // order's details once it shows up in the current (status=all) page of
+    // results, then drop the param so a refresh doesn't reopen it.
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const orderId = new URLSearchParams(window.location.search).get("orderId");
+        if (!orderId) return;
+        const match = orders?.find((o: any) => o.id === orderId);
+        if (!match) return;
+
+        handleViewDetails(match);
+
+        const url = new URL(window.location.href);
+        url.searchParams.delete("orderId");
+        window.history.replaceState({}, "", url.toString());
+    }, [orders]);
 
     // Fetch floors to get table mappings
     const { floors } = useFloors(businessId, true);

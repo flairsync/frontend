@@ -100,6 +100,24 @@ export const NotificationList = ({ filterType = 'all' }: { filterType?: string }
                 else if (bizId) navigate(`/manage/${bizId}/owner/reservations`);
                 break;
             }
+            case 'ORDER': {
+                const bizId = notification.payload?.businessId;
+                const orderId = notification.payload?.orderId;
+                if (!bizId) break;
+                // KAN-123: ORDER covers two different audiences with the same payload
+                // shape — the owner/staff "needs confirmation" push (OrderEventsListener
+                // .handleOrderCreated) and the guest's own order-lifecycle updates
+                // (.sendOrderNotification, always addressed to the orderer). Only the
+                // former is ever sent to staff, so its distinct title is what tells them
+                // apart — there's no role flag on the notification itself.
+                if (notification.title === 'New order needs confirmation') {
+                    if (orderId) navigate(`/manage/${bizId}/owner/orders?orderId=${orderId}`);
+                    else navigate(`/manage/${bizId}/owner/orders?status=ongoing`);
+                } else if (notification.payload?.tableId) {
+                    navigate(`/diner/${bizId}/order`);
+                }
+                break;
+            }
             default:
                 break;
         }
