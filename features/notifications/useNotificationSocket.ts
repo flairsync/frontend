@@ -35,7 +35,18 @@ let sseSource: EventSource | null = null;
 // register their own FCM listener — doubling every push notification.
 let bootstrapStarted = false;
 
-async function trySetupFcm(onNotification: (n: NotificationPayload) => void): Promise<boolean> {
+// KAN-123 follow-up: the channel (FCM or SSE) is only ever set up once per session — the
+// bootstrapStarted guard above exists specifically to stop that happening twice. But every
+// push it ever delivers must still run against the CURRENT page's bell/notifications-query
+// observer, not whichever page happened to be mounted at setup time. The SSE branch used to
+// special-case this by reassigning sseSource.onmessage on every mount, while FCM's onMessage
+// (bound once, inside trySetupFcm) never got the same treatment — so a push delivered over
+// FCM could invalidate against a React Query client reference the current page's bell isn't
+// even observing in the same way (e.g. after a navigation that remounted the query). Both
+// channels now call through this single indirection instead, kept in sync on every mount.
+let latestHandler: ((n: NotificationPayload) => void) | null = null;
+
+async function trySetupFcm(): Promise<boolean> {
     try {
         const { messaging } = await import('@/lib/firebase');
         const { getToken, onMessage } = await import('firebase/messaging');
@@ -57,7 +68,7 @@ async function trySetupFcm(onNotification: (n: NotificationPayload) => void): Pr
         }
 
         onMessage(messaging, (payload) => {
-            onNotification({
+            latestHandler?.({
                 id: payload.data?.notificationId ?? '',
                 type: (payload.data?.type ?? 'ALERT') as NotificationPayload['type'],
                 title: payload.notification?.title ?? '',
@@ -75,7 +86,7 @@ async function trySetupFcm(onNotification: (n: NotificationPayload) => void): Pr
     }
 }
 
-function setupSse(onNotification: (n: NotificationPayload) => void) {
+function setupSse() {
     if (sseSource) return; // already connected
 
     const authToken = getJwtToken();
@@ -100,7 +111,7 @@ function setupSse(onNotification: (n: NotificationPayload) => void) {
 
     sseSource.onmessage = (event) => {
         try {
-            onNotification(JSON.parse(event.data));
+            latestHandler?.(JSON.parse(event.data));
         } catch (err) {
             console.warn('[SSE] Malformed notification event — could not parse payload:', event.data, err);
         }
@@ -199,16 +210,10 @@ export const useNotificationSocket = () => {
             }
         }
 
-        // If SSE is already running, keep its handler up to date with the current queryClient reference
-        if (sseSource) {
-            sseSource.onmessage = (event) => {
-                try {
-                    handleIncomingNotification(JSON.parse(event.data));
-                } catch (err) {
-                    console.warn('[SSE] Malformed notification event — could not parse payload:', event.data, err);
-                }
-            };
-        }
+        // Keep the shared handler pointed at this mount's closure (fresh queryClient/page
+        // state) regardless of which channel is actually running, every time this effect
+        // runs — not just the first time the channel gets bootstrapped.
+        latestHandler = handleIncomingNotification;
 
         if (bootstrapStarted) return; // channel already bootstrapped or bootstrapping
         bootstrapStarted = true;
@@ -218,17 +223,17 @@ export const useNotificationSocket = () => {
             let fcmOk = false;
 
             if (permission === 'granted') {
-                fcmOk = await trySetupFcm(handleIncomingNotification);
+                fcmOk = await trySetupFcm();
             } else if (permission === 'default') {
                 const result = await Notification.requestPermission();
                 if (result === 'granted') {
-                    fcmOk = await trySetupFcm(handleIncomingNotification);
+                    fcmOk = await trySetupFcm();
                 }
             }
 
             if (!fcmOk) {
                 channelMode = 'sse';
-                setupSse(handleIncomingNotification);
+                setupSse();
             } else {
                 channelMode = 'fcm';
             }

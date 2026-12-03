@@ -43,6 +43,12 @@ export const useNotifications = (limit: number = 20, offset: number = 0, enabled
         queryKey: ['notifications', 'unread-count'],
         queryFn: getUnreadCountApiCall,
         enabled,
+        // KAN-123 follow-up: the push channel (useNotificationSocket) already invalidates
+        // this on every incoming notification — this polling interval is a safety net for
+        // whatever that channel can miss (a dropped SSE connection mid-reconnect, FCM
+        // permission never granted and no push wired at all), so the bell self-corrects
+        // within a short window instead of needing a manual page reload.
+        refetchInterval: 30_000,
     });
 
     const {
