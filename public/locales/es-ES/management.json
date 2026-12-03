@@ -3586,7 +3586,7 @@
     "description_generic": "Consulta y descarga tu historial de facturación.",
     "plan": "Plan",
     "price": "Precio",
-    "started": "Iniciada",
+    "started": "Cliente desde",
     "renews": "Renovación",
     "loading": "Cargando facturas…",
     "empty": "Aún no hay facturas",

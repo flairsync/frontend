@@ -3586,7 +3586,7 @@
     "description_generic": "Consulta i descarrega el teu historial de facturació.",
     "plan": "Pla",
     "price": "Preu",
-    "started": "Iniciada",
+    "started": "Client des de",
     "renews": "Renovació",
     "loading": "Carregant factures…",
     "empty": "Encara no hi ha factures",

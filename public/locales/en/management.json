@@ -3659,7 +3659,7 @@
     "description_generic": "View and download your billing history.",
     "plan": "Plan",
     "price": "Price",
-    "started": "Started",
+    "started": "Customer since",
     "renews": "Renews",
     "loading": "Loading invoices…",
     "empty": "No invoices yet",
