@@ -32,8 +32,10 @@ const BusinessStatusPill = ({ status, isOpen, canEdit, onChange, saving }: Props
 
     const pill = (
         <span
+            // KAN-121: green-700 on a 10% green tint measured ~4.35:1, short of WCAG's 4.5:1
+            // floor for normal text — green-800 clears it without changing the tint itself.
             className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border font-medium transition-colors ${isOpen
-                ? "bg-green-500/10 text-green-700 border-green-500/20"
+                ? "bg-green-500/10 text-green-800 border-green-500/20"
                 : "bg-rose-500/10 text-rose-700 border-rose-500/20"
                 } ${canEdit ? "hover:opacity-80 cursor-pointer" : ""}`}
         >

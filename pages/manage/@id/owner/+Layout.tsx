@@ -201,7 +201,9 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                                     )}
                                     {!fetchingMyBusinessFullDetails && myBusinessFullDetails && (
                                         myBusinessFullDetails.isPublished ? (
-                                            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-700 border border-green-500/20 font-medium">
+                                            // KAN-121: green-700 on this 10% green tint measured ~4.35:1, short of
+                                            // WCAG's 4.5:1 floor — green-800 clears it without changing the tint.
+                                            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-800 border border-green-500/20 font-medium">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                                                 {t('owner_layout.status.live')}
                                             </span>
