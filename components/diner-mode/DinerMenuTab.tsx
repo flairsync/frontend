@@ -211,6 +211,7 @@ function MenuItemCard({ item, canOrder, currency, onAdd }: MenuItemCardProps) {
                             size="icon"
                             className="h-11 w-11 rounded-full shrink-0 shadow-md shadow-primary/25"
                             onClick={onAdd}
+                            aria-label={t('menu_tab.add_item_aria_label', { name: item.name })}
                         >
                             <Plus className="w-4 h-4" />
                         </Button>

@@ -147,7 +147,9 @@
     "none": "Aucun",
     "special_instructions": "Instructions spéciales",
     "special_instructions_placeholder": "Ex. Sans oignons, sauce en plus…",
-    "add_to_order": "Ajouter à la commande · {{price}}"
+    "add_to_order": "Ajouter à la commande · {{price}}",
+    "decrease_quantity": "Diminuer la quantité",
+    "increase_quantity": "Augmenter la quantité"
   },
   "header": {
     "table_label": "Table {{table}}",
@@ -158,7 +160,8 @@
     "ordering_unavailable_title": "Commande en ligne indisponible",
     "ordering_unavailable_description": "Cet établissement n'accepte pas les commandes en ligne pour le moment — merci de commander auprès de votre serveur.",
     "contains_allergens": "Contient",
-    "includes_label": "Comprend"
+    "includes_label": "Comprend",
+    "add_item_aria_label": "Ajouter {{name}}"
   },
   "menu_page": {
     "unavailable_title": "Menu indisponible",

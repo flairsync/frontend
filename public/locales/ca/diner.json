@@ -147,7 +147,9 @@
     "none": "Cap",
     "special_instructions": "Instruccions especials",
     "special_instructions_placeholder": "Ex. Sense ceba, salsa extra…",
-    "add_to_order": "Afegeix a la comanda · {{price}}"
+    "add_to_order": "Afegeix a la comanda · {{price}}",
+    "decrease_quantity": "Redueix la quantitat",
+    "increase_quantity": "Augmenta la quantitat"
   },
   "header": {
     "table_label": "Taula {{table}}",
@@ -158,7 +160,8 @@
     "ordering_unavailable_title": "Comandes en línia no disponibles",
     "ordering_unavailable_description": "Aquest restaurant no accepta comandes en línia ara mateix — si us plau, demana-ho al teu cambrer.",
     "contains_allergens": "Conté",
-    "includes_label": "Inclou"
+    "includes_label": "Inclou",
+    "add_item_aria_label": "Afegir {{name}}"
   },
   "menu_page": {
     "unavailable_title": "Menú no disponible",

@@ -147,7 +147,9 @@
     "none": "Nessuno",
     "special_instructions": "Richieste speciali",
     "special_instructions_placeholder": "Es. senza cipolla, salsa extra…",
-    "add_to_order": "Aggiungi all'ordine · {{price}}"
+    "add_to_order": "Aggiungi all'ordine · {{price}}",
+    "decrease_quantity": "Diminuisci quantità",
+    "increase_quantity": "Aumenta quantità"
   },
   "header": {
     "table_label": "Tavolo {{table}}",
@@ -158,7 +160,8 @@
     "ordering_unavailable_title": "Ordini online non disponibili",
     "ordering_unavailable_description": "Questo ristorante al momento non accetta ordini online: ordina tramite il tuo cameriere.",
     "contains_allergens": "Contiene",
-    "includes_label": "Include"
+    "includes_label": "Include",
+    "add_item_aria_label": "Aggiungi {{name}}"
   },
   "menu_page": {
     "unavailable_title": "Menu non disponibile",

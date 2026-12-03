@@ -147,7 +147,9 @@
     "none": "None",
     "special_instructions": "Special instructions",
     "special_instructions_placeholder": "E.g. No onions, extra sauce…",
-    "add_to_order": "Add to order · {{price}}"
+    "add_to_order": "Add to order · {{price}}",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity"
   },
   "header": {
     "table_label": "Table {{table}}",
@@ -158,7 +160,8 @@
     "ordering_unavailable_title": "Online ordering unavailable",
     "ordering_unavailable_description": "This restaurant doesn't accept online orders right now — please order with your waiter.",
     "contains_allergens": "Contains",
-    "includes_label": "Includes"
+    "includes_label": "Includes",
+    "add_item_aria_label": "Add {{name}}"
   },
   "menu_page": {
     "unavailable_title": "Menu unavailable",

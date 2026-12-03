@@ -147,7 +147,9 @@
     "none": "Ninguno",
     "special_instructions": "Instrucciones especiales",
     "special_instructions_placeholder": "Ej. Sin cebolla, más salsa…",
-    "add_to_order": "Añadir al pedido · {{price}}"
+    "add_to_order": "Añadir al pedido · {{price}}",
+    "decrease_quantity": "Reducir cantidad",
+    "increase_quantity": "Aumentar cantidad"
   },
   "header": {
     "table_label": "Mesa {{table}}",
@@ -158,7 +160,8 @@
     "ordering_unavailable_title": "Pedidos en línea no disponibles",
     "ordering_unavailable_description": "Este restaurante no acepta pedidos en línea en este momento — por favor pide a tu camarero.",
     "contains_allergens": "Contiene",
-    "includes_label": "Incluye"
+    "includes_label": "Incluye",
+    "add_item_aria_label": "Añadir {{name}}"
   },
   "menu_page": {
     "unavailable_title": "Menú no disponible",

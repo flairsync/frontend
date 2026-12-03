@@ -47,6 +47,7 @@ export default function DinerModeHeader({ profile, tableLabel, onExit }: DinerMo
                         className="rounded-full h-11 w-11"
                         onClick={onExit}
                         title={t('header.leave_diner_mode')}
+                        aria-label={t('header.leave_diner_mode')}
                     >
                         <X className="w-4 h-4" />
                     </Button>

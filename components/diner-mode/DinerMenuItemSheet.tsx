@@ -304,6 +304,7 @@ export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: D
                                     size="icon"
                                     className="rounded-full h-11 w-11"
                                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                                    aria-label={t('menu_item_sheet.decrease_quantity')}
                                 >
                                     <Minus className="w-4 h-4" />
                                 </Button>
@@ -313,6 +314,7 @@ export default function DinerMenuItemSheet({ item, onClose, currency, onAdd }: D
                                     size="icon"
                                     className="rounded-full h-11 w-11"
                                     onClick={() => setQuantity((q) => q + 1)}
+                                    aria-label={t('menu_item_sheet.increase_quantity')}
                                 >
                                     <Plus className="w-4 h-4" />
                                 </Button>
