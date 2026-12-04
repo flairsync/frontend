@@ -52,25 +52,39 @@ export function TourHelpButton() {
         (node) => node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim(),
       );
 
-    const recalc = () => {
-      const vh = window.innerHeight;
-      const vw = window.innerWidth;
-      const x = Math.min(CORNER_MARGIN + REST_SIZE / 2, vw - 1);
-      const y = Math.max(vh - CORNER_MARGIN - REST_SIZE / 2, 0);
-
+    const findBlockerAt = (x: number, y: number): DOMRect | null => {
       const hits = document.elementsFromPoint(x, y);
-      let blockerRect: DOMRect | null = null;
       for (const el of hits) {
         if (wrapperRef.current?.contains(el)) continue;
         const interactiveAncestor = el.closest('button, a[href], [role="button"]') as HTMLElement | null;
-        if (interactiveAncestor) {
-          blockerRect = interactiveAncestor.getBoundingClientRect();
-          break;
-        }
-        if (hasOwnVisibleText(el)) {
-          blockerRect = el.getBoundingClientRect();
-          break;
-        }
+        if (interactiveAncestor) return interactiveAncestor.getBoundingClientRect();
+        if (hasOwnVisibleText(el)) return el.getBoundingClientRect();
+      }
+      return null;
+    };
+
+    const recalc = () => {
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      // KAN-113 (QA round 16): a single center point missed a row label whose own box only
+      // partially overlapped the button's rest footprint (e.g. a short "Opening hours &
+      // details" row label sitting along one edge of the 44x44 box rather than dead center).
+      // Sample the box's corners and center instead of just the middle, and clear the
+      // furthest blocker found at any of them.
+      const left = Math.min(CORNER_MARGIN, vw - 1);
+      const right = Math.min(CORNER_MARGIN + REST_SIZE, vw - 1);
+      const top = Math.max(vh - CORNER_MARGIN - REST_SIZE, 0);
+      const bottom = Math.max(vh - CORNER_MARGIN, 0);
+      const samplePoints: [number, number][] = [
+        [left, top], [right, top],
+        [left, bottom], [right, bottom],
+        [(left + right) / 2, (top + bottom) / 2],
+      ];
+
+      let blockerRect: DOMRect | null = null;
+      for (const [x, y] of samplePoints) {
+        const hit = findBlockerAt(x, y);
+        if (hit && (!blockerRect || hit.top < blockerRect.top)) blockerRect = hit;
       }
 
       if (!blockerRect) {
