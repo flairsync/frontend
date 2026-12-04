@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useNotifications } from '@/features/notifications/useNotifications';
@@ -46,8 +46,22 @@ export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) =>
     // using useNotifications()'s default limit (e.g. the staff dashboard) — fetching our
     // own smaller page here would otherwise fire a second, near-duplicate request for the
     // same "recent notifications" data. Slice down to 5 client-side for display.
-    const { unreadCount, notifications: recentNotifications, markAsRead, markAllAsRead } = useNotifications(20, 0, hasUser);
+    const { unreadCount, notifications: recentNotifications, markAsRead, markAllAsRead, refetchNotifications } = useNotifications(20, 0, hasUser);
     const notifications = recentNotifications.slice(0, 5);
+    const [popoverOpen, setPopoverOpen] = useState(false);
+
+    // KAN-127: the unread count has its own 30s poll (and the push channel's invalidate),
+    // but the list itself had nothing refreshing it — it only picked up new items once
+    // something else happened to remount this query (e.g. loading /notifications). Refetch
+    // it whenever the count we just polled/pushed changes, and again whenever the popover
+    // is opened, so what's shown there can't lag behind the badge.
+    const previousUnreadCount = useRef(unreadCount);
+    useEffect(() => {
+        if (unreadCount !== previousUnreadCount.current) {
+            previousUnreadCount.current = unreadCount;
+            refetchNotifications();
+        }
+    }, [unreadCount, refetchNotifications]);
 
     const handleNavigateToHub = () => {
         navigate('/notifications');
@@ -113,7 +127,13 @@ export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) =>
     };
 
     return (
-        <Popover>
+        <Popover
+            open={popoverOpen}
+            onOpenChange={(open) => {
+                setPopoverOpen(open);
+                if (open) refetchNotifications();
+            }}
+        >
             <PopoverTrigger asChild>
                 <button
                     className="relative p-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-full transition-colors flex items-center justify-center"
