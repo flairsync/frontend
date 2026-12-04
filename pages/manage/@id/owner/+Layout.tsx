@@ -172,7 +172,11 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                                         layout was first built (C4/B16 fixes) — an unbounded business name
                                         here can silently push those badges past the clipped edge. Truncating
                                         it keeps the badges that follow it visible regardless of name length. */}
-                                    <BreadcrumbLink className="truncate max-w-[140px] sm:max-w-[220px]" title={myBusinessFullDetails?.name}>
+                                    <BreadcrumbLink
+                                        href={`/manage/${routeParams.id}/owner/home`}
+                                        className="truncate max-w-[140px] sm:max-w-[220px]"
+                                        title={myBusinessFullDetails?.name}
+                                    >
                                         {myBusinessFullDetails?.name}
                                     </BreadcrumbLink>
                                     {!fetchingMyBusinessFullDetails

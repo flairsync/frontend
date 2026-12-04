@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -38,6 +38,7 @@ type Props = {
 export function TaskSearchDialog({ businessId, role }: Props) {
     const { t } = useTranslation("management");
     const [open, setOpen] = useState(false);
+    const listRef = useRef<HTMLDivElement>(null);
     const { hasPermission } = usePermissions(role === "staff" ? businessId : undefined);
 
     useEffect(() => {
@@ -66,9 +67,19 @@ export function TaskSearchDialog({ businessId, role }: Props) {
     );
 
     const go = (href: string, external?: boolean) => {
-        setOpen(false);
-        if (external) window.open(href, "_blank", "noopener,noreferrer");
-        else window.location.href = href;
+        if (external) {
+            setOpen(false);
+            window.open(href, "_blank", "noopener,noreferrer");
+            return;
+        }
+        // KAN-126: this used to call setOpen(false) before navigating. Closing the dialog
+        // flips useCloseOnBack's `open` prop to false, which runs its cleanup effect and
+        // calls window.history.back() (it can't tell "closed because we navigated away"
+        // from "closed normally"). That back() landed after this assignment and clobbered
+        // it, so the result tile looked selected (dialog gone) but the page never moved.
+        // A full navigation tears down this component regardless, so there's no need to
+        // close the dialog state first — just navigate.
+        window.location.href = href;
     };
 
     return (
@@ -86,8 +97,11 @@ export function TaskSearchDialog({ businessId, role }: Props) {
             </button>
 
             <CommandDialog open={open} onOpenChange={setOpen}>
-            <CommandInput placeholder={t("simple_mode.launcher.search_placeholder")} />
-            <CommandList>
+            <CommandInput
+                placeholder={t("simple_mode.launcher.search_placeholder")}
+                onValueChange={() => listRef.current?.scrollTo(0, 0)}
+            />
+            <CommandList ref={listRef}>
                 <CommandEmpty>{t("simple_mode.search.empty")}</CommandEmpty>
 
                 <CommandGroup heading={t("simple_mode.search.actions_heading")}>
