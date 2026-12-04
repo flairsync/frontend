@@ -219,7 +219,15 @@ const LandingPricingSection = () => {
         <div className="bg-muted/50 font-sans text-foreground flex flex-col items-center justify-center px-4 sm:px-8 py-16 sm:py-20">
             <div className="text-center mb-10">
                 {/* KAN-122: was an h1 — the page has one real h1 (LandingHero). */}
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2" id='landing_pricing_title'>
+                {/* KAN-130: the per-char reveal animation wraps each character in its own
+                    `overflow: clip` span (text.split's wrap: 'clip', needed so a character
+                    sliding up from below stays hidden mid-animation instead of flashing
+                    outside the heading). Tailwind's text-4xl/5xl line-heights are tighter
+                    than the font's own ascender/descender box (1.1 / 1 respectively), so
+                    that clip box left no room for a descender like "p" or "y" and sheared
+                    it off. leading-relaxed gives each char's box enough height to clip
+                    around the glyph instead of through it, without touching the animation. */}
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2 leading-relaxed" id='landing_pricing_title'>
                     {t('landing_page.pricing.title')}
                 </h2>
             </div>
