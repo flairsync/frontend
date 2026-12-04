@@ -2740,7 +2740,8 @@
           "helper": "La facturació fiscal francesa encara no és obligatòria, però configurar-ho ara estalviarà un pas més endavant.",
           "notSetWarning": "No definit."
         },
-        "invalid_format": "Això no sembla correcte. Format esperat: {{example}}"
+        "invalid_format": "Això no sembla correcte. Format esperat: {{example}}",
+        "legacy_invalid_warning": "L'NRT registrat ({{value}}) no coincideix amb el format requerit ({{example}}) — les comandes no es poden completar fins que s'actualitzi. Això no afecta cap altre ajust."
       },
       "pricing_model": {
         "label": "Model de preus",

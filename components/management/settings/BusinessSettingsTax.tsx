@@ -122,6 +122,16 @@ function FiscalIdField({
     }
     const trimmed = value.trim()
     const isInvalidFormat = trimmed.length > 0 && !TAX_ID_FORMAT_BY_COUNTRY[countryCode].test(trimmed)
+    // KAN-129 (QA round 17): a value stored before this format check existed (or written
+    // straight to the DB) can fail the current regex on load, with nothing to "fix" until
+    // the owner actually edits it — Save staying disabled for an *unchanged* value is
+    // correct, not a bug, but the field gave no indication *why* the legacy value is a
+    // problem distinct from "what you just typed is wrong". Computed once from the value
+    // this field mounted with, not the live `trimmed`, so it keeps calling out the legacy
+    // value specifically even while the owner is mid-edit.
+    const [legacyWasInvalid] = useState(
+        () => !!taxIdNumber && !TAX_ID_FORMAT_BY_COUNTRY[countryCode].test(taxIdNumber.trim()),
+    )
 
     return (
         <div className="space-y-2 pb-4 border-b">
@@ -145,9 +155,17 @@ function FiscalIdField({
                     {t("settings_page.tax.save")}
                 </Button>
             </div>
-            {isInvalidFormat && (
+            {isDirty && isInvalidFormat && (
                 <p className="text-xs text-destructive font-medium">
                     {t("settings_page.tax.fiscal_id.invalid_format", { example: copy.placeholder })}
+                </p>
+            )}
+            {!isDirty && legacyWasInvalid && (
+                <p className="text-xs text-destructive font-medium">
+                    {t("settings_page.tax.fiscal_id.legacy_invalid_warning", {
+                        value: taxIdNumber,
+                        example: copy.placeholder,
+                    })}
                 </p>
             )}
             {!taxIdNumber && (

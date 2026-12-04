@@ -2813,7 +2813,8 @@
           "helper": "La fatturazione fiscale francese non è ancora obbligatoria, ma impostarlo ora farà risparmiare un passaggio in futuro.",
           "notSetWarning": "Non impostato."
         },
-        "invalid_format": "Non sembra corretto. Formato previsto: {{example}}"
+        "invalid_format": "Non sembra corretto. Formato previsto: {{example}}",
+        "legacy_invalid_warning": "L'NRT registrato ({{value}}) non corrisponde al formato richiesto ({{example}}) — gli ordini non possono essere completati finché non viene aggiornato. Questo non influisce su nessun'altra impostazione."
       },
       "pricing_model": {
         "label": "Modello di prezzo",

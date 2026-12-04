@@ -2813,7 +2813,8 @@
           "helper": "French fiscal invoicing isn't enforced yet, but setting this now will save a step later.",
           "notSetWarning": "Not set."
         },
-        "invalid_format": "This doesn't look right. Expected format: {{example}}"
+        "invalid_format": "This doesn't look right. Expected format: {{example}}",
+        "legacy_invalid_warning": "The NRT on file ({{value}}) doesn't match the required format ({{example}}) — orders can't be completed until it's updated. This won't affect any other setting."
       },
       "pricing_model": {
         "label": "Pricing Model",

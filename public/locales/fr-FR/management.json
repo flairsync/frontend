@@ -2740,7 +2740,8 @@
           "helper": "La facturation fiscale française n'est pas encore obligatoire, mais la définir maintenant évitera une étape plus tard.",
           "notSetWarning": "Non défini."
         },
-        "invalid_format": "Cela ne semble pas correct. Format attendu : {{example}}"
+        "invalid_format": "Cela ne semble pas correct. Format attendu : {{example}}",
+        "legacy_invalid_warning": "Le NRT enregistré ({{value}}) ne correspond pas au format requis ({{example}}) — les commandes ne peuvent pas être finalisées jusqu'à sa mise à jour. Cela n'affecte aucun autre paramètre."
       },
       "pricing_model": {
         "label": "Modèle de tarification",
