@@ -2804,7 +2804,7 @@
         "AD": {
           "label": "Codice fiscale (NRT)",
           "placeholder": "es. A-123456-Z",
-          "helper": "Richiesto per la fatturazione fiscale andorrana — stampato sulle ricevute. Gli ordini non possono essere completati finché non viene impostato.",
+          "helper": "Richiesto per la fatturazione fiscale andorrana — stampato sulle ricevute. Gli ordini non possono essere completati finché non viene impostato un NRT valido.",
           "notSetWarning": "Non impostato — richiesto prima di poter completare qualsiasi ordine."
         },
         "FR": {

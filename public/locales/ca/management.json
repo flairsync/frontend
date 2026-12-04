@@ -2731,7 +2731,7 @@
         "AD": {
           "label": "Número d'identificació fiscal (NRT)",
           "placeholder": "p. ex. A-123456-Z",
-          "helper": "Necessari per a la facturació fiscal andorrana — s'imprimeix als rebuts. Les comandes no es poden completar fins que això estigui configurat.",
+          "helper": "Necessari per a la facturació fiscal andorrana — s'imprimeix als rebuts. Les comandes no es poden completar fins que hi hagi un NRT vàlid configurat.",
           "notSetWarning": "No definit — necessari abans de completar qualsevol comanda."
         },
         "FR": {

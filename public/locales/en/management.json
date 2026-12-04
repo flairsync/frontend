@@ -2804,7 +2804,7 @@
         "AD": {
           "label": "Tax ID (NRT)",
           "placeholder": "e.g. A-123456-Z",
-          "helper": "Required for Andorran fiscal invoicing — printed on receipts. Orders can't be completed until this is set.",
+          "helper": "Required for Andorran fiscal invoicing — printed on receipts. Orders can't be completed until a valid NRT is set.",
           "notSetWarning": "Not set — required before completing any order."
         },
         "FR": {

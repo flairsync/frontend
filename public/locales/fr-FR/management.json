@@ -2731,7 +2731,7 @@
         "AD": {
           "label": "Identifiant fiscal (NRT)",
           "placeholder": "ex. A-123456-Z",
-          "helper": "Requis pour la facturation fiscale andorrane — imprimé sur les reçus. Les commandes ne peuvent pas être finalisées tant que ce champ n'est pas renseigné.",
+          "helper": "Requis pour la facturation fiscale andorrane — imprimé sur les reçus. Les commandes ne peuvent pas être finalisées tant qu'un NRT valide n'est pas renseigné.",
           "notSetWarning": "Non défini — requis avant de pouvoir finaliser une commande."
         },
         "FR": {
