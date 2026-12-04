@@ -30,7 +30,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ActiveOrdersView } from "@/components/management/orders/ActiveOrdersView";
 import { DatePickerWithRange } from "@/components/ui/date-picker-with-range";
 import { DateRange } from "react-day-picker";
-import { formatTime } from "@/lib/dateUtils";
+import { formatOrderTimestamp } from "@/lib/dateUtils";
 import AdvancedControls from "@/components/management/simple/AdvancedControls";
 import { useParamFromAction } from "@/features/navigation/actionBus";
 import { TableEmptyState } from "@/components/shared/EmptyState";
@@ -602,7 +602,7 @@ const OwnerOrdersPage: React.FC = () => {
                                         </div>
                                         <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                                             <span className="flex items-center gap-1">
-                                                <Clock className="w-3 h-3" />{formatTime(o.createdAt)}
+                                                <Clock className="w-3 h-3" />{formatOrderTimestamp(o.createdAt)}
                                             </span>
                                             <span className="flex items-center gap-1">
                                                 <Hash className="w-3 h-3" />{getItemsCount(o)}
@@ -679,7 +679,7 @@ const OwnerOrdersPage: React.FC = () => {
                                                         )}
                                                         <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                                             <Clock className="w-3 h-3" />
-                                                            {formatTime(o.createdAt)}
+                                                            {formatOrderTimestamp(o.createdAt)}
                                                         </div>
                                                     </div>
                                                 </TableCell>

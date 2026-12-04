@@ -1,6 +1,8 @@
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import timezone from 'dayjs/plugin/timezone';
+// Explicit .js extension: dayjs has no "exports" map, so Node's native ESM resolver (used by
+// `node --test`, unlike the bundler) requires it to find these subpath imports at all.
+import utc from 'dayjs/plugin/utc.js';
+import timezone from 'dayjs/plugin/timezone.js';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -73,6 +75,41 @@ export const formatTime = (
     } catch (e) {
         console.error(`Error formatting time in timezone ${tz}:`, e);
         return dayjs(date).toDate().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    }
+};
+
+/**
+ * Like formatTime, but prefixes the clock time with the date whenever `date` doesn't fall
+ * on today (in `tz`, or the browser's local zone if omitted) — "Jun 12, 2:30 PM" instead of
+ * a bare time that gives no clue the order is from an earlier day (KAN-131). Uses the
+ * browser's own locale (like formatTime) rather than a hardcoded English string, so this
+ * stays correct without plumbing i18n into a plain date-formatting util.
+ */
+export const formatOrderTimestamp = (
+    date: string | Date | undefined | null,
+    tz?: string | null
+): string => {
+    if (!date) return '';
+
+    try {
+        const d = (tz ? dayjs(date).tz(tz) : dayjs(date)).toDate();
+        const now = tz ? dayjs().tz(tz).toDate() : new Date();
+        const time = formatTime(date, tz);
+
+        const isToday = d.getFullYear() === now.getFullYear()
+            && d.getMonth() === now.getMonth()
+            && d.getDate() === now.getDate();
+        if (isToday) return time;
+
+        const datePart = d.toLocaleDateString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric',
+        });
+        return `${datePart}, ${time}`;
+    } catch (e) {
+        console.error(`Error formatting order timestamp in timezone ${tz}:`, e);
+        return formatTime(date, tz);
     }
 };
 
