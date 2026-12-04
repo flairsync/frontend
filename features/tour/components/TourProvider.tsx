@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useTourStore } from '../tourStore';
 import { TourOverlay } from './TourOverlay';
-import { TourHelpButton } from './TourHelpButton';
 
 export function TourProvider() {
   const isActive = useTourStore((s) => s.isActive);
@@ -44,10 +43,9 @@ export function TourProvider() {
     return () => window.removeEventListener('resize', handleResize);
   }, [isActive, currentIndex, steps, setTargetRect]);
 
-  return (
-    <>
-      <TourHelpButton />
-      <TourOverlay />
-    </>
-  );
+  // KAN-113: the floating help button that used to render here moved into the owner
+  // layout's own header (TourHeaderButton) — every page that registers tour steps is an
+  // owner page under that layout, and a fixed header icon can't overlap page content the
+  // way a floating one could. TourOverlay (the step highlight/tooltip) stays global.
+  return <TourOverlay />;
 }

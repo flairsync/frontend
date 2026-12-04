@@ -21,6 +21,7 @@ import {
 import { BusinessOwnerManagementSidebar } from '@/components/management/BusinessOwnerManagementSidebar';
 import { QuickLinksDropdown } from '@/components/management/QuickLinksDropdown';
 import { AlertsBell } from '@/components/management/AlertsBell';
+import { TourHeaderButton } from '@/features/tour/components/TourHeaderButton';
 import { UiModeToggle } from '@/components/shared/UiModeToggle';
 import { useUiMode } from '@/components/shared/ui-mode-provider';
 import SimpleActionBar from '@/components/management/simple/SimpleActionBar';
@@ -259,6 +260,7 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                         </Breadcrumb>
                         <div className="flex flex-1 items-center justify-end gap-1 mr-0 sm:mr-10">
                             <TaskSearchDialog businessId={routeParams.id} role="owner" />
+                            <TourHeaderButton />
                             <UiModeToggle />
                             <AlertsBell businessId={routeParams.id} />
                             {!isSimple && (
