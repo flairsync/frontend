@@ -131,7 +131,10 @@
       "confirm_order_button": "Confirmar pedido - {{price}}",
       "order_failed": "No se pudo realizar el pedido. Por favor, inténtalo de nuevo.",
       "cart_heading": "Tu pedido",
-      "cart_empty": "Tu carrito está vacío."
+      "cart_empty": "Tu carrito está vacío.",
+      "decrease_quantity_aria": "Disminuir la cantidad de {{item}}",
+      "increase_quantity_aria": "Aumentar la cantidad de {{item}}",
+      "remove_item_aria": "Quitar {{item}} del carrito"
     },
     "reserve_modal": {
       "name_required": "El nombre es obligatorio",

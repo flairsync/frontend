@@ -131,7 +131,10 @@
       "confirm_order_button": "Confirm Order - {{price}}",
       "order_failed": "Failed to place order. Please try again.",
       "cart_heading": "Your order",
-      "cart_empty": "Your cart is empty."
+      "cart_empty": "Your cart is empty.",
+      "decrease_quantity_aria": "Decrease quantity of {{item}}",
+      "increase_quantity_aria": "Increase quantity of {{item}}",
+      "remove_item_aria": "Remove {{item}} from cart"
     },
     "reserve_modal": {
       "name_required": "Name is required",

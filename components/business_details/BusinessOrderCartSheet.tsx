@@ -213,6 +213,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                                         <button
                                             onClick={() => updateCartItemQuantity(index, -1)}
                                             disabled={item.quantity <= 1}
+                                            aria-label={t("business_page.order_modal.decrease_quantity_aria", { item: item.name })}
                                             className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
                                         >
                                             <Minus className="w-3.5 h-3.5" />
@@ -220,6 +221,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                                         <span className="text-sm font-semibold w-5 text-center">{item.quantity}</span>
                                         <button
                                             onClick={() => updateCartItemQuantity(index, 1)}
+                                            aria-label={t("business_page.order_modal.increase_quantity_aria", { item: item.name })}
                                             className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted transition-colors"
                                         >
                                             <Plus className="w-3.5 h-3.5" />
@@ -230,6 +232,7 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
                                     <span className="text-base font-medium">{formatCurrency(item.lineTotal, currency, i18n.language)}</span>
                                     <button
                                         onClick={() => removeFromCart(index)}
+                                        aria-label={t("business_page.order_modal.remove_item_aria", { item: item.name })}
                                         className="text-muted-foreground hover:text-destructive transition-colors p-2 -m-2"
                                     >
                                         <XCircle className="w-4 h-4" />

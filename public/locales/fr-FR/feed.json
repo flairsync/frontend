@@ -131,7 +131,10 @@
       "confirm_order_button": "Confirmer la commande - {{price}}",
       "order_failed": "Impossible de passer la commande. Veuillez réessayer.",
       "cart_heading": "Votre commande",
-      "cart_empty": "Votre panier est vide."
+      "cart_empty": "Votre panier est vide.",
+      "decrease_quantity_aria": "Diminuer la quantité de {{item}}",
+      "increase_quantity_aria": "Augmenter la quantité de {{item}}",
+      "remove_item_aria": "Retirer {{item}} du panier"
     },
     "reserve_modal": {
       "name_required": "Le nom est requis",

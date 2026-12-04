@@ -131,7 +131,10 @@
       "confirm_order_button": "Confirma la comanda - {{price}}",
       "order_failed": "No s'ha pogut fer la comanda. Torna-ho a provar.",
       "cart_heading": "La teva comanda",
-      "cart_empty": "El teu carret és buit."
+      "cart_empty": "El teu carret és buit.",
+      "decrease_quantity_aria": "Reduir la quantitat de {{item}}",
+      "increase_quantity_aria": "Augmentar la quantitat de {{item}}",
+      "remove_item_aria": "Treure {{item}} del carret"
     },
     "reserve_modal": {
       "name_required": "El nom és obligatori",
