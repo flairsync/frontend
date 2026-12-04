@@ -26,7 +26,8 @@
       "next": "Suivant",
       "retry": "Réessayer la connexion",
       "search_placeholder": "Rechercher...",
-      "import": "Importer"
+      "import": "Importer",
+      "dismiss": "Ignorer"
     },
     "messages": {
       "no_results_found": "Aucun résultat trouvé."
@@ -126,7 +127,18 @@
       "server_error": "Nous avons rencontré un problème. Veuillez réessayer dans un instant.",
       "session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
       "unexpected_error": "Une erreur inattendue est survenue. Veuillez réessayer.",
-      "working_on_it": "Nous sommes au courant du problème et nous travaillons à restaurer l'accès."
+      "working_on_it": "Nous sommes au courant du problème et nous travaillons à restaurer l'accès.",
+      "network_error_desc": "Impossible de se connecter à nos serveurs. Veuillez vérifier votre connexion internet.",
+      "server_error_desc": "Nous rencontrons des problèmes techniques. Veuillez réessayer plus tard.",
+      "timeout_error": "La requête a expiré. Veuillez réessayer."
+    },
+    "permission": {
+      "title": "Accès refusé",
+      "description_with_permission": "Autorisation nécessaire pour : {{permission}}",
+      "description": "Vous n'avez pas la permission de consulter cette ressource."
+    },
+    "network": {
+      "slow_loading": "Cela prend plus de temps que prévu..."
     }
   },
   "input_errors": {
@@ -336,5 +348,10 @@
   "toasts": {
     "updated": "Mis à jour",
     "item_added": "Article ajouté !"
+  },
+  "subscriptions": {
+    "errors": {
+      "limit_reached": "Vous avez atteint la limite de votre forfait. Veuillez mettre à niveau votre abonnement."
+    }
   }
 }

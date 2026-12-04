@@ -4703,7 +4703,8 @@
     "why_matters": {
       "title": "Perché è importante",
       "description": "Un profilo professionale separa il tuo account personale dall'attività lavorativa, mantenendo sicure la verifica e la fatturazione."
-    }
+    },
+    "beta_pending_notice": "FlairSync è in beta limitata: il tuo account è ancora in attesa di approvazione, quindi questo non verrà salvato fino a quel momento. Ti invieremo un'email una volta approvato."
   },
   "work_hours_selector": {
     "title": "🕒 Orari di apertura",

@@ -36,7 +36,9 @@
   "business_page": {
     "header": {
       "reserve_table_button": "Reservar una mesa",
-      "order_online_button": "Pedir en línea"
+      "order_online_button": "Pedir en línea",
+      "open_now": "Abierto ahora",
+      "closed_now": "Cerrado ahora"
     },
     "gallery": {
       "section_title": "Galería"
@@ -134,7 +136,8 @@
       "cart_empty": "Tu carrito está vacío.",
       "decrease_quantity_aria": "Disminuir la cantidad de {{item}}",
       "increase_quantity_aria": "Aumentar la cantidad de {{item}}",
-      "remove_item_aria": "Quitar {{item}} del carrito"
+      "remove_item_aria": "Quitar {{item}} del carrito",
+      "subtotal": "Subtotal"
     },
     "reserve_modal": {
       "name_required": "El nombre es obligatorio",
@@ -237,7 +240,8 @@
       "delete_failed_toast": "No se pudo eliminar la reseña.",
       "review_count_one": "{{count}} reseña",
       "review_count_other": "{{count}} reseñas",
-      "no_reviews_yet": "Aún no hay reseñas"
+      "no_reviews_yet": "Aún no hay reseñas",
+      "section_title": "Reseñas"
     },
     "user_history": {
       "order_details_title": "Detalles del pedido",
@@ -287,6 +291,12 @@
     },
     "loyalty_card": {
       "member_since": "Miembro desde el {{date}}"
+    },
+    "signature_dishes": {
+      "section_title_alpine_snow": "En la montaña",
+      "section_title_pyrenean_peak": "Por el sendero",
+      "section_title_vall_antiga": "Platos de la casa",
+      "house_favourite": "Un plato favorito de la casa."
     }
   },
   "location_selection_modal": {

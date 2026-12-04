@@ -259,7 +259,7 @@ export function PyreneanPeakTheme({ profile, menu }: ThemeComponentProps) {
                     <div className={SECTION_CONTAINER}>
                         <h2 className="text-2xl font-bold mb-12 flex items-center justify-center gap-2">
                             <Flag size={20} className="text-[var(--t-accent)]" />
-                            {t("business_page.signature_dishes.section_title", "Along the Trail")}
+                            {t("business_page.signature_dishes.section_title_pyrenean_peak", "Along the Trail")}
                         </h2>
                         <div ref={trailRef} className="relative">
                             <svg

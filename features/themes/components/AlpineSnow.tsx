@@ -341,7 +341,7 @@ export function AlpineSnowTheme({ profile, menu }: ThemeComponentProps) {
                     <div className={`${SECTION_CONTAINER} !px-6 md:!px-10`}>
                         <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
                             <Snowflake size={20} className="text-[var(--t-accent)]" />
-                            {t("business_page.signature_dishes.section_title", "On the Mountain")}
+                            {t("business_page.signature_dishes.section_title_alpine_snow", "On the Mountain")}
                         </h2>
                         <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory [scrollbar-width:thin] [perspective:1000px]">
                             {signatureDishes.map((dish) => (

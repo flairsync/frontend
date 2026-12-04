@@ -4630,7 +4630,8 @@
     "why_matters": {
       "title": "Per què és important",
       "description": "Un perfil professional separa el teu compte personal de l'activitat empresarial i manté segures la verificació i la facturació."
-    }
+    },
+    "beta_pending_notice": "FlairSync està en beta limitada: el teu compte encara espera aprovació, així que això no es desarà fins aleshores. T'avisarem per correu quan s'aprovi."
   },
   "work_hours_selector": {
     "title": "🕒 Horari comercial",

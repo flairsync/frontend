@@ -4669,6 +4669,7 @@
     "invalid_or_expired_code": "Invalid or expired code."
   },
   "join_professional_page": {
+    "beta_pending_notice": "FlairSync is in a limited beta — your account is still waiting on approval, so this won't save until then. We'll email you once it's approved.",
     "header_title": "Professional Account",
     "header_subtitle": "Create a professional profile to manage or join businesses on the platform.",
     "invited_title": "You were invited to join a business",

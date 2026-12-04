@@ -36,7 +36,9 @@
   "business_page": {
     "header": {
       "reserve_table_button": "Reserve a Table",
-      "order_online_button": "Order Online"
+      "order_online_button": "Order Online",
+      "open_now": "Open now",
+      "closed_now": "Closed now"
     },
     "gallery": {
       "section_title": "Gallery"
@@ -132,6 +134,7 @@
       "order_failed": "Failed to place order. Please try again.",
       "cart_heading": "Your order",
       "cart_empty": "Your cart is empty.",
+      "subtotal": "Subtotal",
       "decrease_quantity_aria": "Decrease quantity of {{item}}",
       "increase_quantity_aria": "Increase quantity of {{item}}",
       "remove_item_aria": "Remove {{item}} from cart"
@@ -206,7 +209,14 @@
       "controls_hint": "Scroll to zoom · Drag to pan · Pinch on mobile",
       "seats_count": "{{count}} seats"
     },
+    "signature_dishes": {
+      "section_title_alpine_snow": "On the Mountain",
+      "section_title_pyrenean_peak": "Along the Trail",
+      "section_title_vall_antiga": "House Favourites",
+      "house_favourite": "A house favourite."
+    },
     "reviews": {
+      "section_title": "Reviews",
       "title": "What Guests Say",
       "subtitle": "Hear from our community about their experiences{{atBusiness}}. Verified reviews from recent visits.",
       "at_business": " at {{name}}",

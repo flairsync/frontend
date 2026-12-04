@@ -36,7 +36,9 @@
   "business_page": {
     "header": {
       "reserve_table_button": "Reserva una taula",
-      "order_online_button": "Comanda en línia"
+      "order_online_button": "Comanda en línia",
+      "open_now": "Obert ara",
+      "closed_now": "Tancat ara"
     },
     "gallery": {
       "section_title": "Galeria"
@@ -134,7 +136,8 @@
       "cart_empty": "El teu carret és buit.",
       "decrease_quantity_aria": "Reduir la quantitat de {{item}}",
       "increase_quantity_aria": "Augmentar la quantitat de {{item}}",
-      "remove_item_aria": "Treure {{item}} del carret"
+      "remove_item_aria": "Treure {{item}} del carret",
+      "subtotal": "Subtotal"
     },
     "reserve_modal": {
       "name_required": "El nom és obligatori",
@@ -237,7 +240,8 @@
       "delete_failed_toast": "No s'ha pogut eliminar la ressenya.",
       "review_count_one": "{{count}} ressenya",
       "review_count_other": "{{count}} ressenyes",
-      "no_reviews_yet": "Encara no hi ha ressenyes"
+      "no_reviews_yet": "Encara no hi ha ressenyes",
+      "section_title": "Ressenyes"
     },
     "user_history": {
       "order_details_title": "Detalls de la comanda",
@@ -287,6 +291,12 @@
     },
     "loyalty_card": {
       "member_since": "Membre des del {{date}}"
+    },
+    "signature_dishes": {
+      "section_title_alpine_snow": "A la muntanya",
+      "section_title_pyrenean_peak": "Pel sender",
+      "section_title_vall_antiga": "Plats de la casa",
+      "house_favourite": "Un plat preferit de la casa."
     }
   },
   "location_selection_modal": {

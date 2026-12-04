@@ -353,7 +353,7 @@ export function VallAntigaTheme({ profile, menu }: ThemeComponentProps) {
                 <section className="px-6 py-16 border-t border-[var(--t-border)]">
                     <div className={`${SECTION_CONTAINER} !px-0`}>
                         <h2 className="text-2xl font-semibold text-center uppercase tracking-wide mb-10">
-                            {t("business_page.signature_dishes.section_title", "House Favourites")}
+                            {t("business_page.signature_dishes.section_title_vall_antiga", "House Favourites")}
                         </h2>
                         <div className="flex flex-wrap justify-center gap-8">
                             {signatureDishes.map((dish) => (

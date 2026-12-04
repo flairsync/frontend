@@ -26,7 +26,8 @@
       "next": "Next",
       "retry": "Retry Connection",
       "search_placeholder": "Search...",
-      "import": "Import"
+      "import": "Import",
+      "dismiss": "Dismiss"
     },
     "messages": {
       "no_results_found": "No results found."
@@ -123,10 +124,26 @@
       "network_title": "Connection Lost",
       "error_title": "System Error",
       "network_error": "Network error or connection lost. We're working on it.",
+      "network_error_desc": "We are unable to connect to our servers. Please check your internet connection.",
       "server_error": "We ran into a problem. Please try again in a moment.",
+      "server_error_desc": "We are experiencing technical difficulties. Please try again later.",
       "session_expired": "Your session has expired. Please log in again.",
       "unexpected_error": "An unexpected error occurred. Please try again.",
-      "working_on_it": "We're aware of the issue and working to restore access."
+      "working_on_it": "We're aware of the issue and working to restore access.",
+      "timeout_error": "Request timed out. Please try again."
+    },
+    "permission": {
+      "title": "Access Denied",
+      "description_with_permission": "Need permission for: {{permission}}",
+      "description": "You don't have permission to view this resource."
+    },
+    "network": {
+      "slow_loading": "Taking longer than expected..."
+    }
+  },
+  "subscriptions": {
+    "errors": {
+      "limit_reached": "You've reached your plan's limit. Please upgrade your subscription."
     }
   },
   "input_errors": {

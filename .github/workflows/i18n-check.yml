@@ -15,8 +15,10 @@ name: i18n coverage
 # call whose key doesn't exist at all (or exists one level off, e.g. duplicated under
 # landing_page.footer instead of top-level footer), which is "complete" by
 # check-i18n-coverage's measure (every locale is equally missing/has it) but still renders
-# the raw key to every visitor. check-landing-translation-keys.js parses the landing page's
-# own t() calls and checks each one resolves in every locale.
+# the raw key to every visitor. check-used-translation-keys.js parses every t() call in the
+# app (originally just the landing page's — widened under KAN-128, QA round 17, after a
+# missing aria-label key on the public cart page went uncaught by every other check) and
+# checks each one resolves in every locale.
 on:
   push:
     branches: [staging, master]
@@ -33,4 +35,4 @@ jobs:
       # Pure node built-ins (fs/path/url), no npm install needed.
       - run: node scripts/check-i18n-coverage.js
       - run: node scripts/check-hardcoded-strings.js
-      - run: node scripts/check-landing-translation-keys.js
+      - run: node scripts/check-used-translation-keys.js

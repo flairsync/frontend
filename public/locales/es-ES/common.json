@@ -26,7 +26,8 @@
       "next": "Siguiente",
       "retry": "Reintentar conexión",
       "search_placeholder": "Buscar...",
-      "import": "Importar"
+      "import": "Importar",
+      "dismiss": "Descartar"
     },
     "messages": {
       "no_results_found": "No se encontraron resultados."
@@ -126,7 +127,18 @@
       "server_error": "Hemos tenido un problema. Por favor, inténtalo de nuevo en un momento.",
       "session_expired": "Tu sesión ha expirado. Por favor, vuelve a iniciar sesión.",
       "unexpected_error": "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.",
-      "working_on_it": "Somos conscientes del problema y estamos trabajando para restaurar el acceso."
+      "working_on_it": "Somos conscientes del problema y estamos trabajando para restaurar el acceso.",
+      "network_error_desc": "No podemos conectar con nuestros servidores. Comprueba tu conexión a internet.",
+      "server_error_desc": "Estamos teniendo problemas técnicos. Inténtalo de nuevo más tarde.",
+      "timeout_error": "La solicitud ha tardado demasiado. Inténtalo de nuevo."
+    },
+    "permission": {
+      "title": "Acceso denegado",
+      "description_with_permission": "Se necesita permiso para: {{permission}}",
+      "description": "No tienes permiso para ver este recurso."
+    },
+    "network": {
+      "slow_loading": "Está tardando más de lo esperado..."
     }
   },
   "input_errors": {
@@ -336,5 +348,10 @@
   "toasts": {
     "updated": "Actualizado",
     "item_added": "¡Artículo añadido!"
+  },
+  "subscriptions": {
+    "errors": {
+      "limit_reached": "Has alcanzado el límite de tu plan. Actualiza tu suscripción."
+    }
   }
 }

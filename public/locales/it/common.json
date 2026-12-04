@@ -26,7 +26,8 @@
       "next": "Successivo",
       "retry": "Riprova connessione",
       "search_placeholder": "Cerca...",
-      "import": "Importa"
+      "import": "Importa",
+      "dismiss": "Ignora"
     },
     "messages": {
       "no_results_found": "Nessun risultato trovato."
@@ -126,7 +127,18 @@
       "server_error": "Abbiamo riscontrato un problema. Riprova tra poco.",
       "session_expired": "La tua sessione è scaduta. Accedi di nuovo.",
       "unexpected_error": "Si è verificato un errore imprevisto. Riprova.",
-      "working_on_it": "Siamo al corrente del problema e stiamo ripristinando l'accesso."
+      "working_on_it": "Siamo al corrente del problema e stiamo ripristinando l'accesso.",
+      "network_error_desc": "Non riusciamo a connetterci ai nostri server. Controlla la tua connessione a internet.",
+      "server_error_desc": "Stiamo riscontrando problemi tecnici. Riprova più tardi.",
+      "timeout_error": "La richiesta è scaduta. Riprova."
+    },
+    "permission": {
+      "title": "Accesso negato",
+      "description_with_permission": "Autorizzazione necessaria per: {{permission}}",
+      "description": "Non hai l'autorizzazione per visualizzare questa risorsa."
+    },
+    "network": {
+      "slow_loading": "Ci sta impiegando più tempo del previsto..."
     }
   },
   "input_errors": {
@@ -336,5 +348,10 @@
   "toasts": {
     "updated": "Aggiornato",
     "item_added": "Articolo aggiunto!"
+  },
+  "subscriptions": {
+    "errors": {
+      "limit_reached": "Hai raggiunto il limite del tuo piano. Aggiorna il tuo abbonamento."
+    }
   }
 }
