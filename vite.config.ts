@@ -12,7 +12,19 @@ import { defineConfig, type Plugin } from "vite";
 // edits copy stays invisible to anyone with a warm cache until that expires.
 // Changing the version invalidates those entries, and the next page load falls
 // through to the static JSON for fresh strings.
-const I18N_BUILD_VERSION = `build-${Date.now()}`;
+//
+// KAN-135: Date.now() looked like it changed every build, but when a deploy
+// pipeline reuses a cached Docker layer / build artifact instead of actually
+// re-running `vite build`, this value is baked in once and never reruns either
+// — so the symptom ("same build-<timestamp> stamp across 3 deploys") is really
+// "the JS bundle wasn't rebuilt", which Date.now() can't detect or fix. A real
+// build identifier at least makes that visible (the browser's cached stamp
+// will point at a stale, identifiable commit instead of a timestamp that looks
+// plausible either way). Pass the real commit as a build arg/env var from CI
+// (GIT_COMMIT_SHA / COMMIT_SHA) — falls back to Date.now() for local dev where
+// no CI env var is set.
+const I18N_BUILD_VERSION =
+  process.env.GIT_COMMIT_SHA || process.env.COMMIT_SHA || `build-${Date.now()}`;
 
 // Generates public/firebase-messaging-sw.js with env vars baked in at build/dev time.
 // Service workers are served as static files and cannot access import.meta.env,

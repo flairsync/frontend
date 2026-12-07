@@ -59,6 +59,15 @@ function startServer() {
     // or Cloudflare cache it. Static assets (hashed filenames) are left alone.
     if (c.res.headers.get("content-type")?.includes("text/html")) {
       c.res.headers.set("Cache-Control", "private, no-store");
+    } else if (c.req.path.startsWith("/locales/")) {
+      // KAN-135: /locales/<lng>/<ns>.json isn't a hashed filename, so unlike the
+      // rest of /public it can't be cached long-term — a deploy overwrites the
+      // same URL with different content. It was being served with no
+      // Cache-Control at all, so browsers applied heuristic caching and kept
+      // reusing an old copy indefinitely. no-cache forces revalidation on every
+      // request (a 304 when unchanged, a fresh body when the deploy changed
+      // it) instead of trusting a locally-guessed freshness lifetime.
+      c.res.headers.set("Cache-Control", "no-cache");
     }
   });
 

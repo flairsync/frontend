@@ -38,8 +38,11 @@ i18n
       "profile",
       "jobs",
       "marketplace",
-      "business",
       "menu_board",
+      // KAN-135: "business" used to be preloaded here too, but nothing ever
+      // called useTranslation("business") — every app load fetched
+      // /locales/{{lng}}/business.json just to get back "{}". Removed; add it
+      // back (with real content) if a feature actually needs it.
     ],
     defaultNS: "common",
     fallbackNS: "common",
@@ -63,7 +66,16 @@ i18n
           // instead of waiting out the 24h expiry on every warm browser.
           defaultVersion: I18N_CACHE_VERSION,
         },
-        { loadPath: "/locales/{{lng}}/{{ns}}.json" },
+        {
+          // KAN-135: the URL itself used to be unversioned, so a browser that
+          // already fetched this exact path once could keep reusing that
+          // response via heuristic caching (no Cache-Control header was being
+          // sent — see server/index.js) even after the localStorage check
+          // above decided to re-fetch. Stamping the query string means a new
+          // build is a genuinely new URL, which no cache (browser or CDN) can
+          // conflate with the old one.
+          loadPath: `/locales/{{lng}}/{{ns}}.json?v=${I18N_CACHE_VERSION}`,
+        },
       ],
     },
     interpolation: {

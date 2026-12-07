@@ -29,6 +29,13 @@ ARG VITE_PADDLE_CLIENT_TOKEN
 ARG VITE_PADDLE_ENV
 ARG VITE_FEATURE_HIRING
 ARG VITE_FEATURE_MARKETPLACE
+# KAN-135: real build identifier for i18next's localStorage cache version (see
+# vite.config.ts). Dokploy's Environment tab must pass the actual deployed
+# commit here, e.g. GIT_COMMIT_SHA=${DOKPLOY_GIT_COMMIT} or an equivalent
+# platform-provided value — without it this falls back to Date.now(), which
+# does change per real build but stays frozen if a deploy skips the build
+# (cached image reused).
+ARG GIT_COMMIT_SHA
 
 ENV VITE_API_URL=$VITE_API_URL
 ENV VITE_FIREBASE_API_KEY=$VITE_FIREBASE_API_KEY
@@ -45,6 +52,7 @@ ENV VITE_PADDLE_CLIENT_TOKEN=$VITE_PADDLE_CLIENT_TOKEN
 ENV VITE_PADDLE_ENV=$VITE_PADDLE_ENV
 ENV VITE_FEATURE_HIRING=$VITE_FEATURE_HIRING
 ENV VITE_FEATURE_MARKETPLACE=$VITE_FEATURE_MARKETPLACE
+ENV GIT_COMMIT_SHA=$GIT_COMMIT_SHA
 
 RUN npm run build
 

@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -206,19 +207,24 @@ const DataExportPage: React.FC = () => {
                             <Separator className="my-4" />
 
                             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                                <label className="flex items-start gap-2 text-sm">
+                                <div className="flex items-start gap-2 text-sm">
                                     <Checkbox
+                                        id="include-guest-data"
                                         checked={includeGuestData}
                                         onCheckedChange={(v) => setIncludeGuestData(v === true)}
                                         className="mt-0.5"
+                                        aria-describedby="include-guest-data-hint"
                                     />
-                                    <span>
+                                    <Label htmlFor="include-guest-data" className="font-normal cursor-pointer">
                                         {t("data_export_page.include_guest_data")}
-                                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                                        <span
+                                            id="include-guest-data-hint"
+                                            className="mt-0.5 block text-xs text-muted-foreground"
+                                        >
                                             {t("data_export_page.include_guest_data_hint")}
                                         </span>
-                                    </span>
-                                </label>
+                                    </Label>
+                                </div>
 
                                 <Button
                                     onClick={handleCreate}
