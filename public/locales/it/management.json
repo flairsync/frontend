@@ -2806,8 +2806,8 @@
         "AD": {
           "label": "Codice fiscale (NRT)",
           "placeholder": "es. A-123456-Z",
-          "helper": "Richiesto per la fatturazione fiscale andorrana — stampato sulle ricevute. Gli ordini non possono essere completati finché non viene impostato un NRT valido.",
-          "notSetWarning": "Non impostato — richiesto prima di poter completare qualsiasi ordine."
+          "helper": "Richiesto per la fatturazione fiscale andorrana — stampato sulle ricevute. Gli ordini possono comunque essere effettuati e pagati, ma il personale non potrà completare (chiudere) alcun ordine finché non viene impostato un NRT valido.",
+          "notSetWarning": "Non impostato — gli ordini possono comunque essere effettuati e pagati, ma il personale non potrà completare alcun ordine finché non viene impostato."
         },
         "FR": {
           "label": "Codice fiscale (SIRET/TVA)",
@@ -2816,7 +2816,7 @@
           "notSetWarning": "Non impostato."
         },
         "invalid_format": "Non sembra corretto. Formato previsto: {{example}}",
-        "legacy_invalid_warning": "L'NRT registrato ({{value}}) non corrisponde al formato richiesto ({{example}}) — gli ordini non possono essere completati finché non viene aggiornato. Questo non influisce su nessun'altra impostazione."
+        "legacy_invalid_warning": "L'NRT registrato ({{value}}) non corrisponde al formato richiesto ({{example}}) — gli ordini possono comunque essere effettuati e pagati, ma il personale non potrà completare alcun ordine finché non viene corretto. Questo non influisce su nessun'altra impostazione."
       },
       "pricing_model": {
         "label": "Modello di prezzo",
@@ -3879,7 +3879,8 @@
     "set_pos_pin_aria": "Imposta il PIN cassa di {{name}}",
     "remove_staff_aria": "Rimuovi {{name}}",
     "edit_roles_aria": "Modifica i ruoli di {{name}}",
-    "no_roles_yet": "Ancora nessun ruolo"
+    "no_roles_yet": "Ancora nessun ruolo",
+    "edit_hourly_rate_aria": "Modifica la tariffa oraria di {{name}}"
   },
   "fiscal_invoice_details_modal": {
     "view": "Visualizza",

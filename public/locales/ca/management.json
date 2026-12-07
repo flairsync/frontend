@@ -2733,8 +2733,8 @@
         "AD": {
           "label": "Número d'identificació fiscal (NRT)",
           "placeholder": "p. ex. A-123456-Z",
-          "helper": "Necessari per a la facturació fiscal andorrana — s'imprimeix als rebuts. Les comandes no es poden completar fins que hi hagi un NRT vàlid configurat.",
-          "notSetWarning": "No definit — necessari abans de completar qualsevol comanda."
+          "helper": "Necessari per a la facturació fiscal andorrana — s'imprimeix als rebuts. Les comandes es poden continuar creant i pagant, però el personal no podrà completar (tancar) cap comanda fins que hi hagi un NRT vàlid configurat.",
+          "notSetWarning": "No definit — les comandes es poden continuar creant i pagant, però el personal no podrà completar cap comanda fins que això estigui configurat."
         },
         "FR": {
           "label": "SIRET/TVA",
@@ -2743,7 +2743,7 @@
           "notSetWarning": "No definit."
         },
         "invalid_format": "Això no sembla correcte. Format esperat: {{example}}",
-        "legacy_invalid_warning": "L'NRT registrat ({{value}}) no coincideix amb el format requerit ({{example}}) — les comandes no es poden completar fins que s'actualitzi. Això no afecta cap altre ajust."
+        "legacy_invalid_warning": "L'NRT registrat ({{value}}) no coincideix amb el format requerit ({{example}}) — les comandes es poden continuar creant i pagant, però el personal no podrà completar cap comanda fins que es corregeixi. Això no afecta cap altre ajust."
       },
       "pricing_model": {
         "label": "Model de preus",
@@ -3806,7 +3806,8 @@
     "remove_staff_aria": "Elimina {{name}}",
     "edit_roles_aria": "Edita els rols de {{name}}",
     "no_roles_yet": "Encara no hi ha rols",
-    "edit_staff_settings": "Edita la configuració"
+    "edit_staff_settings": "Edita la configuració",
+    "edit_hourly_rate_aria": "Edita la tarifa horària de {{name}}"
   },
   "fiscal_invoice_details_modal": {
     "view": "Veure",

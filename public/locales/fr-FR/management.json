@@ -2733,8 +2733,8 @@
         "AD": {
           "label": "Identifiant fiscal (NRT)",
           "placeholder": "ex. A-123456-Z",
-          "helper": "Requis pour la facturation fiscale andorrane — imprimé sur les reçus. Les commandes ne peuvent pas être finalisées tant qu'un NRT valide n'est pas renseigné.",
-          "notSetWarning": "Non défini — requis avant de pouvoir finaliser une commande."
+          "helper": "Requis pour la facturation fiscale andorrane — imprimé sur les reçus. Les commandes peuvent toujours être passées et payées, mais le personnel ne pourra pas finaliser (clôturer) de commande jusqu'à ce qu'un NRT valide soit renseigné.",
+          "notSetWarning": "Non défini — les commandes peuvent toujours être passées et payées, mais le personnel ne pourra pas finaliser de commande jusqu'à ce que ce soit renseigné."
         },
         "FR": {
           "label": "Identifiant fiscal (SIRET/TVA)",
@@ -2743,7 +2743,7 @@
           "notSetWarning": "Non défini."
         },
         "invalid_format": "Cela ne semble pas correct. Format attendu : {{example}}",
-        "legacy_invalid_warning": "Le NRT enregistré ({{value}}) ne correspond pas au format requis ({{example}}) — les commandes ne peuvent pas être finalisées jusqu'à sa mise à jour. Cela n'affecte aucun autre paramètre."
+        "legacy_invalid_warning": "Le NRT enregistré ({{value}}) ne correspond pas au format requis ({{example}}) — les commandes peuvent toujours être passées et payées, mais le personnel ne pourra pas finaliser de commande jusqu'à sa correction. Cela n'affecte aucun autre paramètre."
       },
       "pricing_model": {
         "label": "Modèle de tarification",
@@ -3806,7 +3806,8 @@
     "remove_staff_aria": "Retirer {{name}}",
     "edit_roles_aria": "Modifier les rôles de {{name}}",
     "no_roles_yet": "Aucun rôle pour le moment",
-    "edit_staff_settings": "Modifier les paramètres"
+    "edit_staff_settings": "Modifier les paramètres",
+    "edit_hourly_rate_aria": "Modifier le taux horaire de {{name}}"
   },
   "fiscal_invoice_details_modal": {
     "view": "Voir",

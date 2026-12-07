@@ -2806,8 +2806,8 @@
         "AD": {
           "label": "Tax ID (NRT)",
           "placeholder": "e.g. A-123456-Z",
-          "helper": "Required for Andorran fiscal invoicing — printed on receipts. Orders can't be completed until a valid NRT is set.",
-          "notSetWarning": "Not set — required before completing any order."
+          "helper": "Required for Andorran fiscal invoicing — printed on receipts. Orders can still be placed and paid for, but staff won't be able to complete (close out) any order until a valid NRT is set.",
+          "notSetWarning": "Not set — orders can still be placed and paid for, but staff won't be able to complete any order until this is set."
         },
         "FR": {
           "label": "Tax ID (SIRET/TVA)",
@@ -2816,7 +2816,7 @@
           "notSetWarning": "Not set."
         },
         "invalid_format": "This doesn't look right. Expected format: {{example}}",
-        "legacy_invalid_warning": "The NRT on file ({{value}}) doesn't match the required format ({{example}}) — orders can't be completed until it's updated. This won't affect any other setting."
+        "legacy_invalid_warning": "The NRT on file ({{value}}) doesn't match the required format ({{example}}) — orders can still be placed and paid for, but staff won't be able to complete any order until it's corrected. This won't affect any other setting."
       },
       "pricing_model": {
         "label": "Pricing Model",
@@ -3879,7 +3879,8 @@
     "set_pos_pin_aria": "Set POS PIN for {{name}}",
     "remove_staff_aria": "Remove {{name}}",
     "edit_roles_aria": "Edit roles for {{name}}",
-    "no_roles_yet": "No roles yet"
+    "no_roles_yet": "No roles yet",
+    "edit_hourly_rate_aria": "Edit hourly rate for {{name}}"
   },
   "fiscal_invoice_details_modal": {
     "view": "View",

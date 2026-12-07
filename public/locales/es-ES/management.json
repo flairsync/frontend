@@ -2733,8 +2733,8 @@
         "AD": {
           "label": "Número de identificación fiscal (NRT)",
           "placeholder": "p. ej. A-123456-Z",
-          "helper": "Necesario para la facturación fiscal andorrana — se imprime en los recibos. Los pedidos no se pueden completar hasta que haya un NRT válido configurado.",
-          "notSetWarning": "No definido — necesario antes de completar cualquier pedido."
+          "helper": "Necesario para la facturación fiscal andorrana — se imprime en los recibos. Los pedidos se pueden seguir creando y pagando, pero el personal no podrá completar (cerrar) ningún pedido hasta que haya un NRT válido configurado.",
+          "notSetWarning": "No definido — los pedidos se pueden seguir creando y pagando, pero el personal no podrá completar ningún pedido hasta que esto esté configurado."
         },
         "FR": {
           "label": "SIRET/TVA",
@@ -2743,7 +2743,7 @@
           "notSetWarning": "No definido."
         },
         "invalid_format": "Esto no parece correcto. Formato esperado: {{example}}",
-        "legacy_invalid_warning": "El NRT registrado ({{value}}) no coincide con el formato requerido ({{example}}) — los pedidos no se pueden completar hasta que se actualice. Esto no afecta a ningún otro ajuste."
+        "legacy_invalid_warning": "El NRT registrado ({{value}}) no coincide con el formato requerido ({{example}}) — los pedidos se pueden seguir creando y pagando, pero el personal no podrá completar ningún pedido hasta que se corrija. Esto no afecta a ningún otro ajuste."
       },
       "pricing_model": {
         "label": "Modelo de precios",
@@ -3806,7 +3806,8 @@
     "remove_staff_aria": "Eliminar a {{name}}",
     "edit_roles_aria": "Editar roles de {{name}}",
     "no_roles_yet": "Aún no hay roles",
-    "edit_staff_settings": "Editar ajustes"
+    "edit_staff_settings": "Editar ajustes",
+    "edit_hourly_rate_aria": "Editar tarifa por hora de {{name}}"
   },
   "fiscal_invoice_details_modal": {
     "view": "Ver",

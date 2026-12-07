@@ -48,6 +48,7 @@ interface EditableHourlyRateProps {
   onSave: (rate: number) => void;
   isUpdating?: boolean;
   currency?: string;
+  name?: string;
 }
 
 const EditableHourlyRate = ({
@@ -56,6 +57,7 @@ const EditableHourlyRate = ({
   onSave,
   isUpdating,
   currency = "EUR",
+  name,
 }: EditableHourlyRateProps) => {
   const { t, i18n } = useTranslation("management");
   const [isEditing, setIsEditing] = useState(false);
@@ -123,6 +125,7 @@ const EditableHourlyRate = ({
         variant="ghost"
         className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
         onClick={() => setIsEditing(true)}
+        aria-label={t("staff_section.edit_hourly_rate_aria", { name: name ?? t("staff_section.staff_fallback") })}
       >
         <EditIcon className="h-3 w-3" />
       </Button>
@@ -412,6 +415,7 @@ const StaffSection = () => {
                       onSave={(rate) => updateHourlyRate({ employeeId: member.id, hourlyRate: rate })}
                       isUpdating={updatingHourlyRate}
                       currency={currency}
+                      name={member.professionalProfile?.displayName}
                     />
                   </TableCell>
                   <TableCell>
