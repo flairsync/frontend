@@ -75,6 +75,11 @@ export const AuditLogHint: React.FC<AuditLogHintProps> = ({
             <span
               role="button"
               tabIndex={0}
+              aria-label={
+                entityLabel
+                  ? `View change history for ${entityLabel}`
+                  : "View change history"
+              }
               // preventDefault matters as much as stopPropagation: this hint is often
               // rendered inside a link (a menu card linking to the menu, for one), and
               // stopPropagation only stops the event reaching other handlers — the

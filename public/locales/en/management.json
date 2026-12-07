@@ -3878,6 +3878,7 @@
     "edit_staff_settings_aria": "Edit settings for {{name}}",
     "set_pos_pin_aria": "Set POS PIN for {{name}}",
     "remove_staff_aria": "Remove {{name}}",
+    "edit_roles_aria": "Edit roles for {{name}}",
     "no_roles_yet": "No roles yet"
   },
   "fiscal_invoice_details_modal": {

@@ -3804,6 +3804,7 @@
     "edit_staff_settings_aria": "Modifier les paramètres de {{name}}",
     "set_pos_pin_aria": "Définir le code PIN du point de vente de {{name}}",
     "remove_staff_aria": "Retirer {{name}}",
+    "edit_roles_aria": "Modifier les rôles de {{name}}",
     "no_roles_yet": "Aucun rôle pour le moment",
     "edit_staff_settings": "Modifier les paramètres"
   },

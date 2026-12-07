@@ -352,7 +352,7 @@ const StaffSection = () => {
                       {t("staff_section.business_owner")}
                     </Badge>
                   ) : (
-                    <StaffRolesCell roles={member.roles} onEdit={() => setSelectedStaff(member)} />
+                    <StaffRolesCell roles={member.roles} name={member.professionalProfile?.displayName} onEdit={() => setSelectedStaff(member)} />
                   )}
                 </div>
                 {renderStaffActions(member)}
@@ -398,6 +398,7 @@ const StaffSection = () => {
                     ) : (
                       <StaffRolesCell
                         roles={member.roles}
+                        name={member.professionalProfile?.displayName}
                         onEdit={() => {
                           setSelectedStaff(member)
                         }}
@@ -452,9 +453,10 @@ export default StaffSection
 type Props = {
   roles: { role: { id: string; name: string } }[];
   onEdit: () => void;
+  name?: string;
 };
 
-export function StaffRolesCell({ roles, onEdit }: Props) {
+export function StaffRolesCell({ roles, onEdit, name }: Props) {
   const { t } = useTranslation("management");
   const visibleRoles = roles.slice(0, 2);
   const hiddenCount = roles.length - visibleRoles.length;
@@ -466,6 +468,7 @@ export function StaffRolesCell({ roles, onEdit }: Props) {
         variant="ghost"
         className="ml-1"
         onClick={onEdit}
+        aria-label={t("staff_section.edit_roles_aria", { name: name ?? t("staff_section.staff_fallback") })}
       >
         <EditIcon className="h-4 w-4" />
       </Button>

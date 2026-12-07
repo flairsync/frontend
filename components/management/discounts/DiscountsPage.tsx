@@ -119,8 +119,8 @@ const DiscountsPage: React.FC<Props> = ({ businessId }) => {
                                 <TableHead>{t("discounts_page.col_name")}</TableHead>
                                 <TableHead>{t("discounts_page.col_code")}</TableHead>
                                 <TableHead>{t("discounts_page.col_value")}</TableHead>
-                                <TableHead>{t("discounts_page.col_min_order")}</TableHead>
-                                <TableHead>{t("discounts_page.col_expires")}</TableHead>
+                                <TableHead className="whitespace-nowrap">{t("discounts_page.col_min_order")}</TableHead>
+                                <TableHead className="whitespace-nowrap">{t("discounts_page.col_expires")}</TableHead>
                                 <TableHead>{t("discounts_page.col_status")}</TableHead>
                                 <TableHead className="text-right">{t("discounts_page.col_actions")}</TableHead>
                             </TableRow>
@@ -140,8 +140,8 @@ const DiscountsPage: React.FC<Props> = ({ businessId }) => {
                                                 : <span className="text-muted-foreground text-xs">—</span>}
                                         </TableCell>
                                         <TableCell>{formatValue(discount, currency, i18n.language)}</TableCell>
-                                        <TableCell>{discount.minOrderAmount ? formatCurrency(Number(discount.minOrderAmount), currency, i18n.language) : "—"}</TableCell>
-                                        <TableCell>{discount.expiresAt ? formatDate(discount.expiresAt, i18n.language) : "—"}</TableCell>
+                                        <TableCell className="whitespace-nowrap">{discount.minOrderAmount ? formatCurrency(Number(discount.minOrderAmount), currency, i18n.language) : "—"}</TableCell>
+                                        <TableCell className="whitespace-nowrap">{discount.expiresAt ? formatDate(discount.expiresAt, i18n.language) : "—"}</TableCell>
                                         <TableCell>
                                             {isExpired(discount) ? (
                                                 <Badge variant="secondary">{t("discounts_page.expired")}</Badge>

@@ -3878,6 +3878,7 @@
     "edit_staff_settings_aria": "Modifica le impostazioni di {{name}}",
     "set_pos_pin_aria": "Imposta il PIN cassa di {{name}}",
     "remove_staff_aria": "Rimuovi {{name}}",
+    "edit_roles_aria": "Modifica i ruoli di {{name}}",
     "no_roles_yet": "Ancora nessun ruolo"
   },
   "fiscal_invoice_details_modal": {

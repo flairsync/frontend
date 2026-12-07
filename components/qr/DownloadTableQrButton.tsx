@@ -60,7 +60,13 @@ export function DownloadTableQrButton({ businessId, tableId, tableName }: Downlo
 
     return (
         <>
-            <Button size="icon" variant="ghost" onClick={handleOpen} title="View QR code">
+            <Button
+                size="icon"
+                variant="ghost"
+                onClick={handleOpen}
+                title="View QR code"
+                aria-label={`Show QR code for ${tableName || tableId}`}
+            >
                 <QrCode className="w-4 h-4" />
             </Button>
             <Dialog

@@ -3804,6 +3804,7 @@
     "edit_staff_settings_aria": "Edita la configuració de {{name}}",
     "set_pos_pin_aria": "Defineix el PIN del TPV de {{name}}",
     "remove_staff_aria": "Elimina {{name}}",
+    "edit_roles_aria": "Edita els rols de {{name}}",
     "no_roles_yet": "Encara no hi ha rols",
     "edit_staff_settings": "Edita la configuració"
   },
