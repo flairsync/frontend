@@ -1057,6 +1057,8 @@
     "loading": "Caricamento...",
     "empty": "Nessun ordine trovato.",
     "walk_in": "Senza prenotazione",
+    "guest": "Ospite",
+    "online": "Online",
     "open_menu": "Apri menu",
     "select_all": "Seleziona tutto",
     "select_order": "Seleziona ordine {{id}}",
@@ -2932,6 +2934,9 @@
     "empty": "Ancora nessuno sconto.",
     "active": "Attivo",
     "inactive": "Inattivo",
+    "expired": "Scaduto",
+    "edit_aria": "Modifica {{name}}",
+    "delete_aria": "Elimina {{name}}",
     "form": {
       "edit_title": "Modifica sconto",
       "new_title": "Nuovo sconto",
@@ -3869,6 +3874,10 @@
     "edit_staff_settings": "Modifica impostazioni",
     "set_pos_pin": "Imposta PIN cassa",
     "remove_staff_title_short": "Rimuovi personale",
+    "schedule_shift_aria": "Pianifica il turno di {{name}}",
+    "edit_staff_settings_aria": "Modifica le impostazioni di {{name}}",
+    "set_pos_pin_aria": "Imposta il PIN cassa di {{name}}",
+    "remove_staff_aria": "Rimuovi {{name}}",
     "no_roles_yet": "Ancora nessun ruolo"
   },
   "fiscal_invoice_details_modal": {
@@ -4473,6 +4482,9 @@
     "kitchen_stations": {
       "title": "Postazioni di cucina",
       "add": "Aggiungi",
+      "reorder_aria": "Riordina {{name}}",
+      "edit_aria": "Modifica {{name}}",
+      "delete_aria": "Elimina {{name}}",
       "description": "Aree di cottura logiche (es. Grill, Friggitrice). Assegna ogni dispositivo cucina a una di queste.",
       "name_placeholder": "es. Grill, Friggitrice, Postazione fredda…",
       "create": "Crea",

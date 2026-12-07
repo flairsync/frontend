@@ -25,6 +25,7 @@ import { CancelOrderModal } from "@/components/staff/orders/CancelOrderModal";
 import { ForceCloseOrderModal } from "@/components/staff/orders/ForceCloseOrderModal";
 import { TransferTableModal } from "@/components/staff/orders/TransferTableModal";
 import { Order } from "@/features/orders/service";
+import { getOrderCustomerLabel } from "@/features/orders/customerLabel";
 import { format } from "date-fns";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ActiveOrdersView } from "@/components/management/orders/ActiveOrdersView";
@@ -580,7 +581,7 @@ const OwnerOrdersPage: React.FC = () => {
                                             "table 6" and what they owe, not an order id. */}
                                         <div className="flex items-start justify-between gap-2">
                                             <span className="font-medium">
-                                                {o.type === 'dine_in' && o.table ? o.table.name : t("orders.walk_in")}
+                                                {getOrderCustomerLabel(o, t)}
                                             </span>
                                             <span className="shrink-0 font-semibold">
                                                 {currencySymbol}{Number(o.totalAmount || 0).toFixed(2)}
@@ -675,7 +676,7 @@ const OwnerOrdersPage: React.FC = () => {
                                                         {o.type === 'dine_in' && o.table ? (
                                                             <span className="font-medium text-gray-800 text-sm">{o.table.name}</span>
                                                         ) : (
-                                                            <span className="text-gray-600 italic text-sm">{t("orders.walk_in")}</span>
+                                                            <span className="text-gray-600 italic text-sm">{getOrderCustomerLabel(o, t)}</span>
                                                         )}
                                                         <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                                             <Clock className="w-3 h-3" />

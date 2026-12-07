@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/lib/formatDate";
+import { formatCurrency } from "@/lib/formatCurrency";
+import { toIsoCurrencyCode } from "@/utils/currency";
+import { useMyBusiness } from "@/features/business/useMyBusiness";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NumberInput } from "@/components/ui/number-input";
@@ -21,6 +24,14 @@ interface Props {
     businessId: string;
 }
 
+// KAN-132: isActive alone doesn't account for a discount whose expiresAt has
+// already passed — the checkout path (DiscountsService.findApplicable)
+// already refuses those, so the owner list must agree instead of still
+// calling them "Active".
+function isExpired(discount: Discount): boolean {
+    return Boolean(discount.expiresAt && new Date(discount.expiresAt) < new Date());
+}
+
 const emptyForm: CreateDiscountPayload = {
     name: "",
     code: "",
@@ -31,13 +42,15 @@ const emptyForm: CreateDiscountPayload = {
     expiresAt: undefined,
 };
 
-function formatValue(discount: Discount): string {
-    return discount.type === "PERCENTAGE" ? `${discount.value}%` : `$${Number(discount.value).toFixed(2)}`;
+function formatValue(discount: Discount, currency: string, locale: string): string {
+    return discount.type === "PERCENTAGE" ? `${discount.value}%` : formatCurrency(Number(discount.value), currency, locale);
 }
 
 const DiscountsPage: React.FC<Props> = ({ businessId }) => {
     const { t, i18n } = useTranslation("management");
     const { discounts, fetchingDiscounts, createDiscount, isCreatingDiscount, updateDiscount, removeDiscount } = useDiscounts(businessId);
+    const { myBusinessFullDetails } = useMyBusiness(businessId);
+    const currency = toIsoCurrencyCode(myBusinessFullDetails?.currency);
 
     const [modalOpen, setModalOpen] = useState(false);
     const [editing, setEditing] = useState<Discount | null>(null);
@@ -126,21 +139,35 @@ const DiscountsPage: React.FC<Props> = ({ businessId }) => {
                                                 ? <span className="font-mono text-xs bg-muted px-2 py-1 rounded">{discount.code}</span>
                                                 : <span className="text-muted-foreground text-xs">—</span>}
                                         </TableCell>
-                                        <TableCell>{formatValue(discount)}</TableCell>
-                                        <TableCell>{discount.minOrderAmount ? `$${Number(discount.minOrderAmount).toFixed(2)}` : "—"}</TableCell>
+                                        <TableCell>{formatValue(discount, currency, i18n.language)}</TableCell>
+                                        <TableCell>{discount.minOrderAmount ? formatCurrency(Number(discount.minOrderAmount), currency, i18n.language) : "—"}</TableCell>
                                         <TableCell>{discount.expiresAt ? formatDate(discount.expiresAt, i18n.language) : "—"}</TableCell>
                                         <TableCell>
-                                            <Badge variant={discount.isActive ? "default" : "secondary"}>
-                                                {discount.isActive ? t("discounts_page.active") : t("discounts_page.inactive")}
-                                            </Badge>
+                                            {isExpired(discount) ? (
+                                                <Badge variant="secondary">{t("discounts_page.expired")}</Badge>
+                                            ) : (
+                                                <Badge variant={discount.isActive ? "default" : "secondary"}>
+                                                    {discount.isActive ? t("discounts_page.active") : t("discounts_page.inactive")}
+                                                </Badge>
+                                            )}
                                         </TableCell>
                                         <TableCell className="text-right">
                                             <div className="flex justify-end gap-2">
-                                                <Button size="icon" variant="ghost" onClick={() => openEdit(discount)}>
+                                                <Button
+                                                    size="icon"
+                                                    variant="ghost"
+                                                    onClick={() => openEdit(discount)}
+                                                    aria-label={t("discounts_page.edit_aria", { name: discount.name })}
+                                                >
                                                     <Edit className="w-4 h-4" />
                                                 </Button>
                                                 <ConfirmAction onConfirm={() => removeDiscount(discount.id)}>
-                                                    <Button size="icon" variant="ghost" className="text-destructive">
+                                                    <Button
+                                                        size="icon"
+                                                        variant="ghost"
+                                                        className="text-destructive"
+                                                        aria-label={t("discounts_page.delete_aria", { name: discount.name })}
+                                                    >
                                                         <Trash2 className="w-4 h-4" />
                                                     </Button>
                                                 </ConfirmAction>

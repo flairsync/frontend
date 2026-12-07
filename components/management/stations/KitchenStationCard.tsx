@@ -64,6 +64,7 @@ export function KitchenStationCard({ ks, businessId, onDelete }: KitchenStationC
     <div ref={setNodeRef} style={style} className="flex items-center gap-3 px-4 py-3 rounded-xl border bg-card hover:bg-accent/30 transition-colors group">
       <button
         className="flex-shrink-0 cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground touch-none"
+        aria-label={t("stations_page.kitchen_stations.reorder_aria", { name: ks.name })}
         {...attributes}
         {...listeners}
       >
@@ -108,6 +109,7 @@ export function KitchenStationCard({ ks, businessId, onDelete }: KitchenStationC
           size="icon"
           className="h-7 w-7 text-muted-foreground hover:text-foreground"
           onClick={() => setEditing(true)}
+          aria-label={t("stations_page.kitchen_stations.edit_aria", { name: ks.name })}
         >
           <Edit className="w-3.5 h-3.5" />
         </Button>
@@ -116,6 +118,7 @@ export function KitchenStationCard({ ks, businessId, onDelete }: KitchenStationC
           size="icon"
           className="h-7 w-7 text-destructive/50 hover:text-destructive"
           onClick={() => onDelete(ks)}
+          aria-label={t("stations_page.kitchen_stations.delete_aria", { name: ks.name })}
         >
           <Trash2 className="w-3.5 h-3.5" />
         </Button>

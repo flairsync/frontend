@@ -27,6 +27,7 @@ import { useFloors } from "@/features/floor-plan/useFloorPlan"
 import { useBusinessBasicDetails } from "@/features/business/useBusinessBasicDetails"
 import { getCurrencySymbol } from "@/utils/currency"
 import { Order } from "@/features/orders/service"
+import { getOrderCustomerLabel } from "@/features/orders/customerLabel"
 import { StaffAddOrderDrawer } from "@/components/staff/orders/StaffAddOrderDrawer"
 import { AddItemsModal } from "@/components/staff/orders/AddItemsModal"
 import { OrderDetailsModal } from "@/components/staff/orders/OrderDetailsModal"
@@ -399,7 +400,7 @@ export default function StaffOrdersPage() {
                                                         {o.type === 'dine_in' && o.table ? (
                                                             <span className="font-medium text-gray-800 text-sm">{o.table.name}</span>
                                                         ) : (
-                                                            <span className="text-gray-600 italic text-sm">{t("orders.walk_in")}</span>
+                                                            <span className="text-gray-600 italic text-sm">{getOrderCustomerLabel(o, t)}</span>
                                                         )}
                                                         <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                                             <Clock className="w-3 h-3" />

@@ -1057,6 +1057,8 @@
     "loading": "Loading...",
     "empty": "No orders found.",
     "walk_in": "Walk-in",
+    "guest": "Guest",
+    "online": "Online",
     "open_menu": "Open menu",
     "select_all": "Select all",
     "select_order": "Select order {{id}}",
@@ -2932,6 +2934,9 @@
     "empty": "No discounts yet.",
     "active": "Active",
     "inactive": "Inactive",
+    "expired": "Expired",
+    "edit_aria": "Edit {{name}}",
+    "delete_aria": "Delete {{name}}",
     "form": {
       "edit_title": "Edit Discount",
       "new_title": "New Discount",
@@ -3869,6 +3874,10 @@
     "edit_staff_settings": "Edit Settings",
     "set_pos_pin": "Set POS PIN",
     "remove_staff_title_short": "Remove Staff",
+    "schedule_shift_aria": "Schedule shift for {{name}}",
+    "edit_staff_settings_aria": "Edit settings for {{name}}",
+    "set_pos_pin_aria": "Set POS PIN for {{name}}",
+    "remove_staff_aria": "Remove {{name}}",
     "no_roles_yet": "No roles yet"
   },
   "fiscal_invoice_details_modal": {
@@ -4473,6 +4482,9 @@
     "kitchen_stations": {
       "title": "Kitchen Stations",
       "add": "Add",
+      "reorder_aria": "Reorder {{name}}",
+      "edit_aria": "Edit {{name}}",
+      "delete_aria": "Delete {{name}}",
       "description": "Logical cooking areas (e.g. Grill, Fryer). Assign each KDS device to one of these.",
       "name_placeholder": "e.g. Grill, Fryer, Cold Station…",
       "create": "Create",

@@ -52,7 +52,7 @@ export function UiModeToggle({ className }: { className?: string }) {
                     aria-label={t("simple_mode.toggle.aria_label")}
                 >
                     <CurrentIcon className="h-4 w-4 shrink-0" />
-                    <span className="hidden sm:inline">{current.label}</span>
+                    <span className="hidden whitespace-nowrap sm:inline">{current.label}</span>
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">

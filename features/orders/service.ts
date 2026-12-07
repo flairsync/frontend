@@ -56,6 +56,9 @@ export interface Order {
     status: OrderStatus;
     tableId?: string;
     table?: { id: string; name: string; number?: number };
+    userId?: string | null;
+    user?: { id: string; firstName?: string; lastName?: string } | null;
+    guestEmail?: string | null;
     totalAmount: number;
     totalPaid?: number;
     totalTip?: number;

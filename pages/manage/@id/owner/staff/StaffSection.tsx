@@ -182,7 +182,9 @@ const StaffSection = () => {
 
   // Shared by the table row and the phone card below — one definition, so the
   // two layouts can't drift apart as these buttons change.
-  const renderStaffActions = (member: any) => (
+  const renderStaffActions = (member: any) => {
+    const memberName = member.professionalProfile?.displayName ?? t("staff_section.staff_fallback");
+    return (
     <div className="flex flex-wrap gap-2">
       {member.type !== 'OWNER' && (
         <>
@@ -190,6 +192,7 @@ const StaffSection = () => {
             size="sm"
             variant="outline"
             title={t("staff_section.schedule_shift")}
+            aria-label={t("staff_section.schedule_shift_aria", { name: memberName })}
             onClick={() => {
               setScheduleStaffId(member.id);
               setIsScheduleModalOpen(true);
@@ -201,6 +204,7 @@ const StaffSection = () => {
             size="sm"
             variant="outline"
             title={t("staff_section.edit_staff_settings")}
+            aria-label={t("staff_section.edit_staff_settings_aria", { name: memberName })}
             onClick={() => setEditingSettingsStaff(member)}
           >
             <Edit className="h-4 w-4" />
@@ -210,6 +214,7 @@ const StaffSection = () => {
               size="sm"
               variant="outline"
               title={t("staff_section.set_pos_pin")}
+              aria-label={t("staff_section.set_pos_pin_aria", { name: memberName })}
               onClick={() => setPinStaff(member)}
             >
               <KeyRound className="h-4 w-4" />
@@ -219,6 +224,7 @@ const StaffSection = () => {
             size="sm"
             variant="destructive"
             title={t("staff_section.remove_staff_title_short")}
+            aria-label={t("staff_section.remove_staff_aria", { name: memberName })}
             disabled={terminatingEmployee}
             onClick={() => setRemovingStaff(member)}
           >
@@ -227,7 +233,8 @@ const StaffSection = () => {
         </>
       )}
     </div>
-  );
+    );
+  };
 
   return (
     <div>

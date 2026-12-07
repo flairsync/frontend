@@ -154,7 +154,7 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                                     }`}
                             >
                                 <Home className="h-4 w-4" />
-                                <span className="hidden sm:inline">{t('owner_layout.home')}</span>
+                                <span className="hidden whitespace-nowrap sm:inline">{t('owner_layout.home')}</span>
                             </a>
                         ) : (
                             <SidebarTrigger className="-ml-1" />
@@ -258,7 +258,12 @@ const ManagePagesLayout = ({ children }: { children: React.ReactNode }) => {
                                 </BreadcrumbItem>
                             </BreadcrumbList>
                         </Breadcrumb>
-                        <div className="flex flex-1 items-center justify-end gap-1 mr-0 sm:mr-10">
+                        {/* KAN-134 extra: these controls have fixed, known widths (icon buttons plus
+                            one short label) — letting the flex row shrink them was how "Easy view"'s
+                            label ended up wrapping onto a second line around 935px with a long
+                            breadcrumb. shrink-0 keeps them at natural size so the breadcrumb (which
+                            already truncates via BreadcrumbPage's `truncate`) gives up the space instead. */}
+                        <div className="flex flex-1 shrink-0 items-center justify-end gap-1 mr-0 sm:mr-10">
                             <TaskSearchDialog businessId={routeParams.id} role="owner" />
                             <TourHeaderButton />
                             <UiModeToggle />
