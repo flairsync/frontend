@@ -463,7 +463,12 @@ const AnnouncementsPage = () => {
                                         )}
                                     </TableCell>
                                     <TableCell>
-                                        <Button variant="ghost" size="icon" onClick={() => setDeleteId(a.id)}>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            onClick={() => setDeleteId(a.id)}
+                                            aria-label={t("staff_messages_compose.delete_notice_aria_label", { title: a.title })}
+                                        >
                                             <Trash2 className="h-4 w-4 text-destructive" />
                                         </Button>
                                     </TableCell>

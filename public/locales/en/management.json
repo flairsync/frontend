@@ -1907,7 +1907,8 @@
     "history_expires": "Expires",
     "expired_badge": "Expired",
     "search_staff_placeholder": "Search staff by name...",
-    "no_staff_found": "No staff found"
+    "no_staff_found": "No staff found",
+    "delete_notice_aria_label": "Delete notice: {{title}}"
   },
   "analytics": {
     "error_message": "Failed to load analytics data.",
@@ -2078,7 +2079,9 @@
       "mode_carousel": "Carousel",
       "categories_count_one": "{{count}} category",
       "categories_count_other": "{{count}} categories",
-      "active": "Active"
+      "active": "Active",
+      "more_options_aria_label": "More options for {{name}}",
+      "active_aria_label": "{{name}} active"
     },
     "modal": {
       "create_title": "Create Menu Board",
@@ -3616,7 +3619,26 @@
         "update": "Updated",
         "delete": "Deleted"
       }
-    }
+    },
+    "fields": {
+      "auto_no_show": "Auto No-Show",
+      "allow_orders": "Enable Online Ordering",
+      "receipt_secondary_language": "Secondary Receipt Language",
+      "receipt_language": "Receipt Language",
+      "tax_id_number": "Tax ID",
+      "item_id": "Item",
+      "status": "Status"
+    },
+    "values": {
+      "export_summary": "Export created",
+      "yes": "Yes",
+      "no": "No",
+      "empty": "—",
+      "changed_by_guest": "Guest",
+      "changed_by_unknown": "Unknown user"
+    },
+    "previous_page": "Previous page",
+    "next_page": "Next page"
   },
   "billing_invoices_table": {
     "title": "Subscriptions",
@@ -4301,7 +4323,8 @@
       "due_on": "Due {{date}}",
       "last_updated_by": "Last updated by {{name}}",
       "edit": "Edit",
-      "delete": "Delete"
+      "delete": "Delete",
+      "row_menu_aria_label": "Change status"
     },
     "form_dialog": {
       "edit_title": "Edit Task",
@@ -5493,5 +5516,11 @@
     },
     "tax_id_tooltip": "Tax ID not set — orders can't be completed until this business's {{taxIdLabel}} is set. Click to fix it now.",
     "view_public_page": "View my public page"
+  },
+  "owner_dashboard": {
+    "unavailable_feature": {
+      "hiring": "Hiring isn't available yet — coming soon.",
+      "marketplace": "Marketplace isn't available yet — coming soon."
+    }
   }
 }

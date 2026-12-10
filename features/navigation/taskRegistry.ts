@@ -45,6 +45,7 @@ import {
     Wifi,
     type LucideIcon,
 } from "lucide-react";
+import { FEATURE_FLAGS } from "@/lib/featureFlags";
 
 /**
  * The single source of truth for "what can I do in this app".
@@ -203,6 +204,13 @@ export type AppTile = {
     /** Opens in a new tab — used for the POS and kitchen screens. */
     external?: boolean;
     actions?: TaskAction[];
+    /**
+     * KAN-136: a tile whose route is blocked by a feature flag (see lib/featureFlags.ts)
+     * must disappear from the launcher/search too — otherwise a tap just silently bounces
+     * to Dashboard with no explanation. Checked against FEATURE_FLAGS[featureFlag]; omit
+     * for tiles that are always available.
+     */
+    featureFlag?: keyof typeof FEATURE_FLAGS;
 };
 
 /**
@@ -816,6 +824,7 @@ export const APP_TILES: AppTile[] = [
         accent: "blue",
         section: "setup",
         roles: ["owner"],
+        featureFlag: "hiring",
     },
     {
         key: "marketplace",
@@ -826,6 +835,7 @@ export const APP_TILES: AppTile[] = [
         accent: "orange",
         section: "setup",
         roles: ["owner"],
+        featureFlag: "marketplace",
     },
     {
         key: "alerts",
@@ -911,12 +921,20 @@ function isAllowed(
     return hasPermission(requirement.key, requirement.action);
 }
 
+function isFeatureEnabled(tile: AppTile): boolean {
+    if (!tile.featureFlag) return true;
+    return FEATURE_FLAGS[tile.featureFlag];
+}
+
 export function getTilesForRole(
     role: TaskRole,
     hasPermission: PermissionChecker
 ): AppTile[] {
     return APP_TILES.filter(
-        (tile) => tile.roles.includes(role) && isAllowed(tile.permission, role, hasPermission)
+        (tile) =>
+            tile.roles.includes(role) &&
+            isAllowed(tile.permission, role, hasPermission) &&
+            isFeatureEnabled(tile)
     );
 }
 

@@ -14,7 +14,9 @@ export interface AuditLog {
   entityType: string;
   entityId: string;
   action: AuditAction;
-  changedBy: string;
+  // KAN-137: null for a guest-initiated action (no User id at all — see
+  // flairsync-api's audit-log.entity.ts).
+  changedBy: string | null;
   reason: string | null;
   changes: Record<string, { old: unknown; new: unknown }> | null;
   createdAt: string;

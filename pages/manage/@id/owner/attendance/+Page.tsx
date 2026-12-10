@@ -132,6 +132,7 @@ export default function AttendancePage() {
               onClick={() => refetchLogs()}
               disabled={isFetchingLogs}
               title={t("attendance_page.refresh_button")}
+              aria-label={t("attendance_page.refresh_button")}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isFetchingLogs ? "animate-spin" : ""}`} />
             </Button>

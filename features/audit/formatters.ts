@@ -1,9 +1,81 @@
-export const formatFieldName = (field: string): string =>
-  field.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase()).trim();
+import type { TFunction } from "i18next";
 
-export const renderAuditValue = (val: unknown): string => {
-  if (val === null || val === undefined) return "—";
-  if (typeof val === "boolean") return val ? "Yes" : "No";
+// KAN-137: same status values/labels as components/staff/orders/OrderDetailsModal.tsx's
+// getStatusLabel — order status diffs ("created" -> "canceled") should read the same
+// anywhere they appear, not show the raw enum value.
+const ORDER_STATUS_LABEL_KEYS: Record<string, string> = {
+  created: "staff_orders.status_labels.pending",
+  accepted: "staff_orders.status_labels.accepted",
+  preparing: "staff_orders.status_labels.preparing",
+  ready: "staff_orders.status_labels.ready",
+  served: "staff_orders.status_labels.served",
+  completed: "staff_orders.status_labels.completed",
+  rejected: "staff_orders.status_labels.rejected",
+  canceled: "staff_orders.status_labels.canceled",
+};
+
+// Fields the owner already sees a translated label for elsewhere (mostly Settings) —
+// used instead of the raw camelCase column name whenever one shows up in a diff.
+const FIELD_LABEL_KEYS: Record<string, string> = {
+  autoNoShow: "audit_logs_page.fields.auto_no_show",
+  allowOrders: "audit_logs_page.fields.allow_orders",
+  receiptSecondaryLanguage: "audit_logs_page.fields.receipt_secondary_language",
+  receiptLanguage: "audit_logs_page.fields.receipt_language",
+  taxIdNumber: "audit_logs_page.fields.tax_id_number",
+  itemId: "audit_logs_page.fields.item_id",
+  status: "audit_logs_page.fields.status",
+};
+
+export const formatFieldName = (field: string, t?: TFunction): string => {
+  const fallback = field
+    .replace(/([A-Z])/g, " $1")
+    .replace(/^./, (s) => s.toUpperCase())
+    .trim();
+  const key = FIELD_LABEL_KEYS[field];
+  return key && t ? t(key, { defaultValue: fallback }) : fallback;
+};
+
+// A handful of fields carry a value that's only ever meaningful as a one-line summary,
+// never as a literal before/after pair — e.g. Business Data Export's "export" field is
+// always a `{ status, url, requestedAt, ... }` object on CREATE, which used to render as
+// the literal string "[object Object]" (KAN-137). Checked before the generic
+// object/enum handling below.
+const FIELD_SUMMARY_KEYS: Record<string, string> = {
+  export: "audit_logs_page.values.export_summary",
+};
+
+export const renderAuditValue = (
+  val: unknown,
+  field?: string,
+  t?: TFunction,
+): string => {
+  if (
+    field &&
+    FIELD_SUMMARY_KEYS[field] &&
+    typeof val === "object" &&
+    val !== null
+  ) {
+    return t ? t(FIELD_SUMMARY_KEYS[field]) : "Export";
+  }
+  if (
+    field === "status" &&
+    typeof val === "string" &&
+    ORDER_STATUS_LABEL_KEYS[val]
+  ) {
+    return t ? t(ORDER_STATUS_LABEL_KEYS[val]) : val;
+  }
+  if (val === null || val === undefined) {
+    return t ? t("audit_logs_page.values.empty") : "—";
+  }
+  if (typeof val === "boolean") {
+    return val
+      ? t
+        ? t("audit_logs_page.values.yes")
+        : "Yes"
+      : t
+        ? t("audit_logs_page.values.no")
+        : "No";
+  }
   if (typeof val === "number") return String(val);
   if (typeof val === "string") return val === "" ? '""' : val;
   if (typeof val === "object") {
@@ -16,3 +88,17 @@ export const renderAuditValue = (val: unknown): string => {
   }
   return String(val);
 };
+
+// KAN-137: Changed By used to fall back to a raw user id (log.changedBy.slice(0, 8))
+// whenever `actor` wasn't resolved — which, after fixing audit-log.service.ts's join on
+// the backend, now only happens for a genuinely absent actor (a guest action, changedBy
+// null) or a resolvable-looking id the join still couldn't match (e.g. a deleted user).
+// Those two cases get their own readable labels instead of ever showing the id.
+export function formatChangedBy(
+  log: { changedBy: string | null; actor?: { firstName: string; lastName: string } },
+  t: TFunction,
+): string {
+  if (log.actor) return `${log.actor.firstName} ${log.actor.lastName}`.trim();
+  if (log.changedBy === null) return t("audit_logs_page.values.changed_by_guest");
+  return t("audit_logs_page.values.changed_by_unknown");
+}

@@ -1907,7 +1907,8 @@
     "history_expires": "Caduca",
     "expired_badge": "Caducat",
     "search_staff_placeholder": "Cerca personal per nom...",
-    "no_staff_found": "No s'ha trobat personal"
+    "no_staff_found": "No s'ha trobat personal",
+    "delete_notice_aria_label": "Suprimir avís: {{title}}"
   },
   "analytics": {
     "error_message": "No s'han pogut carregar les dades analítiques.",
@@ -2078,7 +2079,9 @@
       "mode_carousel": "Carrusel",
       "categories_count_one": "{{count}} categoria",
       "categories_count_other": "{{count}} categories",
-      "active": "Activa"
+      "active": "Activa",
+      "more_options_aria_label": "Més opcions per a {{name}}",
+      "active_aria_label": "{{name}} actiu"
     },
     "modal": {
       "create_title": "Crear Pantalla de Menú",
@@ -3543,7 +3546,26 @@
         "update": "Actualitzat",
         "delete": "Eliminat"
       }
-    }
+    },
+    "fields": {
+      "auto_no_show": "No-presentació automàtica",
+      "allow_orders": "Comandes en línia activades",
+      "receipt_secondary_language": "Idioma secundari del rebut",
+      "receipt_language": "Idioma del rebut",
+      "tax_id_number": "NIF/NRT",
+      "item_id": "Article",
+      "status": "Estat"
+    },
+    "values": {
+      "export_summary": "Exportació creada",
+      "yes": "Sí",
+      "no": "No",
+      "empty": "—",
+      "changed_by_guest": "Convidat",
+      "changed_by_unknown": "Usuari desconegut"
+    },
+    "previous_page": "Pàgina anterior",
+    "next_page": "Pàgina següent"
   },
   "billing_invoices_table": {
     "title": "Subscripcions",
@@ -4228,7 +4250,8 @@
       "due_on": "Venç {{date}}",
       "last_updated_by": "Darrera actualització per {{name}}",
       "edit": "Editar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "row_menu_aria_label": "Canviar estat"
     },
     "form_dialog": {
       "edit_title": "Editar tasca",
@@ -5493,5 +5516,11 @@
     },
     "tax_id_tooltip": "El NRT no està configurat — les comandes no es poden completar fins que es configuri {{taxIdLabel}} d'aquest negoci. Fes clic per solucionar-ho ara.",
     "view_public_page": "Veure la meva pàgina pública"
+  },
+  "owner_dashboard": {
+    "unavailable_feature": {
+      "hiring": "La contractació encara no està disponible — properament.",
+      "marketplace": "El Marketplace encara no està disponible — properament."
+    }
   }
 }

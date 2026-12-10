@@ -1907,7 +1907,8 @@
     "history_expires": "Scade",
     "expired_badge": "Scaduto",
     "search_staff_placeholder": "Cerca personale per nome...",
-    "no_staff_found": "Nessun membro del personale trovato"
+    "no_staff_found": "Nessun membro del personale trovato",
+    "delete_notice_aria_label": "Elimina avviso: {{title}}"
   },
   "analytics": {
     "error_message": "Impossibile caricare i dati di analisi.",
@@ -2078,7 +2079,9 @@
       "mode_carousel": "Carosello",
       "categories_count_one": "{{count}} categoria",
       "categories_count_other": "{{count}} categorie",
-      "active": "Attivo"
+      "active": "Attivo",
+      "more_options_aria_label": "Altre opzioni per {{name}}",
+      "active_aria_label": "{{name}} attivo"
     },
     "modal": {
       "create_title": "Crea schermo menu",
@@ -3616,7 +3619,26 @@
         "update": "Modificato",
         "delete": "Eliminato"
       }
-    }
+    },
+    "fields": {
+      "auto_no_show": "No-show automatico",
+      "allow_orders": "Ordini online attivati",
+      "receipt_secondary_language": "Lingua secondaria dello scontrino",
+      "receipt_language": "Lingua dello scontrino",
+      "tax_id_number": "Partita IVA",
+      "item_id": "Articolo",
+      "status": "Stato"
+    },
+    "values": {
+      "export_summary": "Esportazione creata",
+      "yes": "Sì",
+      "no": "No",
+      "empty": "—",
+      "changed_by_guest": "Ospite",
+      "changed_by_unknown": "Utente sconosciuto"
+    },
+    "previous_page": "Pagina precedente",
+    "next_page": "Pagina successiva"
   },
   "billing_invoices_table": {
     "title": "Abbonamenti",
@@ -4301,7 +4323,8 @@
       "due_on": "Scade il {{date}}",
       "last_updated_by": "Ultimo aggiornamento di {{name}}",
       "edit": "Modifica",
-      "delete": "Elimina"
+      "delete": "Elimina",
+      "row_menu_aria_label": "Cambia stato"
     },
     "form_dialog": {
       "edit_title": "Modifica attività",
@@ -5493,5 +5516,11 @@
     },
     "tax_id_tooltip": "Partita IVA non impostata — gli ordini non possono essere completati finché non viene impostato il {{taxIdLabel}} di questa attività. Clicca per risolverlo subito.",
     "view_public_page": "Visualizza la mia pagina pubblica"
+  },
+  "owner_dashboard": {
+    "unavailable_feature": {
+      "hiring": "L'assunzione non è ancora disponibile — presto disponibile.",
+      "marketplace": "Il Marketplace non è ancora disponibile — presto disponibile."
+    }
   }
 }

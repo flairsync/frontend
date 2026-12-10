@@ -25,11 +25,12 @@ const ACTION_STYLES: Record<AuditAction, { label: string; color: string }> = {
   [AuditAction.DELETE]: { label: "Deleted", color: "bg-red-100 text-red-800 border-red-200" },
 };
 
-const UserName: React.FC<{ userId: string }> = ({ userId }) => {
-  const { publicUserDispalyName } = usePublicProfile(userId);
+const UserName: React.FC<{ userId: string | null }> = ({ userId }) => {
+  const { publicUserDispalyName } = usePublicProfile(userId ?? undefined);
+  if (!userId) return <span className="text-foreground font-medium">Guest</span>;
   return (
     <span className="text-foreground font-medium">
-      {publicUserDispalyName ?? `${userId.slice(0, 8)}…`}
+      {publicUserDispalyName ?? "Unknown user"}
     </span>
   );
 };
@@ -48,11 +49,11 @@ const ChangeDetails: React.FC<{ changes: AuditLog["changes"] }> = ({ changes }) 
           </span>
           <div className="flex items-start gap-1.5 mt-0.5 flex-wrap">
             <span className="bg-red-50 text-red-700 px-1.5 py-0.5 rounded font-mono text-[11px] max-w-[45%] break-all">
-              {renderAuditValue(oldVal)}
+              {renderAuditValue(oldVal, field)}
             </span>
             <ArrowRight className="h-3 w-3 text-muted-foreground shrink-0 mt-0.5" />
             <span className="bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-mono text-[11px] max-w-[45%] break-all">
-              {renderAuditValue(newVal)}
+              {renderAuditValue(newVal, field)}
             </span>
           </div>
         </div>

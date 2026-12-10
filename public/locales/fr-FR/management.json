@@ -1907,7 +1907,8 @@
     "history_expires": "Expire",
     "expired_badge": "Expiré",
     "search_staff_placeholder": "Rechercher un employé par nom...",
-    "no_staff_found": "Aucun employé trouvé"
+    "no_staff_found": "Aucun employé trouvé",
+    "delete_notice_aria_label": "Supprimer l'avis : {{title}}"
   },
   "analytics": {
     "error_message": "Échec du chargement des données analytiques.",
@@ -2078,7 +2079,9 @@
       "mode_carousel": "Carrousel",
       "categories_count_one": "{{count}} catégorie",
       "categories_count_other": "{{count}} catégories",
-      "active": "Actif"
+      "active": "Actif",
+      "more_options_aria_label": "Plus d'options pour {{name}}",
+      "active_aria_label": "{{name}} actif"
     },
     "modal": {
       "create_title": "Créer un Écran de Menu",
@@ -3543,7 +3546,26 @@
         "update": "Modifié",
         "delete": "Supprimé"
       }
-    }
+    },
+    "fields": {
+      "auto_no_show": "No-show automatique",
+      "allow_orders": "Commandes en ligne activées",
+      "receipt_secondary_language": "Langue secondaire du reçu",
+      "receipt_language": "Langue du reçu",
+      "tax_id_number": "Numéro fiscal",
+      "item_id": "Article",
+      "status": "Statut"
+    },
+    "values": {
+      "export_summary": "Export créé",
+      "yes": "Oui",
+      "no": "Non",
+      "empty": "—",
+      "changed_by_guest": "Invité",
+      "changed_by_unknown": "Utilisateur inconnu"
+    },
+    "previous_page": "Page précédente",
+    "next_page": "Page suivante"
   },
   "billing_invoices_table": {
     "title": "Abonnements",
@@ -4228,7 +4250,8 @@
       "due_on": "Échéance {{date}}",
       "last_updated_by": "Dernière mise à jour par {{name}}",
       "edit": "Modifier",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "row_menu_aria_label": "Changer le statut"
     },
     "form_dialog": {
       "edit_title": "Modifier la tâche",
@@ -5493,5 +5516,11 @@
     },
     "tax_id_tooltip": "Le numéro fiscal n'est pas défini — les commandes ne peuvent pas être finalisées tant que {{taxIdLabel}} de cet établissement n'est pas défini. Cliquez pour le corriger maintenant.",
     "view_public_page": "Voir ma page publique"
+  },
+  "owner_dashboard": {
+    "unavailable_feature": {
+      "hiring": "Le recrutement n'est pas encore disponible — bientôt disponible.",
+      "marketplace": "La Marketplace n'est pas encore disponible — bientôt disponible."
+    }
   }
 }

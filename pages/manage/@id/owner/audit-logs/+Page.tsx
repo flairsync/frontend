@@ -26,6 +26,7 @@ import { ChevronLeft, ChevronRight, ScrollText, X, Eye } from "lucide-react";
 import { useAuditLogs } from "@/features/audit/useAuditLogs";
 import { AuditAction, AuditLog } from "@/features/audit/service";
 import { AuditLogDetailsModal } from "@/components/audit/AuditLogDetailsModal";
+import { formatFieldName, renderAuditValue, formatChangedBy } from "@/features/audit/formatters";
 import { TableEmptyState } from "@/components/shared/EmptyState";
 
 const ACTION_STYLES: Record<AuditAction, string> = {
@@ -209,20 +210,17 @@ const AuditLogsPage: React.FC = () => {
                                         </div>
                                     </TableCell>
                                     <TableCell className="text-sm">
-                                        {log.actor
-                                            ? `${log.actor.firstName} ${log.actor.lastName}`
-                                            : <span className="font-mono text-xs text-muted-foreground">{log.changedBy.slice(0, 8)}…</span>
-                                        }
+                                        {formatChangedBy(log, t)}
                                     </TableCell>
                                     <TableCell className="max-w-xs">
                                         {log.changes ? (
                                             <div className="text-xs space-y-0.5">
                                                 {Object.entries(log.changes).slice(0, 3).map(([field, { old: oldVal, new: newVal }]) => (
                                                     <div key={field} className="flex items-center gap-1 flex-wrap">
-                                                        <span className="text-muted-foreground font-medium">{field}:</span>
-                                                        <span className="line-through text-red-500 max-w-[64px] truncate">{String(oldVal ?? "—")}</span>
+                                                        <span className="text-muted-foreground font-medium">{formatFieldName(field, t)}:</span>
+                                                        <span className="line-through text-red-500 max-w-[64px] truncate">{renderAuditValue(oldVal, field, t)}</span>
                                                         <span className="text-muted-foreground">→</span>
-                                                        <span className="text-green-600 max-w-[64px] truncate">{String(newVal ?? "—")}</span>
+                                                        <span className="text-green-600 max-w-[64px] truncate">{renderAuditValue(newVal, field, t)}</span>
                                                     </div>
                                                 ))}
                                                 {Object.keys(log.changes).length > 3 && (
@@ -266,6 +264,8 @@ const AuditLogsPage: React.FC = () => {
                                     size="sm"
                                     disabled={page <= 1}
                                     onClick={() => setPage((p) => p - 1)}
+                                    aria-label={t("audit_logs_page.previous_page")}
+                                    title={t("audit_logs_page.previous_page")}
                                 >
                                     <ChevronLeft className="h-4 w-4" />
                                 </Button>
@@ -274,6 +274,8 @@ const AuditLogsPage: React.FC = () => {
                                     size="sm"
                                     disabled={page >= totalPages}
                                     onClick={() => setPage((p) => p + 1)}
+                                    aria-label={t("audit_logs_page.next_page")}
+                                    title={t("audit_logs_page.next_page")}
                                 >
                                     <ChevronRight className="h-4 w-4" />
                                 </Button>

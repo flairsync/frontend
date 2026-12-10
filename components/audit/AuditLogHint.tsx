@@ -49,7 +49,7 @@ export const AuditLogHint: React.FC<AuditLogHintProps> = ({
     canViewAuditLog
   );
 
-  const { publicUserDispalyName } = usePublicProfile(latestLog?.changedBy);
+  const { publicUserDispalyName } = usePublicProfile(latestLog?.changedBy ?? undefined);
 
   if (isLoading || !latestLog) {
     return null;

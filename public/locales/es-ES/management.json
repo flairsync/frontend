@@ -1907,7 +1907,8 @@
     "history_expires": "Caduca",
     "expired_badge": "Caducado",
     "search_staff_placeholder": "Buscar empleado por nombre...",
-    "no_staff_found": "No se encontró personal"
+    "no_staff_found": "No se encontró personal",
+    "delete_notice_aria_label": "Eliminar aviso: {{title}}"
   },
   "analytics": {
     "error_message": "Error al cargar los datos analíticos.",
@@ -2078,7 +2079,9 @@
       "mode_carousel": "Carrusel",
       "categories_count_one": "{{count}} categoría",
       "categories_count_other": "{{count}} categorías",
-      "active": "Activa"
+      "active": "Activa",
+      "more_options_aria_label": "Más opciones para {{name}}",
+      "active_aria_label": "{{name}} activo"
     },
     "modal": {
       "create_title": "Crear Pantalla de Menú",
@@ -3543,7 +3546,26 @@
         "update": "Actualizado",
         "delete": "Eliminado"
       }
-    }
+    },
+    "fields": {
+      "auto_no_show": "No presentación automática",
+      "allow_orders": "Pedidos en línea activados",
+      "receipt_secondary_language": "Idioma secundario del recibo",
+      "receipt_language": "Idioma del recibo",
+      "tax_id_number": "NIF/CIF",
+      "item_id": "Artículo",
+      "status": "Estado"
+    },
+    "values": {
+      "export_summary": "Exportación creada",
+      "yes": "Sí",
+      "no": "No",
+      "empty": "—",
+      "changed_by_guest": "Invitado",
+      "changed_by_unknown": "Usuario desconocido"
+    },
+    "previous_page": "Página anterior",
+    "next_page": "Página siguiente"
   },
   "billing_invoices_table": {
     "title": "Suscripciones",
@@ -4228,7 +4250,8 @@
       "due_on": "Vence {{date}}",
       "last_updated_by": "Última actualización por {{name}}",
       "edit": "Editar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "row_menu_aria_label": "Cambiar estado"
     },
     "form_dialog": {
       "edit_title": "Editar tarea",
@@ -5493,5 +5516,11 @@
     },
     "tax_id_tooltip": "El NIF/CIF no está configurado — los pedidos no se pueden completar hasta que se configure {{taxIdLabel}} de este negocio. Haz clic para solucionarlo ahora.",
     "view_public_page": "Ver mi página pública"
+  },
+  "owner_dashboard": {
+    "unavailable_feature": {
+      "hiring": "La contratación todavía no está disponible — próximamente.",
+      "marketplace": "El Marketplace todavía no está disponible — próximamente."
+    }
   }
 }

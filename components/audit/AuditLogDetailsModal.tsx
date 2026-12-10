@@ -10,7 +10,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, User, Clock, FileText, Tag } from "lucide-react";
 import { AuditAction, AuditLog } from "@/features/audit/service";
-import { formatFieldName, renderAuditValue } from "@/features/audit/formatters";
+import { formatFieldName, renderAuditValue, formatChangedBy } from "@/features/audit/formatters";
 import { format, formatDistanceToNow } from "date-fns";
 
 const ACTION_STYLES: Record<AuditAction, { labelKey: string; color: string }> = {
@@ -63,9 +63,7 @@ export const AuditLogDetailsModal: React.FC<AuditLogDetailsModalProps> = ({ log,
                             <div>
                                 <p className="text-xs text-muted-foreground">{t("audit_logs_page.details_modal.who")}</p>
                                 <p className="font-medium">
-                                    {actorName || (
-                                        <span className="font-mono text-xs">{log.changedBy.slice(0, 8)}…</span>
-                                    )}
+                                    {actorName || formatChangedBy(log, t)}
                                 </p>
                             </div>
                         </div>
@@ -111,15 +109,15 @@ export const AuditLogDetailsModal: React.FC<AuditLogDetailsModalProps> = ({ log,
                                 {changeEntries.map(([field, { old: oldVal, new: newVal }]) => (
                                     <div key={field} className="text-xs">
                                         <span className="text-muted-foreground font-medium font-mono text-[10px] uppercase tracking-wide">
-                                            {formatFieldName(field)}
+                                            {formatFieldName(field, t)}
                                         </span>
                                         <div className="flex items-start gap-1.5 mt-0.5 flex-wrap">
                                             <span className="bg-red-50 text-red-700 px-1.5 py-0.5 rounded font-mono text-[11px] break-all">
-                                                {renderAuditValue(oldVal)}
+                                                {renderAuditValue(oldVal, field, t)}
                                             </span>
                                             <ArrowRight className="h-3 w-3 text-muted-foreground shrink-0 mt-0.5" />
                                             <span className="bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-mono text-[11px] break-all">
-                                                {renderAuditValue(newVal)}
+                                                {renderAuditValue(newVal, field, t)}
                                             </span>
                                         </div>
                                     </div>

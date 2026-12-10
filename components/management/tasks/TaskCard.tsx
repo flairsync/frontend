@@ -84,7 +84,12 @@ export function TaskCard({ task, onEdit, onDelete, onUpdateStatus }: TaskCardPro
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="sm" className="h-8 px-2 shrink-0">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 px-2 shrink-0"
+            aria-label={t("owner_tasks_page.card.row_menu_aria_label")}
+          >
             <ChevronDown className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
