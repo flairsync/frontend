@@ -21,6 +21,7 @@ import {
     type TaskRole,
 } from "@/features/navigation/taskRegistry";
 import { cn } from "@/lib/utils";
+import { tileMatchesQuery } from "@/features/navigation/searchTiles";
 import AppTileCard from "./AppTileCard";
 
 type Props = {
@@ -71,15 +72,17 @@ export function AppLauncher({ businessId, role }: Props) {
 
     // Match on the plain label, the description AND a synonyms list, so someone
     // searching "waiter" or "till" lands somewhere useful even though neither
-    // word appears in our navigation.
+    // word appears in our navigation. Each word of the query is matched
+    // independently (AND, case/accent-insensitive) so a multi-word query like
+    // "add staff" finds a tile even though that exact phrase never appears —
+    // "add" and "staff" just both need to show up somewhere in its text.
     const searchResults = useMemo(() => {
-        const needle = query.trim().toLowerCase();
-        if (!needle) return null;
+        if (!query.trim()) return null;
         return allTiles.filter((tile) =>
-            [t(tile.labelKey), t(tile.descriptionKey), t(tile.synonymsKey)]
-                .join(" ")
-                .toLowerCase()
-                .includes(needle)
+            tileMatchesQuery(
+                [t(tile.labelKey), t(tile.descriptionKey), t(tile.synonymsKey)].join(" "),
+                query
+            )
         );
     }, [query, allTiles, t]);
 

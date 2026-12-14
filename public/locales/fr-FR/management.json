@@ -121,7 +121,7 @@
       "tip_label": "Pourboire :",
       "discount_label": "Remise :",
       "total_label": "Total",
-      "discount_amount_placeholder": "Montant de la remise ($)",
+      "discount_amount_placeholder": "Montant de la remise",
       "save": "Enregistrer",
       "cancel": "Annuler",
       "edit_discount": "Modifier la remise",
@@ -130,7 +130,8 @@
       "void_item_description": "L'article sera retiré de l'addition. L'inventaire sera restauré automatiquement.",
       "reason_optional_label": "Motif (facultatif)",
       "void_reason_placeholder": "Ex. Le client a changé d'avis",
-      "void_item_button": "Annuler l'article"
+      "void_item_button": "Annuler l'article",
+      "discount_amount_invalid": "Saisissez un montant valide et non négatif"
     },
     "payment_modal": {
       "title": "Ajouter un paiement - Commande #{{id}}",
@@ -5027,7 +5028,7 @@
       "staff": {
         "label": "Personnel",
         "description": "Les personnes qui travaillent ici",
-        "synonyms": "personnel, employés, serveurs, cuisiniers, embauche, rôles"
+        "synonyms": "personnel, employés, serveurs, cuisiniers, embauche, rôles, ajouter personnel"
       },
       "schedule": {
         "label": "Planning",

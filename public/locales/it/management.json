@@ -121,7 +121,7 @@
       "tip_label": "Mancia:",
       "discount_label": "Sconto:",
       "total_label": "Totale",
-      "discount_amount_placeholder": "Importo dello sconto ($)",
+      "discount_amount_placeholder": "Importo dello sconto",
       "save": "Salva",
       "cancel": "Annulla",
       "edit_discount": "Modifica sconto",
@@ -130,7 +130,8 @@
       "void_item_description": "L'articolo verrà rimosso dal conto. L'inventario verrà ripristinato automaticamente.",
       "reason_optional_label": "Motivo (opzionale)",
       "void_reason_placeholder": "Es. Il cliente ha cambiato idea",
-      "void_item_button": "Annulla articolo"
+      "void_item_button": "Annulla articolo",
+      "discount_amount_invalid": "Inserisci un importo valido e non negativo"
     },
     "payment_modal": {
       "title": "Aggiungi pagamento - Ordine #{{id}}",
@@ -5100,7 +5101,7 @@
       "staff": {
         "label": "Personale",
         "description": "Le persone che lavorano qui",
-        "synonyms": "personale, dipendenti, camerieri, cuochi, assumere, ruoli"
+        "synonyms": "personale, dipendenti, camerieri, cuochi, assumere, ruoli, aggiungi personale"
       },
       "schedule": {
         "label": "Turni",

@@ -121,7 +121,7 @@
       "tip_label": "Tip:",
       "discount_label": "Discount:",
       "total_label": "Total",
-      "discount_amount_placeholder": "Discount amount ($)",
+      "discount_amount_placeholder": "Discount amount",
       "save": "Save",
       "cancel": "Cancel",
       "edit_discount": "Edit Discount",
@@ -130,7 +130,8 @@
       "void_item_description": "The item will be removed from the bill. Inventory will be restored automatically.",
       "reason_optional_label": "Reason (optional)",
       "void_reason_placeholder": "e.g. Customer changed their mind",
-      "void_item_button": "Void Item"
+      "void_item_button": "Void Item",
+      "discount_amount_invalid": "Enter a valid non-negative amount"
     },
     "payment_modal": {
       "title": "Add Payment - Order #{{id}}",
@@ -5100,7 +5101,7 @@
       "staff": {
         "label": "Staff",
         "description": "The people who work here",
-        "synonyms": "staff, employees, waiters, chefs, hire, roles"
+        "synonyms": "staff, employees, waiters, chefs, hire, roles, add staff"
       },
       "schedule": {
         "label": "Rota",

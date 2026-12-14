@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { useOrders } from "@/features/orders/useOrders";
+import { resolveInitialOrdersStatusFilter, shouldFallBackToAllOrders } from "@/features/orders/ordersDeepLinkFilter";
 import { useFloors } from "@/features/floor-plan/useFloorPlan";
 import { useBusinessBasicDetails } from "@/features/business/useBusinessBasicDetails";
 import { getCurrencySymbol } from "@/utils/currency";
@@ -77,6 +78,16 @@ const OwnerOrdersPage: React.FC = () => {
     const [customerNameFilter, setCustomerNameFilter] = useState<string>("");
     const customerNameDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [page, setPage] = useState(1);
+    // KAN notification-deep-link bug: a notification's orderId used to always
+    // default the filter to "all" ("Order History"), even though the order it
+    // points at (e.g. "New order needs confirmation") is almost always still
+    // active. These two refs let the orderId-matching effect below try
+    // "ongoing" first and widen to "all" only as a one-time fallback if the
+    // order truly isn't there (e.g. it was already completed/cancelled by the
+    // time the link is opened) — and only when we picked "ongoing" ourselves,
+    // never overriding a status the URL (or the user) explicitly set.
+    const orderIdDefaultedStatusRef = useRef(false);
+    const orderIdFallbackTriedRef = useRef(false);
 
     // Easy View's action bar publishes the filter in place rather than
     // navigating. Same accepted values as the URL reader below.
@@ -105,11 +116,18 @@ const OwnerOrdersPage: React.FC = () => {
             const end = params.get("endDate");
 
             if (t) setFilterType(t);
-            if (s === "ongoing" || s === "all") setStatusFilter(s);
-            // KAN-123: a notification's orderId could point at any status (e.g. already
-            // completed by the time it's clicked) — default to "all" so it's findable,
-            // unless the link already specified a status explicitly.
-            else if (params.get("orderId")) setStatusFilter("all");
+            // KAN: a notification's orderId points at an order that's almost always
+            // still active (e.g. "New order needs confirmation" is only ever sent for a
+            // pending order) — default to "ongoing" so the filter shown matches the
+            // order's real status, unless the link already specified a status
+            // explicitly. The effect below widens to "all" as a one-time fallback if
+            // the order isn't actually there (e.g. it was completed/cancelled by the
+            // time the link is opened).
+            const { statusFilter: resolvedStatusFilter, defaultedByOrderId } = resolveInitialOrdersStatusFilter(s, !!params.get("orderId"));
+            if (s === "ongoing" || s === "all" || params.get("orderId")) {
+                setStatusFilter(resolvedStatusFilter);
+                orderIdDefaultedStatusRef.current = defaultedByOrderId;
+            }
             if (start || end) {
                 setDateRange({
                     from: start ? new Date(`${start}T00:00:00`) : undefined,
@@ -234,22 +252,40 @@ const OwnerOrdersPage: React.FC = () => {
         page,
     );
 
-    // KAN-123: a notification click lands here with ?orderId=... — open that
-    // order's details once it shows up in the current (status=all) page of
-    // results, then drop the param so a refresh doesn't reopen it.
+    // KAN-123 / KAN notification-deep-link bug: a notification click lands here
+    // with ?orderId=... — open that order's details once it shows up in the
+    // current page of results, then drop the param so a refresh doesn't
+    // reopen it. If we defaulted the filter to "ongoing" ourselves (see the
+    // mount effect above) and the order isn't in that page — most likely
+    // because it was already completed/cancelled by the time the link was
+    // opened — widen to "all" exactly once so the deep link still finds it.
     useEffect(() => {
         if (typeof window === "undefined") return;
         const orderId = new URLSearchParams(window.location.search).get("orderId");
         if (!orderId) return;
         const match = orders?.find((o: any) => o.id === orderId);
-        if (!match) return;
+        if (!match) {
+            const shouldFallBack = shouldFallBackToAllOrders({
+                foundMatch: false,
+                fetchingOrders,
+                ordersLoaded: orders !== undefined,
+                defaultedByOrderId: orderIdDefaultedStatusRef.current,
+                alreadyTriedFallback: orderIdFallbackTriedRef.current,
+                statusFilter,
+            });
+            if (shouldFallBack) {
+                orderIdFallbackTriedRef.current = true;
+                setStatusFilter("all");
+            }
+            return;
+        }
 
         handleViewDetails(match);
 
         const url = new URL(window.location.href);
         url.searchParams.delete("orderId");
         window.history.replaceState({}, "", url.toString());
-    }, [orders]);
+    }, [orders, fetchingOrders, statusFilter]);
 
     // Fetch floors to get table mappings
     const { floors } = useFloors(businessId, true);

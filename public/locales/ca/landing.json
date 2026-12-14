@@ -159,8 +159,8 @@
     "pricing": {
       "title": "Tria el pla que millor s'adapti a tu",
       "monthly_label": "Facturació mensual",
-      "quarterly_label": "Facturació trimestral (10% de descompte)",
-      "yearly_label": "Facturació anual (17% de descompte)",
+      "quarterly_label": "Facturació trimestral",
+      "yearly_label": "Facturació anual",
       "billed_note": {
         "monthly": "*Facturat mensualment, impostos aplicables no inclosos",
         "quarterly": "*Facturat trimestralment, impostos aplicables no inclosos",
@@ -180,7 +180,8 @@
         "starter": "Perfecte per a restaurants petits que estan començant.",
         "pro": "Ideal per a restaurants en creixement o cadenes petites.",
         "enterprise": "Per a grups de restaurants o franquícies."
-      }
+      },
+      "save_badge": "Estalvia un {{percent}}%"
     },
     "faq": {
       "title": "Preguntes freqüents",

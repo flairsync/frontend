@@ -7,7 +7,8 @@ import React from 'react';
 import { animate, createScope, onScroll, Scope, stagger, text, utils } from 'animejs';
 import { useTranslation } from 'react-i18next';
 import { useSubscriptions } from '@/features/subscriptions/useSubscriptions';
-import { PricingType } from '@/models/SubscriptionPack';
+import { PricingType, MONTHS_BY_PRICING_TYPE, isSamePlanFamily } from '@/models/SubscriptionPack';
+import { getBillingDiscountPercent } from '@/models/billingDiscount';
 import { usePageContext } from 'vike-react/usePageContext';
 import { navigate } from 'vike/client/router';
 
@@ -102,6 +103,27 @@ const LandingPricingSection = () => {
         const planAction = getPlanAction(pack);
         const isCurrentPlan = planAction === 'current';
 
+        // KAN pricing-page bug: the billing toggle used to carry a static "(10% off)" /
+        // "(17% off)" label that drifted from the packs' real prices (e.g. quarterly Pro
+        // is actually priced 25% off its monthly price, not 10%) — and a single number on
+        // a shared toggle can't be right for three plans with three different real
+        // discounts anyway. This computes each pack's own discount from its own monthly
+        // sibling's price, so the number shown always matches the price shown.
+        // TODO(product): Starter/Pro/Enterprise quarterly discounts currently come out
+        // to ~17%/25%/13% respectively (yearly is a consistent ~17% across tiers) — flag
+        // for product to confirm whether the quarterly spread is intentional or the
+        // Starter/Enterprise quarterly prices should be reset to a uniform ~10% off.
+        const monthlySibling = billingType !== PricingType.MONTHLY
+            ? subscriptionPacks?.find(p => p.pricingType === PricingType.MONTHLY && isSamePlanFamily(p, pack))
+            : undefined;
+        const discountPercent = monthlySibling
+            ? getBillingDiscountPercent(
+                parseFloat(pack.price.toString()),
+                MONTHS_BY_PRICING_TYPE[billingType as PricingType],
+                parseFloat(monthlySibling.price.toString()),
+            )
+            : null;
+
         return (
             <Card
                 className={cn(
@@ -131,6 +153,14 @@ const LandingPricingSection = () => {
                                 bill — this used to claim "{{price}} / business / {{period}}". */}
                             {isFree ? t('landing_page.pricing.free_price') : t('landing_page.pricing.price_per_period', { price: pack.getFormattedPrice(i18n.language), period: periodSuffix })}
                         </p>
+                        {!!discountPercent && (
+                            <span className={cn(
+                                "text-xs font-semibold rounded-full px-2 py-0.5",
+                                isHighlighted ? "bg-white/20 text-white" : "bg-primary/10 text-primary"
+                            )}>
+                                {t('landing_page.pricing.save_badge', { percent: discountPercent })}
+                            </span>
+                        )}
                     </div>
                     {/* KAN-84: a separate "{{includedBusinesses}} included" line here, next to
                         the "{{maxBusinesses}} businesses" feature-list bullet below, read as

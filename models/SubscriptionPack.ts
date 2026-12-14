@@ -8,7 +8,7 @@ export enum PricingType {
   YEARLY = "yearly",
 }
 
-const MONTHS_BY_PRICING_TYPE: Record<PricingType, number> = {
+export const MONTHS_BY_PRICING_TYPE: Record<PricingType, number> = {
   [PricingType.MONTHLY]: 1,
   [PricingType.QUARTERLY]: 3,
   [PricingType.YEARLY]: 12,

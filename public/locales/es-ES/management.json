@@ -121,7 +121,7 @@
       "tip_label": "Propina:",
       "discount_label": "Descuento:",
       "total_label": "Total",
-      "discount_amount_placeholder": "Importe del descuento ($)",
+      "discount_amount_placeholder": "Importe del descuento",
       "save": "Guardar",
       "cancel": "Cancelar",
       "edit_discount": "Editar descuento",
@@ -130,7 +130,8 @@
       "void_item_description": "El artículo se eliminará de la cuenta. El inventario se restaurará automáticamente.",
       "reason_optional_label": "Motivo (opcional)",
       "void_reason_placeholder": "Ej. El cliente cambió de opinión",
-      "void_item_button": "Anular artículo"
+      "void_item_button": "Anular artículo",
+      "discount_amount_invalid": "Introduce un importe válido y no negativo"
     },
     "payment_modal": {
       "title": "Añadir pago - Pedido #{{id}}",
@@ -5027,7 +5028,7 @@
       "staff": {
         "label": "Personal",
         "description": "Las personas que trabajan aquí",
-        "synonyms": "personal, empleados, camareros, cocineros, contratar, roles"
+        "synonyms": "personal, empleados, camareros, cocineros, contratar, roles, añadir personal"
       },
       "schedule": {
         "label": "Horarios",

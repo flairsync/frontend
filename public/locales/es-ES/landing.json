@@ -159,8 +159,8 @@
     "pricing": {
       "title": "Elige el plan que se adapte a ti",
       "monthly_label": "Facturación mensual",
-      "quarterly_label": "Facturación trimestral (10% de descuento)",
-      "yearly_label": "Facturación anual (17% de descuento)",
+      "quarterly_label": "Facturación trimestral",
+      "yearly_label": "Facturación anual",
       "billed_note": {
         "monthly": "*Facturado mensualmente, impuestos aplicables no incluidos",
         "quarterly": "*Facturado trimestralmente, impuestos aplicables no incluidos",
@@ -180,7 +180,8 @@
         "starter": "Perfecto para restaurantes pequeños que empiezan.",
         "pro": "Ideal para restaurantes en crecimiento o pequeñas cadenas.",
         "enterprise": "Para grupos de restaurantes o franquicias."
-      }
+      },
+      "save_badge": "Ahorra un {{percent}}%"
     },
     "faq": {
       "title": "Preguntas frecuentes",

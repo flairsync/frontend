@@ -26,6 +26,7 @@ import { useOrders, useOrderDetails } from "@/features/orders/useOrders";
 import { useBusinessEmployment } from "@/features/business/employment/useBusinessEmployment";
 import { useBusinessBasicDetails } from "@/features/business/useBusinessBasicDetails";
 import { getCurrencySymbol } from "@/utils/currency";
+import { parseDiscountInput } from "@/features/orders/discountInput";
 import { Input } from "@/components/ui/input";
 import { Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -57,6 +58,15 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({ businessId
 
     const currencySymbol = getCurrencySymbol(businessBasicDetails?.currency);
     const displayOrder = fullOrder || order;
+
+    // KAN discount bug: typing "-2" used to be silently dropped by the input's
+    // onChange filter, leaving `discountInput` at its empty initial value — Save
+    // then fell back to `parseFloat("") || 0`, i.e. 0, so an invalid negative
+    // entry silently removed the discount instead of being rejected. Now every
+    // keystroke updates the input (so the user sees what they typed) and
+    // negative/non-numeric values are flagged inline and block Save. Empty or
+    // exactly 0 is still treated as the explicit "remove the discount" value.
+    const { amount: parsedDiscountAmount, invalid: isDiscountInputInvalid } = parseDiscountInput(discountInput);
 
     if (!displayOrder) return null;
 
@@ -450,44 +460,54 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({ businessId
                     {!isOrderTerminal && (
                         <>
                             {editingDiscount ? (
-                                <div className="flex items-center gap-2">
-                                    <Tag className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                                    <Input
-                                        type="number"
-                                        placeholder={t("staff_orders.order_details_modal.discount_amount_placeholder")}
-                                        value={discountInput}
-                                        onChange={(e) => {
-                                            const v = e.target.value;
-                                            if (v === "" || parseFloat(v) >= 0) setDiscountInput(v);
-                                        }}
-                                        min={0}
-                                        step={0.01}
-                                        className="h-8 text-sm flex-1"
-                                        autoFocus
-                                    />
-                                    <Button
-                                        size="sm"
-                                        className="h-8"
-                                        disabled={isUpdatingDiscount}
-                                        onClick={async () => {
-                                            const amt = parseFloat(discountInput) || 0;
-                                            try {
-                                                await updateOrderDiscountAsync({ orderId: displayOrder.id, discountAmount: amt });
-                                                setEditingDiscount(false);
-                                                setDiscountInput("");
-                                            } catch { /* error handled in hook */ }
-                                        }}
-                                    >
-                                        {t("staff_orders.order_details_modal.save")}
-                                    </Button>
-                                    <Button
-                                        size="sm"
-                                        variant="ghost"
-                                        className="h-8"
-                                        onClick={() => { setEditingDiscount(false); setDiscountInput(""); }}
-                                    >
-                                        {t("staff_orders.order_details_modal.cancel")}
-                                    </Button>
+                                <div className="flex flex-col gap-1">
+                                    <div className="flex items-center gap-2">
+                                        <Tag className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                                        <div className="relative flex-1">
+                                            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                                                {currencySymbol}
+                                            </span>
+                                            <Input
+                                                type="number"
+                                                placeholder={t("staff_orders.order_details_modal.discount_amount_placeholder")}
+                                                value={discountInput}
+                                                onChange={(e) => setDiscountInput(e.target.value)}
+                                                min={0}
+                                                step={0.01}
+                                                aria-invalid={isDiscountInputInvalid}
+                                                className="h-8 text-sm pl-7"
+                                                autoFocus
+                                            />
+                                        </div>
+                                        <Button
+                                            size="sm"
+                                            className="h-8"
+                                            disabled={isUpdatingDiscount || isDiscountInputInvalid}
+                                            onClick={async () => {
+                                                if (isDiscountInputInvalid) return;
+                                                try {
+                                                    await updateOrderDiscountAsync({ orderId: displayOrder.id, discountAmount: parsedDiscountAmount });
+                                                    setEditingDiscount(false);
+                                                    setDiscountInput("");
+                                                } catch { /* error handled in hook */ }
+                                            }}
+                                        >
+                                            {t("staff_orders.order_details_modal.save")}
+                                        </Button>
+                                        <Button
+                                            size="sm"
+                                            variant="ghost"
+                                            className="h-8"
+                                            onClick={() => { setEditingDiscount(false); setDiscountInput(""); }}
+                                        >
+                                            {t("staff_orders.order_details_modal.cancel")}
+                                        </Button>
+                                    </div>
+                                    {isDiscountInputInvalid && (
+                                        <p className="text-xs text-destructive pl-6">
+                                            {t("staff_orders.order_details_modal.discount_amount_invalid")}
+                                        </p>
+                                    )}
                                 </div>
                             ) : (
                                 <Button

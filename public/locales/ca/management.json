@@ -121,7 +121,7 @@
       "tip_label": "Propina:",
       "discount_label": "Descompte:",
       "total_label": "Total",
-      "discount_amount_placeholder": "Import del descompte ($)",
+      "discount_amount_placeholder": "Import del descompte",
       "save": "Desar",
       "cancel": "Cancel·lar",
       "edit_discount": "Editar descompte",
@@ -130,7 +130,8 @@
       "void_item_description": "L'article s'eliminarà del compte. L'inventari es restaurarà automàticament.",
       "reason_optional_label": "Motiu (opcional)",
       "void_reason_placeholder": "Ex. El client ha canviat d'opinió",
-      "void_item_button": "Anul·lar article"
+      "void_item_button": "Anul·lar article",
+      "discount_amount_invalid": "Introdueix un import vàlid i no negatiu"
     },
     "payment_modal": {
       "title": "Afegir pagament - Comanda #{{id}}",
@@ -5027,7 +5028,7 @@
       "staff": {
         "label": "Personal",
         "description": "Les persones que treballen aquí",
-        "synonyms": "personal, empleats, cambrers, cuiners, contractar, rols"
+        "synonyms": "personal, empleats, cambrers, cuiners, contractar, rols, afegir personal"
       },
       "schedule": {
         "label": "Horaris",

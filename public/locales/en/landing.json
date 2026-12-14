@@ -159,8 +159,8 @@
     "pricing": {
       "title": "Choose the plan that suits you",
       "monthly_label": "Bill monthly",
-      "quarterly_label": "Bill quarterly (10% off)",
-      "yearly_label": "Bill yearly (17% off)",
+      "quarterly_label": "Bill quarterly",
+      "yearly_label": "Bill yearly",
       "billed_note": {
         "monthly": "*Billed monthly, plus applicable taxes",
         "quarterly": "*Billed quarterly, plus applicable taxes",
@@ -180,7 +180,8 @@
         "starter": "Perfect for small restaurants getting started.",
         "pro": "Best for growing restaurants or small chains.",
         "enterprise": "For restaurant groups or franchises."
-      }
+      },
+      "save_badge": "Save {{percent}}%"
     },
     "faq": {
       "title": "Frequently Asked Questions",
