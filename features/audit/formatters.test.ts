@@ -45,3 +45,35 @@ test("renderAuditValue: a non-numeric string is left untouched", () => {
     assert.equal(renderAuditValue("es", "receiptLanguage"), "es");
     assert.equal(renderAuditValue("", "receiptLanguage"), '""');
 });
+
+// Settings > "View change history" showed the raw language code ("es -> en") for
+// receiptLanguage/receiptSecondaryLanguage instead of a readable name, and showed a
+// "changed" row for fields whose value hadn't actually changed once normalized (e.g.
+// "500 -> 500" for maxOrderDistanceMeters, the same string/number drift covered above).
+const fakeT = (key: string, opts?: { defaultValue?: string }) => {
+    const names: Record<string, string> = {
+        "audit_logs_page.values.languages.en": "English",
+        "audit_logs_page.values.languages.es": "Spanish",
+    };
+    return names[key] ?? opts?.defaultValue ?? key;
+};
+
+test("renderAuditValue: resolves a receiptLanguage/receiptSecondaryLanguage code to its name when a translator is given", () => {
+    assert.equal(renderAuditValue("es", "receiptLanguage", fakeT as any), "Spanish");
+    assert.equal(renderAuditValue("en", "receiptSecondaryLanguage", fakeT as any), "English");
+});
+
+test("renderAuditValue: falls back to the raw code when the translator has no name for it", () => {
+    assert.equal(renderAuditValue("xx", "receiptLanguage", fakeT as any), "xx");
+});
+
+test("renderAuditValue: same value normalizes identically on both sides, letting a caller hide the no-op row", () => {
+    assert.equal(
+        renderAuditValue("500.00", "maxOrderDistanceMeters"),
+        renderAuditValue(500, "maxOrderDistanceMeters"),
+    );
+    assert.equal(
+        renderAuditValue("es", "receiptLanguage", fakeT as any),
+        renderAuditValue("es", "receiptLanguage", fakeT as any),
+    );
+});

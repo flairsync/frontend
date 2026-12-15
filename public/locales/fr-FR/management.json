@@ -3565,7 +3565,14 @@
       "no": "Non",
       "empty": "—",
       "changed_by_guest": "Invité",
-      "changed_by_unknown": "Utilisateur inconnu"
+      "changed_by_unknown": "Utilisateur inconnu",
+      "languages": {
+        "en": "Anglais",
+        "es": "Espagnol",
+        "ca": "Catalan",
+        "fr": "Français",
+        "it": "Italien"
+      }
     },
     "previous_page": "Page précédente",
     "next_page": "Page suivante"

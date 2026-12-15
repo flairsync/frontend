@@ -3638,7 +3638,14 @@
       "no": "No",
       "empty": "—",
       "changed_by_guest": "Guest",
-      "changed_by_unknown": "Unknown user"
+      "changed_by_unknown": "Unknown user",
+      "languages": {
+        "en": "English",
+        "es": "Spanish",
+        "ca": "Catalan",
+        "fr": "French",
+        "it": "Italian"
+      }
     },
     "previous_page": "Previous page",
     "next_page": "Next page"

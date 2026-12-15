@@ -46,6 +46,12 @@ const FIELD_SUMMARY_KEYS: Record<string, string> = {
   export: "audit_logs_page.values.export_summary",
 };
 
+// Fields whose stored value is a 2-letter language code (Business.receiptLanguage/
+// receiptSecondaryLanguage, see src/business/receipt-language.ts on the backend) —
+// shown as a language name ("Spanish"), not the bare code, the same way countryId
+// resolves to a country name above.
+const LANGUAGE_CODE_FIELDS = new Set(["receiptLanguage", "receiptSecondaryLanguage"]);
+
 // Decimal TypeORM columns (e.g. Business.maxOrderDistanceMeters) round-trip through
 // Postgres as strings ("500.00"), while the DTO value that produced the "new" side of
 // the same diff is a plain JS number (500) — same value, two JS types, so the raw diff
@@ -83,6 +89,11 @@ export const renderAuditValue = (
     NUMERIC_STRING.test(String(val))
   ) {
     const name = countryNameById[Number(val)];
+    if (name) return name;
+  }
+  if (field && LANGUAGE_CODE_FIELDS.has(field) && typeof val === "string" && val) {
+    const key = `audit_logs_page.values.languages.${val.toLowerCase()}`;
+    const name = t ? t(key, { defaultValue: "" }) : "";
     if (name) return name;
   }
   if (val === null || val === undefined) {

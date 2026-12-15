@@ -40,7 +40,16 @@ export const AuditLogDetailsModal: React.FC<AuditLogDetailsModalProps> = ({ log,
     const style = ACTION_STYLES[log.action];
     const actionLabel = style ? t(style.labelKey) : log.action;
     const actionColor = style?.color ?? "bg-gray-100 text-gray-800 border-gray-200";
-    const changeEntries = log.changes ? Object.entries(log.changes) : [];
+    // A diff entry whose old/new values render identically once normalized (e.g.
+    // "500 → 500" for a decimal column that round-trips through Postgres as a string
+    // on one side and a plain number on the other, see formatters.ts's NUMERIC_STRING
+    // handling) is a spurious no-op from the storage layer, not a real change — hide
+    // it instead of showing the owner a "change" where nothing actually changed.
+    const changeEntries = (log.changes ? Object.entries(log.changes) : []).filter(
+        ([field, { old: oldVal, new: newVal }]) =>
+            renderAuditValue(oldVal, field, t, countryNameById) !==
+            renderAuditValue(newVal, field, t, countryNameById),
+    );
     const actorName = log.actor ? `${log.actor.firstName} ${log.actor.lastName}`.trim() : null;
     const entityTypeLabel = t(`audit_logs_page.entity_types.${log.entityType}`, {
         defaultValue: log.entityType.replace(/_/g, " "),
