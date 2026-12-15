@@ -1,10 +1,13 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { History, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { useAuditLogs } from "@/features/audit/useAuditLogs";
 import { usePublicProfile } from "@/features/profile/usePublicProfile";
+import { usePlatformCountries } from "@/features/shared/usePlatformCountries";
 import { AuditAction, AuditLog } from "@/features/audit/service";
 import { formatFieldName, renderAuditValue } from "@/features/audit/formatters";
 import { format, formatDistanceToNow } from "date-fns";
@@ -35,7 +38,11 @@ const UserName: React.FC<{ userId: string | null }> = ({ userId }) => {
   );
 };
 
-const ChangeDetails: React.FC<{ changes: AuditLog["changes"] }> = ({ changes }) => {
+const ChangeDetails: React.FC<{
+  changes: AuditLog["changes"];
+  t: TFunction;
+  countryNameById: Record<number, string>;
+}> = ({ changes, t, countryNameById }) => {
   if (!changes) return null;
   const entries = Object.entries(changes);
   if (entries.length === 0) return null;
@@ -45,15 +52,15 @@ const ChangeDetails: React.FC<{ changes: AuditLog["changes"] }> = ({ changes }) 
       {entries.map(([field, { old: oldVal, new: newVal }]) => (
         <div key={field} className="text-xs">
           <span className="text-muted-foreground font-medium font-mono text-[10px] uppercase tracking-wide">
-            {formatFieldName(field)}
+            {formatFieldName(field, t)}
           </span>
           <div className="flex items-start gap-1.5 mt-0.5 flex-wrap">
             <span className="bg-red-50 text-red-700 px-1.5 py-0.5 rounded font-mono text-[11px] max-w-[45%] break-all">
-              {renderAuditValue(oldVal, field)}
+              {renderAuditValue(oldVal, field, t, countryNameById)}
             </span>
             <ArrowRight className="h-3 w-3 text-muted-foreground shrink-0 mt-0.5" />
             <span className="bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-mono text-[11px] max-w-[45%] break-all">
-              {renderAuditValue(newVal, field)}
+              {renderAuditValue(newVal, field, t, countryNameById)}
             </span>
           </div>
         </div>
@@ -71,6 +78,14 @@ export const AuditLogHistoryDrawer: React.FC<AuditLogHistoryDrawerProps> = ({
   entityLabel,
 }) => {
   const [page, setPage] = useState(1);
+  const { t } = useTranslation("management");
+  // includeAll: a historical diff can reference a country that's since gone INACTIVE
+  // or COMING_SOON, which the default (active-only) list wouldn't contain.
+  const { platformCountries } = usePlatformCountries({ includeAll: true });
+  const countryNameById = React.useMemo(
+    () => Object.fromEntries((platformCountries ?? []).map((c) => [c.id, c.name])),
+    [platformCountries],
+  );
 
   const { data, isFetching } = useAuditLogs({
     businessId,
@@ -137,7 +152,13 @@ export const AuditLogHistoryDrawer: React.FC<AuditLogHistoryDrawerProps> = ({
                     by <UserName userId={log.changedBy} />
                   </p>
 
-                  {hasChanges && <ChangeDetails changes={log.changes} />}
+                  {hasChanges && (
+                    <ChangeDetails
+                      changes={log.changes}
+                      t={t}
+                      countryNameById={countryNameById}
+                    />
+                  )}
 
                   {log.reason && (
                     <p className="text-xs text-muted-foreground italic border-t pt-1.5 mt-0.5">

@@ -3628,7 +3628,9 @@
       "receipt_language": "Receipt Language",
       "tax_id_number": "Tax ID",
       "item_id": "Item",
-      "status": "Status"
+      "status": "Status",
+      "country_id": "Country",
+      "max_order_distance_meters": "Maximum Order Distance (Meters)"
     },
     "values": {
       "export_summary": "Export created",

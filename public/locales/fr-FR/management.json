@@ -3555,7 +3555,9 @@
       "receipt_language": "Langue du reçu",
       "tax_id_number": "Numéro fiscal",
       "item_id": "Article",
-      "status": "Statut"
+      "status": "Statut",
+      "country_id": "Pays",
+      "max_order_distance_meters": "Distance maximale de commande (mètres)"
     },
     "values": {
       "export_summary": "Export créé",

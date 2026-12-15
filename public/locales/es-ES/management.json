@@ -3555,7 +3555,9 @@
       "receipt_language": "Idioma del recibo",
       "tax_id_number": "NIF/CIF",
       "item_id": "Artículo",
-      "status": "Estado"
+      "status": "Estado",
+      "country_id": "País",
+      "max_order_distance_meters": "Distancia máxima de pedido (metros)"
     },
     "values": {
       "export_summary": "Exportación creada",

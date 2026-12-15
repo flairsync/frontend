@@ -24,6 +24,8 @@ const FIELD_LABEL_KEYS: Record<string, string> = {
   taxIdNumber: "audit_logs_page.fields.tax_id_number",
   itemId: "audit_logs_page.fields.item_id",
   status: "audit_logs_page.fields.status",
+  countryId: "audit_logs_page.fields.country_id",
+  maxOrderDistanceMeters: "audit_logs_page.fields.max_order_distance_meters",
 };
 
 export const formatFieldName = (field: string, t?: TFunction): string => {
@@ -44,10 +46,20 @@ const FIELD_SUMMARY_KEYS: Record<string, string> = {
   export: "audit_logs_page.values.export_summary",
 };
 
+// Decimal TypeORM columns (e.g. Business.maxOrderDistanceMeters) round-trip through
+// Postgres as strings ("500.00"), while the DTO value that produced the "new" side of
+// the same diff is a plain JS number (500) — same value, two JS types, so the raw diff
+// shows a change that didn't happen. Numbers and numeric-looking strings are normalized
+// through the same `Number(...)` so both sides of a diff render identically regardless
+// of which type the underlying column/DTO happened to carry.
+const NUMERIC_STRING = /^-?\d+(\.\d+)?$/;
+const formatNumeric = (n: number): string => String(n);
+
 export const renderAuditValue = (
   val: unknown,
   field?: string,
   t?: TFunction,
+  countryNameById?: Record<number, string>,
 ): string => {
   if (
     field &&
@@ -64,6 +76,15 @@ export const renderAuditValue = (
   ) {
     return t ? t(ORDER_STATUS_LABEL_KEYS[val]) : val;
   }
+  if (
+    field === "countryId" &&
+    countryNameById &&
+    (typeof val === "number" || typeof val === "string") &&
+    NUMERIC_STRING.test(String(val))
+  ) {
+    const name = countryNameById[Number(val)];
+    if (name) return name;
+  }
   if (val === null || val === undefined) {
     return t ? t("audit_logs_page.values.empty") : "—";
   }
@@ -76,8 +97,12 @@ export const renderAuditValue = (
         ? t("audit_logs_page.values.no")
         : "No";
   }
-  if (typeof val === "number") return String(val);
-  if (typeof val === "string") return val === "" ? '""' : val;
+  if (typeof val === "number") return formatNumeric(val);
+  if (typeof val === "string") {
+    if (val === "") return '""';
+    if (NUMERIC_STRING.test(val)) return formatNumeric(Number(val));
+    return val;
+  }
   if (typeof val === "object") {
     const obj = val as Record<string, unknown>;
     if (obj.type === "Point" && Array.isArray(obj.coordinates)) {

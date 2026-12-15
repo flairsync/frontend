@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, User, Clock, FileText, Tag } from "lucide-react";
 import { AuditAction, AuditLog } from "@/features/audit/service";
 import { formatFieldName, renderAuditValue, formatChangedBy } from "@/features/audit/formatters";
+import { usePlatformCountries } from "@/features/shared/usePlatformCountries";
 import { format, formatDistanceToNow } from "date-fns";
 
 const ACTION_STYLES: Record<AuditAction, { labelKey: string; color: string }> = {
@@ -27,6 +28,13 @@ interface AuditLogDetailsModalProps {
 
 export const AuditLogDetailsModal: React.FC<AuditLogDetailsModalProps> = ({ log, open, onOpenChange }) => {
     const { t } = useTranslation("management");
+    // includeAll: a historical diff can reference a country that's since gone INACTIVE
+    // or COMING_SOON, which the default (active-only) list wouldn't contain.
+    const { platformCountries } = usePlatformCountries({ includeAll: true });
+    const countryNameById = React.useMemo(
+        () => Object.fromEntries((platformCountries ?? []).map((c) => [c.id, c.name])),
+        [platformCountries],
+    );
     if (!log) return null;
 
     const style = ACTION_STYLES[log.action];
@@ -113,11 +121,11 @@ export const AuditLogDetailsModal: React.FC<AuditLogDetailsModalProps> = ({ log,
                                         </span>
                                         <div className="flex items-start gap-1.5 mt-0.5 flex-wrap">
                                             <span className="bg-red-50 text-red-700 px-1.5 py-0.5 rounded font-mono text-[11px] break-all">
-                                                {renderAuditValue(oldVal, field, t)}
+                                                {renderAuditValue(oldVal, field, t, countryNameById)}
                                             </span>
                                             <ArrowRight className="h-3 w-3 text-muted-foreground shrink-0 mt-0.5" />
                                             <span className="bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-mono text-[11px] break-all">
-                                                {renderAuditValue(newVal, field, t)}
+                                                {renderAuditValue(newVal, field, t, countryNameById)}
                                             </span>
                                         </div>
                                     </div>

@@ -3628,7 +3628,9 @@
       "receipt_language": "Lingua dello scontrino",
       "tax_id_number": "Partita IVA",
       "item_id": "Articolo",
-      "status": "Stato"
+      "status": "Stato",
+      "country_id": "Paese",
+      "max_order_distance_meters": "Distanza massima dell'ordine (metri)"
     },
     "values": {
       "export_summary": "Esportazione creata",
