@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useNotifications } from '@/features/notifications/useNotifications';
 import { useNotificationSocket } from '@/features/notifications/useNotificationSocket';
+import { resolveOrderNotificationPath } from '@/features/notifications/resolveOrderNotificationPath';
 import { navigate } from 'vike/client/router';
 import { NotificationPayload } from '@/features/notifications/types';
 import { formatDistanceToNow } from 'date-fns';
@@ -106,18 +107,8 @@ export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) =>
                 break;
             }
             case 'ORDER': {
-                const bizId = notification.payload?.businessId;
-                const orderId = notification.payload?.orderId;
-                if (!bizId) break;
-                // KAN-123: see NotificationList's identical handler for why the title,
-                // not a role flag, is what distinguishes the owner "needs confirmation"
-                // push from the guest's own order-lifecycle notifications.
-                if (notification.title === 'New order needs confirmation') {
-                    if (orderId) navigate(`/manage/${bizId}/owner/orders?orderId=${orderId}`);
-                    else navigate(`/manage/${bizId}/owner/orders?status=ongoing`);
-                } else if (notification.payload?.tableId) {
-                    navigate(`/diner/${bizId}/order`);
-                }
+                const path = resolveOrderNotificationPath(notification);
+                if (path) navigate(path);
                 break;
             }
             default:
