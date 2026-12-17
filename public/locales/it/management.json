@@ -918,6 +918,7 @@
     "movement_history": "Cronologia movimenti"
   },
   "manage_overview": {
+    "page_title": "Panoramica",
     "current_plan_title": "Piano attuale",
     "status": {
       "free_plan": "PIANO GRATUITO",
@@ -3963,6 +3964,8 @@
     "quarterly": "Trimestrale",
     "yearly": "Annuale",
     "how_many_businesses": "Quante attività?",
+    "decrease_businesses": "Diminuisci il numero di attività",
+    "increase_businesses": "Aumenta il numero di attività",
     "loading": "Caricamento, attendi...",
     "your_current_plan": "Il tuo piano attuale",
     "minimum_businesses_one": "Minimo {{count}} attività su questo piano",

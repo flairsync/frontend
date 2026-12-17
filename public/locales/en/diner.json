@@ -168,15 +168,18 @@
   },
   "menu_page": {
     "tab_title": "Menu – {{business}} | FlairSync",
+    "page_heading_fallback": "Menu",
     "unavailable_title": "Menu unavailable",
     "unavailable_description": "The menu could not be loaded right now.",
     "retry": "Retry"
   },
   "order_page": {
-    "tab_title": "Your order – {{business}} | FlairSync"
+    "tab_title": "Your order – {{business}} | FlairSync",
+    "page_heading": "Your order"
   },
   "loyalty_page": {
     "tab_title": "Loyalty – {{business}} | FlairSync",
+    "page_heading": "Loyalty",
     "title": "Loyalty Points",
     "balance_label": "Your balance",
     "points_suffix": "pts",

@@ -218,6 +218,7 @@ const PlansPage: React.FC = () => {
               className="h-10 w-10 bg-muted rounded-full"
               onClick={() => setBusinessCount((c) => Math.max(1, c - 1))}
               disabled={businessCount <= 1}
+              aria-label={t("plans_page.decrease_businesses")}
             >
               <Minus className="h-4 w-4" />
             </Button>
@@ -227,6 +228,7 @@ const PlansPage: React.FC = () => {
               size="icon"
               className="h-10 w-10 bg-muted rounded-full"
               onClick={() => setBusinessCount((c) => c + 1)}
+              aria-label={t("plans_page.increase_businesses")}
             >
               <Plus className="h-4 w-4" />
             </Button>

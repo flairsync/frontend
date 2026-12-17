@@ -168,6 +168,7 @@
   },
   "menu_page": {
     "tab_title": "Menú – {{business}} | FlairSync",
+    "page_heading_fallback": "Menú",
     "unavailable_title": "Menú no disponible",
     "unavailable_description": "No se ha podido cargar el menú en este momento.",
     "retry": "Reintentar"
@@ -184,7 +185,8 @@
     "login_button": "Iniciar sesión",
     "activity_title": "Actividad reciente",
     "activity_empty": "Aún no hay actividad.",
-    "tab_title": "Fidelización – {{business}} | FlairSync"
+    "tab_title": "Fidelización – {{business}} | FlairSync",
+    "page_heading": "Fidelización"
   },
   "errors": {
     "order_already_joined": "Alguien en esta mesa ya ha iniciado un pedido — te has unido a él.",
@@ -202,6 +204,7 @@
     }
   },
   "order_page": {
-    "tab_title": "Tu pedido – {{business}} | FlairSync"
+    "tab_title": "Tu pedido – {{business}} | FlairSync",
+    "page_heading": "Tu pedido"
   }
 }

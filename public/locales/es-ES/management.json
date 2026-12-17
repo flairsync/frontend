@@ -918,6 +918,7 @@
     "movement_history": "Historial de movimientos"
   },
   "manage_overview": {
+    "page_title": "Resumen",
     "current_plan_title": "Plan actual",
     "status": {
       "free_plan": "PLAN GRATUITO",
@@ -3890,6 +3891,8 @@
     "quarterly": "Trimestral",
     "yearly": "Anual",
     "how_many_businesses": "¿Cuántos negocios?",
+    "decrease_businesses": "Disminuir el número de negocios",
+    "increase_businesses": "Aumentar el número de negocios",
     "loading": "Cargando, espera un momento...",
     "your_current_plan": "Tu plan actual",
     "minimum_businesses_one": "Mínimo {{count}} negocio en este plan",

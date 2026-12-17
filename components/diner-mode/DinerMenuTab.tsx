@@ -109,7 +109,10 @@ export default function DinerMenuTab({ menu, canOrder, currency }: DinerMenuTabP
                             id={category.id}
                             ref={(el) => { categoryRefs.current[category.id] = el; }}
                         >
-                            <h3 className="text-base font-bold mb-3">{category.name}</h3>
+                            {/* KAN-142: a screen-reader user jumping by heading needs each
+                                category to actually be one — this was a plain <h3> with no H1
+                                above it on the page, so there was no heading structure at all. */}
+                            <h2 className="text-base font-bold mb-3">{category.name}</h2>
                             <div className="space-y-3">
                                 {category.items?.map((menuItem) => (
                                     <MenuItemCard

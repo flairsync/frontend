@@ -42,6 +42,9 @@ const ManagePage: React.FC = () => {
         <div className="min-h-screen bg-background p-4 sm:p-8">
 
             <div className="max-w-6xl mx-auto space-y-12 mt-8">
+                {/* KAN-142: every other /manage page has an H1 — this one didn't. */}
+                <h1 className="sr-only">{t("manage_overview.page_title")}</h1>
+
                 {/* SUBSCRIPTION & USAGE OVERVIEW */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <Card className="lg:col-span-1 shadow-sm border-border/60 overflow-hidden bg-card">

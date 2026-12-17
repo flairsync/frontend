@@ -918,6 +918,7 @@
     "movement_history": "Historial de moviments"
   },
   "manage_overview": {
+    "page_title": "Resum",
     "current_plan_title": "Pla actual",
     "status": {
       "free_plan": "PLA GRATUÏT",
@@ -3890,6 +3891,8 @@
     "quarterly": "Trimestral",
     "yearly": "Anual",
     "how_many_businesses": "Quants negocis?",
+    "decrease_businesses": "Disminuir el nombre de negocis",
+    "increase_businesses": "Augmentar el nombre de negocis",
     "loading": "Carregant, espera un moment...",
     "your_current_plan": "El teu pla actual",
     "minimum_businesses_one": "Mínim {{count}} negoci en aquest pla",

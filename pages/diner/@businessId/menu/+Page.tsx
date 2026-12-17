@@ -25,34 +25,46 @@ export default function DinerMenuPage() {
         config({ title: t('menu_page.tab_title', { business: profile.name }) });
     }
 
+    // KAN-142: a visually-hidden H1 — the design has no visible page title here, but
+    // screen-reader users still need one landmark heading per page to navigate by.
+    const pageHeading = (
+        <h1 className="sr-only">{profile?.name || t('menu_page.page_heading_fallback')}</h1>
+    );
+
     if (isLoading) {
         return (
-            <div className="flex-1 p-4 space-y-3">
-                <Skeleton className="h-9 w-full rounded-full" />
-                {[1, 2, 3, 4, 5].map((i) => (
-                    <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-                ))}
-            </div>
+            <>
+                {pageHeading}
+                <div className="flex-1 p-4 space-y-3">
+                    <Skeleton className="h-9 w-full rounded-full" />
+                    {[1, 2, 3, 4, 5].map((i) => (
+                        <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+                    ))}
+                </div>
+            </>
         );
     }
 
     if (error || !menu) {
         return (
-            <div className="flex items-center justify-center flex-1 px-6">
-                <Alert className="rounded-3xl max-w-sm">
-                    <AlertCircle className="h-5 w-5" />
-                    <AlertTitle>{t('menu_page.unavailable_title')}</AlertTitle>
-                    <AlertDescription>{t('menu_page.unavailable_description')}</AlertDescription>
-                    <Button
-                        variant="outline"
-                        className="mt-3 w-full rounded-xl gap-2"
-                        onClick={() => refetch()}
-                    >
-                        <RefreshCw className="w-4 h-4" />
-                        {t('menu_page.retry')}
-                    </Button>
-                </Alert>
-            </div>
+            <>
+                {pageHeading}
+                <div className="flex items-center justify-center flex-1 px-6">
+                    <Alert className="rounded-3xl max-w-sm">
+                        <AlertCircle className="h-5 w-5" />
+                        <AlertTitle>{t('menu_page.unavailable_title')}</AlertTitle>
+                        <AlertDescription>{t('menu_page.unavailable_description')}</AlertDescription>
+                        <Button
+                            variant="outline"
+                            className="mt-3 w-full rounded-xl gap-2"
+                            onClick={() => refetch()}
+                        >
+                            <RefreshCw className="w-4 h-4" />
+                            {t('menu_page.retry')}
+                        </Button>
+                    </Alert>
+                </div>
+            </>
         );
     }
 
@@ -62,5 +74,10 @@ export default function DinerMenuPage() {
     // ordering off entirely, only to fail at "Place order" (KAN-92).
     const canOrder = (profile?.allowOrders && profile?.allowTableOrdering) ?? false;
 
-    return <DinerMenuTab menu={menu} canOrder={canOrder} currency={profile?.currency || 'EUR'} />;
+    return (
+        <>
+            {pageHeading}
+            <DinerMenuTab menu={menu} canOrder={canOrder} currency={profile?.currency || 'EUR'} />
+        </>
+    );
 }

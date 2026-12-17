@@ -918,6 +918,7 @@
     "movement_history": "Movement History"
   },
   "manage_overview": {
+    "page_title": "Overview",
     "current_plan_title": "Current Plan",
     "status": {
       "free_plan": "FREE PLAN",
@@ -3963,6 +3964,8 @@
     "quarterly": "Quarterly",
     "yearly": "Yearly",
     "how_many_businesses": "How many businesses?",
+    "decrease_businesses": "Decrease number of businesses",
+    "increase_businesses": "Increase number of businesses",
     "loading": "Loading, please wait...",
     "your_current_plan": "Your Current Plan",
     "minimum_businesses_one": "Minimum {{count}} business on this plan",

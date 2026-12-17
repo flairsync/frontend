@@ -163,6 +163,9 @@ export default function DinerOrderPage() {
 
     return (
         <>
+            {/* KAN-142: a visually-hidden H1 — no visible page title in this design, but a
+                screen reader still needs one landmark heading per page. */}
+            <h1 className="sr-only">{t('order_page.page_heading')}</h1>
             <DinerMyOrderTab
                 businessId={businessId}
                 activeOrder={activeOrder ?? null}

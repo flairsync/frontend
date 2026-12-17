@@ -918,6 +918,7 @@
     "movement_history": "Historique des mouvements"
   },
   "manage_overview": {
+    "page_title": "Aperçu",
     "current_plan_title": "Forfait actuel",
     "status": {
       "free_plan": "FORFAIT GRATUIT",
@@ -3890,6 +3891,8 @@
     "quarterly": "Trimestriel",
     "yearly": "Annuel",
     "how_many_businesses": "Combien d'établissements ?",
+    "decrease_businesses": "Diminuer le nombre d'établissements",
+    "increase_businesses": "Augmenter le nombre d'établissements",
     "loading": "Chargement, veuillez patienter...",
     "your_current_plan": "Votre formule actuelle",
     "minimum_businesses_one": "Minimum {{count}} établissement sur cette formule",
