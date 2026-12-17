@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatFieldName, renderAuditValue } from "./formatters.ts";
+import { formatFieldName, renderAuditValue, getVisibleChangeEntries } from "./formatters.ts";
 
 // Settings > "View change history" showed raw field keys/IDs (e.g. "COUNTRY ID 211 -> 6",
 // "MAX ORDER DISTANCE METERS 500.00 -> 500") because countryId had no label and no id->name
@@ -76,4 +76,30 @@ test("renderAuditValue: same value normalizes identically on both sides, letting
         renderAuditValue("es", "receiptLanguage", fakeT as any),
         renderAuditValue("es", "receiptLanguage", fakeT as any),
     );
+});
+
+test("getVisibleChangeEntries: drops a row whose old/new normalize to the same value (decimal-column string vs number)", () => {
+    const entries = getVisibleChangeEntries({
+        maxOrderDistanceMeters: { old: "500.00", new: 500 },
+    });
+    assert.deepEqual(entries, []);
+});
+
+test("getVisibleChangeEntries: keeps a row whose old/new genuinely differ once normalized", () => {
+    const entries = getVisibleChangeEntries({
+        maxOrderDistanceMeters: { old: "500.00", new: 750 },
+    });
+    assert.deepEqual(entries, [["maxOrderDistanceMeters", { old: "500.00", new: 750 }]]);
+});
+
+test("getVisibleChangeEntries: keeps a changed row alongside a dropped no-op one", () => {
+    const entries = getVisibleChangeEntries({
+        maxOrderDistanceMeters: { old: "500.00", new: 500 },
+        status: { old: "created", new: "accepted" },
+    });
+    assert.deepEqual(entries, [["status", { old: "created", new: "accepted" }]]);
+});
+
+test("getVisibleChangeEntries: returns an empty list for null changes", () => {
+    assert.deepEqual(getVisibleChangeEntries(null), []);
 });

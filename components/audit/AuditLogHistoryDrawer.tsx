@@ -8,8 +8,8 @@ import { History, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { useAuditLogs } from "@/features/audit/useAuditLogs";
 import { usePublicProfile } from "@/features/profile/usePublicProfile";
 import { usePlatformCountries } from "@/features/shared/usePlatformCountries";
-import { AuditAction, AuditLog } from "@/features/audit/service";
-import { formatFieldName, renderAuditValue } from "@/features/audit/formatters";
+import { AuditAction } from "@/features/audit/service";
+import { formatFieldName, renderAuditValue, getVisibleChangeEntries } from "@/features/audit/formatters";
 import { format, formatDistanceToNow } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -39,12 +39,10 @@ const UserName: React.FC<{ userId: string | null }> = ({ userId }) => {
 };
 
 const ChangeDetails: React.FC<{
-  changes: AuditLog["changes"];
+  entries: [string, { old: unknown; new: unknown }][];
   t: TFunction;
   countryNameById: Record<number, string>;
-}> = ({ changes, t, countryNameById }) => {
-  if (!changes) return null;
-  const entries = Object.entries(changes);
+}> = ({ entries, t, countryNameById }) => {
   if (entries.length === 0) return null;
 
   return (
@@ -95,7 +93,20 @@ export const AuditLogHistoryDrawer: React.FC<AuditLogHistoryDrawerProps> = ({
     limit: 20,
   });
 
-  const logs = data?.data ?? [];
+  // Follow-up (2026-12-15): an UPDATE log whose only stored changes turn out to be the
+  // same value under two JS types (e.g. "500.00" vs 500) has nothing real to show once
+  // those rows are filtered out below — list it as if nothing changed, not as an
+  // "Updated" entry with an empty change list.
+  const logs = (data?.data ?? [])
+    .map((log) => ({
+      log,
+      visibleChanges: getVisibleChangeEntries(log.changes, t, countryNameById),
+    }))
+    .filter(({ log, visibleChanges }) => {
+      const hadChanges = !!log.changes && Object.keys(log.changes).length > 0;
+      if (log.action !== AuditAction.UPDATE || !hadChanges) return true;
+      return visibleChanges.length > 0;
+    });
   const totalPages = data?.pages ?? 1;
 
   return (
@@ -118,13 +129,11 @@ export const AuditLogHistoryDrawer: React.FC<AuditLogHistoryDrawerProps> = ({
               No history recorded yet.
             </div>
           ) : (
-            logs.map((log) => {
+            logs.map(({ log, visibleChanges }) => {
               const style = ACTION_STYLES[log.action] ?? {
                 label: log.action,
                 color: "bg-gray-100 text-gray-800 border-gray-200",
               };
-              const hasChanges =
-                log.changes && Object.keys(log.changes).length > 0;
 
               return (
                 <div
@@ -152,13 +161,11 @@ export const AuditLogHistoryDrawer: React.FC<AuditLogHistoryDrawerProps> = ({
                     by <UserName userId={log.changedBy} />
                   </p>
 
-                  {hasChanges && (
-                    <ChangeDetails
-                      changes={log.changes}
-                      t={t}
-                      countryNameById={countryNameById}
-                    />
-                  )}
+                  <ChangeDetails
+                    entries={visibleChanges}
+                    t={t}
+                    countryNameById={countryNameById}
+                  />
 
                   {log.reason && (
                     <p className="text-xs text-muted-foreground italic border-t pt-1.5 mt-0.5">

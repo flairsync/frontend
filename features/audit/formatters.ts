@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import type { AuditLog } from "./service";
 
 // KAN-137: same status values/labels as components/staff/orders/OrderDetailsModal.tsx's
 // getStatusLabel — order status diffs ("created" -> "canceled") should read the same
@@ -124,6 +125,26 @@ export const renderAuditValue = (
   }
   return String(val);
 };
+
+// Follow-up (2026-12-15): a stored "old" and "new" can be the same value under two
+// different JS types (e.g. maxOrderDistanceMeters stored as "500.00", the DTO's "new"
+// side as the plain number 500) — renderAuditValue already normalizes each side for
+// display, but the history drawer used to list the row anyway, showing "500 → 500".
+// Compare the normalized (rendered) strings, not the raw values, and drop any row
+// where they're equal.
+export function getVisibleChangeEntries(
+  changes: AuditLog["changes"],
+  t?: TFunction,
+  countryNameById?: Record<number, string>,
+): [string, { old: unknown; new: unknown }][] {
+  if (!changes) return [];
+  return Object.entries(changes).filter(([field, { old: oldVal, new: newVal }]) => {
+    return (
+      renderAuditValue(oldVal, field, t, countryNameById) !==
+      renderAuditValue(newVal, field, t, countryNameById)
+    );
+  });
+}
 
 // KAN-137: Changed By used to fall back to a raw user id (log.changedBy.slice(0, 8))
 // whenever `actor` wasn't resolved — which, after fixing audit-log.service.ts's join on
