@@ -182,6 +182,14 @@ export const NotificationBubble = ({ hasUser }: NotificationBubbleProps = {}) =>
                                         <p className={`text-sm ${!isRead ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
                                             {notification.title}
                                         </p>
+                                        {/* KAN-140: the dropdown only showed the title ("Items added to
+                                            order") — the useful part (which table, which order) was only
+                                            visible after opening the full Notifications Hub. */}
+                                        {notification.message && (
+                                            <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
+                                                {notification.message}
+                                            </p>
+                                        )}
                                         <span className="text-[10px] text-muted-foreground block mt-1">
                                             {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true })}
                                         </span>
