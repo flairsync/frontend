@@ -136,7 +136,10 @@
     "updated_seconds_ago_one": "Aggiornato {{count}} secondo fa",
     "updated_seconds_ago_other": "Aggiornato {{count}} secondi fa",
     "updated_minutes_ago_one": "Aggiornato {{count}} minuto fa",
-    "updated_minutes_ago_other": "Aggiornato {{count}} minuti fa"
+    "updated_minutes_ago_other": "Aggiornato {{count}} minuti fa",
+    "decrease_quantity_aria": "Diminuisci la quantità di {{name}}",
+    "increase_quantity_aria": "Aumenta la quantità di {{name}}",
+    "remove_item_aria": "Rimuovi {{name}}"
   },
   "menu_item_sheet": {
     "choose_variant": "Scegli una variante",
@@ -180,7 +183,8 @@
     "login_required_description": "I punti fedeltà sono legati al tuo account FlairSync.",
     "login_button": "Accedi",
     "activity_title": "Attività recente",
-    "activity_empty": "Nessuna attività per ora."
+    "activity_empty": "Nessuna attività per ora.",
+    "tab_title": "Fedeltà – {{business}} | FlairSync"
   },
   "errors": {
     "order_already_joined": "Qualcuno a questo tavolo ha già avviato un ordine: ti sei unito a quello.",
@@ -196,5 +200,8 @@
     "table_not_found": {
       "description": "Impossibile trovare questo tavolo. Scansiona di nuovo il codice QR del tavolo o chiedi aiuto a un membro del personale."
     }
+  },
+  "order_page": {
+    "tab_title": "Il tuo ordine – {{business}} | FlairSync"
   }
 }

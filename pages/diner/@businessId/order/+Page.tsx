@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePageContext } from 'vike-react/usePageContext';
+import { useConfig } from 'vike-react/useConfig';
+import { useTranslation } from 'react-i18next';
 import { useDiscoveryProfile } from '@/features/discovery/useDiscovery';
 import {
     useBusinessSeatedReservation,
@@ -23,11 +25,20 @@ import {
 } from '@/utils/cookies';
 
 export default function DinerOrderPage() {
+    const { t } = useTranslation('diner');
     const pageContext = usePageContext();
     const businessId = pageContext.routeParams?.businessId as string;
     const isLoggedIn = !!pageContext.user;
 
     const { data: profile } = useDiscoveryProfile(businessId);
+
+    // KAN-141: same tab-title gap as the menu page (KAN-122) — falls back to the
+    // generic title while the profile is still loading.
+    const config = useConfig();
+    if (profile?.name) {
+        config({ title: t('order_page.tab_title', { business: profile.name }) });
+    }
+
     const { data: reservation } = useBusinessSeatedReservation(businessId);
     const { data: myOrderSummary } = useActiveDineInOrder(businessId);
     const {

@@ -136,7 +136,10 @@
     "updated_seconds_ago_one": "Actualitzat fa {{count}} segon",
     "updated_seconds_ago_other": "Actualitzat fa {{count}} segons",
     "updated_minutes_ago_one": "Actualitzat fa {{count}} minut",
-    "updated_minutes_ago_other": "Actualitzat fa {{count}} minuts"
+    "updated_minutes_ago_other": "Actualitzat fa {{count}} minuts",
+    "decrease_quantity_aria": "Reduir la quantitat de {{name}}",
+    "increase_quantity_aria": "Augmentar la quantitat de {{name}}",
+    "remove_item_aria": "Eliminar {{name}}"
   },
   "menu_item_sheet": {
     "choose_variant": "Tria una variant",
@@ -180,7 +183,8 @@
     "login_required_description": "Els punts de fidelització estan vinculats al teu compte de FlairSync.",
     "login_button": "Inicia sessió",
     "activity_title": "Activitat recent",
-    "activity_empty": "Encara no hi ha activitat."
+    "activity_empty": "Encara no hi ha activitat.",
+    "tab_title": "Fidelització – {{business}} | FlairSync"
   },
   "errors": {
     "order_already_joined": "Algú en aquesta taula ja ha iniciat una comanda — t'hi has unit.",
@@ -196,5 +200,8 @@
     "table_not_found": {
       "description": "No s'ha trobat aquesta taula. Torna a escanejar el codi QR de la taula o demana ajuda a un membre del personal."
     }
+  },
+  "order_page": {
+    "tab_title": "La teva comanda – {{business}} | FlairSync"
   }
 }

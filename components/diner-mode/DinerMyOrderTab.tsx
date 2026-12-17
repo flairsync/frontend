@@ -289,6 +289,7 @@ export default function DinerMyOrderTab({
                                         <button
                                             onClick={() => onUpdateCartItemQuantity(index, -1)}
                                             disabled={item.quantity <= 1}
+                                            aria-label={t('my_order_tab.decrease_quantity_aria', { name: item.name || t('my_order_tab.unnamed_item') })}
                                             className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
                                         >
                                             <Minus className="w-3.5 h-3.5" />
@@ -296,6 +297,7 @@ export default function DinerMyOrderTab({
                                         <span className="text-sm font-semibold w-5 text-center">{item.quantity}</span>
                                         <button
                                             onClick={() => onUpdateCartItemQuantity(index, 1)}
+                                            aria-label={t('my_order_tab.increase_quantity_aria', { name: item.name || t('my_order_tab.unnamed_item') })}
                                             className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted transition-colors"
                                         >
                                             <Plus className="w-3.5 h-3.5" />
@@ -306,6 +308,7 @@ export default function DinerMyOrderTab({
                                     <span className="text-base font-medium">{formatCurrency(item.lineTotal, currency)}</span>
                                     <button
                                         onClick={() => onRemoveCartItem(index)}
+                                        aria-label={t('my_order_tab.remove_item_aria', { name: item.name || t('my_order_tab.unnamed_item') })}
                                         className="text-muted-foreground hover:text-destructive transition-colors p-2 -m-2"
                                     >
                                         <XCircle className="w-4 h-4" />

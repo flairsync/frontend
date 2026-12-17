@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePageContext } from 'vike-react/usePageContext';
+import { useConfig } from 'vike-react/useConfig';
 import { useTranslation } from 'react-i18next';
 import { Gift, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,13 @@ export default function DinerLoyaltyPage() {
     const { data: balance, isLoading } = useMyLoyaltyBalance(businessId);
     const { data: profile } = useDiscoveryProfile(businessId);
     const { data: history } = useMyLoyaltyHistory(businessId, historyPage, HISTORY_LIMIT);
+
+    // KAN-141: same tab-title gap as the menu page (KAN-122) — falls back to the
+    // generic title while the profile is still loading.
+    const config = useConfig();
+    if (profile?.name) {
+        config({ title: t('loyalty_page.tab_title', { business: profile.name }) });
+    }
 
     // No self-serve opt-in in v1 — enrollment only happens via a staff-sent
     // invite link at checkout, so a guest (or a logged-in user who was never
