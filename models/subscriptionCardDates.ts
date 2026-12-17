@@ -13,3 +13,18 @@ export function getCustomerSinceLabel(startedAt: FormatDateInput, locale?: strin
 export function getRenewsLabel(renewsAt: FormatDateInput, locale?: string): string | null {
     return renewsAt ? formatDate(renewsAt, locale) : null;
 }
+
+// KAN-125: "Current period" must show the payment provider's own billing-cycle bounds
+// (Paddle's currentBillingPeriod), never a value derived client-side from renewsAt — so
+// this returns null unless both bounds actually came back from the API.
+export function getCurrentPeriodLabel(
+    currentPeriodStart: FormatDateInput,
+    currentPeriodEnd: FormatDateInput,
+    locale?: string
+): { start: string; end: string } | null {
+    if (!currentPeriodStart || !currentPeriodEnd) return null;
+    return {
+        start: formatDate(currentPeriodStart, locale),
+        end: formatDate(currentPeriodEnd, locale),
+    };
+}

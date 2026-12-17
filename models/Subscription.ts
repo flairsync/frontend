@@ -1,6 +1,6 @@
 import { SubscriptionPack } from "./SubscriptionPack";
 import { formatDate } from "@/lib/formatDate";
-import { getCustomerSinceLabel, getRenewsLabel } from "./subscriptionCardDates";
+import { getCustomerSinceLabel, getRenewsLabel, getCurrentPeriodLabel } from "./subscriptionCardDates";
 
 export enum SubscriptionStatus {
   PENDING = "pending",
@@ -30,6 +30,11 @@ export class Subscription {
   createdAt: Date;
   updatedAt: Date;
   isDefault: boolean;
+  // KAN-125: the current billing cycle's bounds as the payment provider itself reports
+  // them (Paddle's currentBillingPeriod) — not derived client-side. Null for Lemon
+  // Squeezy subscriptions, which expose no equivalent field.
+  currentPeriodStart: Date | null;
+  currentPeriodEnd: Date | null;
 
   constructor(
     id: string,
@@ -48,7 +53,9 @@ export class Subscription {
     businessCount: number | null,
     createdAt: Date,
     updatedAt: Date,
-    isDefault: boolean = false
+    isDefault: boolean = false,
+    currentPeriodStart: Date | null = null,
+    currentPeriodEnd: Date | null = null
   ) {
     this.id = id;
     this.pack = pack;
@@ -67,6 +74,8 @@ export class Subscription {
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
     this.isDefault = isDefault;
+    this.currentPeriodStart = currentPeriodStart;
+    this.currentPeriodEnd = currentPeriodEnd;
   }
 
   static parseApiResponse(data: any): Subscription | null {
@@ -89,7 +98,9 @@ export class Subscription {
         data.businessCount ?? null,
         new Date(data.createdAt),
         new Date(data.updatedAt),
-        data.isDefault ?? false
+        data.isDefault ?? false,
+        data.currentPeriodStart ? new Date(data.currentPeriodStart) : null,
+        data.currentPeriodEnd ? new Date(data.currentPeriodEnd) : null
       );
     } catch (error) {
       return null;
@@ -130,6 +141,11 @@ export class Subscription {
 
   getEndDate(locale?: string) {
     return this.endsAt ? formatDate(this.endsAt, locale) : null;
+  }
+
+  /** Null unless the provider reported both bounds (KAN-125) — never computed. */
+  getCurrentPeriod(locale?: string): { start: string; end: string } | null {
+    return getCurrentPeriodLabel(this.currentPeriodStart, this.currentPeriodEnd, locale);
   }
 
 }

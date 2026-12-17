@@ -3593,6 +3593,7 @@
     },
     "col_plan": "Formule",
     "col_started": "Client depuis le",
+    "current_period_detail": "Période actuelle : {{start}} – {{end}}",
     "col_price": "Prix",
     "col_status": "Statut",
     "col_actions": "Actions",

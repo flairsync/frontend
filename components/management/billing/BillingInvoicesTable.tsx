@@ -349,6 +349,11 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                                                         </TableCell>
                                                         <TableCell className="px-3 text-sm text-muted-foreground whitespace-nowrap">
                                                             {sub.getStartDate(i18n.language)}
+                                                            {sub.getCurrentPeriod(i18n.language) && (
+                                                                <span className="block text-xs mt-0.5">
+                                                                    {t("billing_invoices_table.current_period_detail", sub.getCurrentPeriod(i18n.language)!)}
+                                                                </span>
+                                                            )}
                                                         </TableCell>
                                                         <TableCell className="px-3 text-sm whitespace-nowrap">
                                                             {sub.pack?.price} {sub.pack?.currency}
@@ -405,6 +410,11 @@ export function BillingInvoicesTable({ subscriptions }: { subscriptions: Subscri
                                                         {" · "}
                                                         {sub.pack?.price} {sub.pack?.currency}
                                                     </p>
+                                                    {sub.getCurrentPeriod(i18n.language) && (
+                                                        <p className="text-xs text-muted-foreground mt-0.5">
+                                                            {t("billing_invoices_table.current_period_detail", sub.getCurrentPeriod(i18n.language)!)}
+                                                        </p>
+                                                    )}
                                                 </div>
                                                 {renderStatus(sub)}
                                             </div>

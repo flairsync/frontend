@@ -3593,6 +3593,7 @@
     },
     "col_plan": "Plan",
     "col_started": "Cliente desde",
+    "current_period_detail": "Periodo actual: {{start}} – {{end}}",
     "col_price": "Precio",
     "col_status": "Estado",
     "col_actions": "Acciones",

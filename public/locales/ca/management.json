@@ -3593,6 +3593,7 @@
     },
     "col_plan": "Pla",
     "col_started": "Client des de",
+    "current_period_detail": "Període actual: {{start}} – {{end}}",
     "col_price": "Preu",
     "col_status": "Estat",
     "col_actions": "Accions",

@@ -3666,6 +3666,7 @@
     },
     "col_plan": "Piano",
     "col_started": "Cliente da",
+    "current_period_detail": "Periodo attuale: {{start}} – {{end}}",
     "col_price": "Prezzo",
     "col_status": "Stato",
     "col_actions": "Azioni",

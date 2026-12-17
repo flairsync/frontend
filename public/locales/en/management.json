@@ -3666,6 +3666,7 @@
     },
     "col_plan": "Plan",
     "col_started": "Customer since",
+    "current_period_detail": "Current period: {{start}} – {{end}}",
     "col_price": "Price",
     "col_status": "Status",
     "col_actions": "Actions",
