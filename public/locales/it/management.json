@@ -3665,7 +3665,7 @@
       "canceled_with_access_detail": "Accesso fino al {{date}}"
     },
     "col_plan": "Piano",
-    "col_started": "Iniziato",
+    "col_started": "Cliente da",
     "col_price": "Prezzo",
     "col_status": "Stato",
     "col_actions": "Azioni",

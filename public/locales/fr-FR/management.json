@@ -3592,7 +3592,7 @@
       "canceled_with_access_detail": "Accès jusqu'au {{date}}"
     },
     "col_plan": "Formule",
-    "col_started": "Débuté le",
+    "col_started": "Client depuis le",
     "col_price": "Prix",
     "col_status": "Statut",
     "col_actions": "Actions",

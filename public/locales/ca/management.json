@@ -3592,7 +3592,7 @@
       "canceled_with_access_detail": "Accés fins al {{date}}"
     },
     "col_plan": "Pla",
-    "col_started": "Iniciada",
+    "col_started": "Client des de",
     "col_price": "Preu",
     "col_status": "Estat",
     "col_actions": "Accions",

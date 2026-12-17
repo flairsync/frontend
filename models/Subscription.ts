@@ -1,5 +1,6 @@
 import { SubscriptionPack } from "./SubscriptionPack";
 import { formatDate } from "@/lib/formatDate";
+import { getCustomerSinceLabel, getRenewsLabel } from "./subscriptionCardDates";
 
 export enum SubscriptionStatus {
   PENDING = "pending",
@@ -121,10 +122,10 @@ export class Subscription {
   // Route through the one shared, locale-aware formatter instead; pass `locale` as
   // `i18n.language` wherever it's available.
   getRenewalDate(locale?: string) {
-    return this.renewsAt ? formatDate(this.renewsAt, locale) : null;
+    return getRenewsLabel(this.renewsAt, locale);
   }
   getStartDate(locale?: string) {
-    return this.startedAt ? formatDate(this.startedAt, locale) : null;
+    return getCustomerSinceLabel(this.startedAt, locale);
   }
 
   getEndDate(locale?: string) {

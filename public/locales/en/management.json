@@ -3665,7 +3665,7 @@
       "canceled_with_access_detail": "Access until {{date}}"
     },
     "col_plan": "Plan",
-    "col_started": "Started",
+    "col_started": "Customer since",
     "col_price": "Price",
     "col_status": "Status",
     "col_actions": "Actions",
