@@ -129,12 +129,14 @@ const BillingPage = () => {
                             </div>
                             <div className="space-y-1">
                                 <p className="text-muted-foreground font-medium tracking-tight">
-                                    {currentUserSubscription?.status === SubscriptionStatus.CANCELED ? t("billing_page.access_ends_on") : t("billing_page.next_renewal")}
+                                    {currentUserSubscription && !currentUserSubscription.isDefault && !currentUserSubscription.isAutoRenew
+                                        ? t("billing_page.access_ends_on")
+                                        : t("billing_page.next_renewal")}
                                 </p>
                                 <p className="font-bold text-lg text-foreground">
                                     {currentUserSubscription?.isDefault ? t("billing_page.never") : (
-                                        currentUserSubscription?.status === SubscriptionStatus.CANCELED
-                                            ? currentUserSubscription?.getEndDate(i18n.language) || t("billing_page.not_available")
+                                        !currentUserSubscription?.isAutoRenew
+                                            ? currentUserSubscription?.getEffectiveEndDate(i18n.language) || t("billing_page.not_available")
                                             : (currentUserSubscription?.getRenewalDate(i18n.language) || userProfile?.currentSubscription?.getRenewalDate(i18n.language) || t("billing_page.not_available"))
                                     )}
                                 </p>

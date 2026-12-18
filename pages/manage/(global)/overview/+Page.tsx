@@ -83,7 +83,9 @@ const ManagePage: React.FC = () => {
                                                     ? t("manage_overview.never_renews")
                                                     : currentUserSubscription.status === SubscriptionStatus.ON_TRIAL
                                                         ? t("manage_overview.trial_ends_on", { date: currentUserSubscription.getRenewalDate(i18n.language) ?? "N/A" })
-                                                        : t("manage_overview.renews_on", { date: currentUserSubscription.getRenewalDate(i18n.language) ?? "N/A" })}
+                                                        : currentUserSubscription.isAutoRenew
+                                                            ? t("manage_overview.renews_on", { date: currentUserSubscription.getRenewalDate(i18n.language) ?? "N/A" })
+                                                            : t("manage_overview.ends_on", { date: currentUserSubscription.getEffectiveEndDate(i18n.language) ?? "N/A" })}
                                             </span>
                                         </div>
                                     </div>

@@ -928,6 +928,7 @@
     "never_renews": "Non si rinnova",
     "trial_ends_on": "La prova termina il {{date}}",
     "renews_on": "Si rinnova il {{date}}",
+    "ends_on": "Termina il {{date}}",
     "manage_subscription_button": "Gestisci abbonamento",
     "no_active_plan_title": "Nessun piano attivo",
     "no_active_plan_subtitle": "Sblocca più funzionalità scegliendo un piano.",

@@ -928,6 +928,7 @@
     "never_renews": "No es renova",
     "trial_ends_on": "La prova acaba el {{date}}",
     "renews_on": "Es renova el {{date}}",
+    "ends_on": "Finalitza el {{date}}",
     "manage_subscription_button": "Gestionar subscripció",
     "no_active_plan_title": "Sense pla actiu",
     "no_active_plan_subtitle": "Desbloqueja més funcions triant un pla.",

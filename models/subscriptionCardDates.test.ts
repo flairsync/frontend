@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getCustomerSinceLabel, getRenewsLabel, getCurrentPeriodLabel } from "./subscriptionCardDates.ts";
+import { getCustomerSinceLabel, getRenewsLabel, getCurrentPeriodLabel, getEffectiveEndDateLabel } from "./subscriptionCardDates.ts";
 
 // KAN-125: regression for a yearly subscription whose true original start (e.g. moved by
 // a trial or a plan change) differs from the current billing cycle's start. "Customer
@@ -45,4 +45,23 @@ test("getCurrentPeriodLabel returns null when either bound is missing", () => {
     assert.equal(getCurrentPeriodLabel(start, null, "en-US"), null);
     assert.equal(getCurrentPeriodLabel(null, start, "en-US"), null);
     assert.equal(getCurrentPeriodLabel(null, null, "en-US"), null);
+});
+
+// KAN-125 (QA round 35): Billing/Current Plan/Overview said "Renews on {date}" even when
+// isAutoRenew was false, because every "will this renew" check branched on status
+// (=== CANCELED) — a cancel-at-period-end subscription stays ACTIVE right up until the
+// period ends, so it fell through. Callers must show this once isAutoRenew is false.
+test("getEffectiveEndDateLabel falls back to renewsAt when no cancellation is scheduled (real QA round-35 data: active, isAutoRenew false, endsAt null)", () => {
+    const renewsAt = new Date("2027-07-12T09:11:27Z");
+    assert.equal(getEffectiveEndDateLabel(null, renewsAt, "en-US"), "Jul 12, 2027");
+});
+
+test("getEffectiveEndDateLabel prefers endsAt once a cancellation is actually scheduled", () => {
+    const endsAt = new Date("2027-01-01T00:00:00Z");
+    const renewsAt = new Date("2027-07-12T00:00:00Z");
+    assert.equal(getEffectiveEndDateLabel(endsAt, renewsAt, "en-US"), "Jan 1, 2027");
+});
+
+test("getEffectiveEndDateLabel returns null with nothing to derive it from", () => {
+    assert.equal(getEffectiveEndDateLabel(null, null, "en-US"), null);
 });

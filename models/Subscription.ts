@@ -1,6 +1,6 @@
 import { SubscriptionPack } from "./SubscriptionPack";
 import { formatDate } from "@/lib/formatDate";
-import { getCustomerSinceLabel, getRenewsLabel, getCurrentPeriodLabel } from "./subscriptionCardDates";
+import { getCustomerSinceLabel, getRenewsLabel, getCurrentPeriodLabel, getEffectiveEndDateLabel } from "./subscriptionCardDates";
 
 export enum SubscriptionStatus {
   PENDING = "pending",
@@ -141,6 +141,12 @@ export class Subscription {
 
   getEndDate(locale?: string) {
     return this.endsAt ? formatDate(this.endsAt, locale) : null;
+  }
+
+  // See getEffectiveEndDateLabel (subscriptionCardDates.ts) for why this branches on
+  // isAutoRenew rather than status.
+  getEffectiveEndDate(locale?: string) {
+    return getEffectiveEndDateLabel(this.endsAt, this.renewsAt, locale);
   }
 
   /** Null unless the provider reported both bounds (KAN-125) — never computed. */

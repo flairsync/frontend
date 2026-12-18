@@ -928,6 +928,7 @@
     "never_renews": "Ne se renouvelle jamais",
     "trial_ends_on": "L'essai se termine le {{date}}",
     "renews_on": "Se renouvelle le {{date}}",
+    "ends_on": "Se termine le {{date}}",
     "manage_subscription_button": "Gérer l'abonnement",
     "no_active_plan_title": "Aucun forfait actif",
     "no_active_plan_subtitle": "Débloquez plus de fonctionnalités en choisissant un forfait.",

@@ -28,3 +28,19 @@ export function getCurrentPeriodLabel(
         end: formatDate(currentPeriodEnd, locale),
     };
 }
+
+// KAN-125 (QA round 35): Billing/Current Plan/Overview all said "Renews on {date}" even
+// when isAutoRenew was false, because every "will this renew" check branched on status
+// (=== CANCELED) instead of isAutoRenew — a cancel-at-period-end subscription stays
+// ACTIVE right up until the period ends, so it fell through those checks. Callers should
+// show this once isAutoRenew is false, regardless of status: endsAt once a cancellation
+// is actually scheduled, otherwise the current period's end (renewsAt), since that's when
+// access actually stops.
+export function getEffectiveEndDateLabel(
+    endsAt: FormatDateInput,
+    renewsAt: FormatDateInput,
+    locale?: string
+): string | null {
+    const date = endsAt ?? renewsAt;
+    return date ? formatDate(date, locale) : null;
+}

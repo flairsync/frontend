@@ -928,6 +928,7 @@
     "never_renews": "No se renueva",
     "trial_ends_on": "La prueba termina el {{date}}",
     "renews_on": "Se renueva el {{date}}",
+    "ends_on": "Finaliza el {{date}}",
     "manage_subscription_button": "Gestionar suscripción",
     "no_active_plan_title": "Sin plan activo",
     "no_active_plan_subtitle": "Desbloquea más funciones eligiendo un plan.",

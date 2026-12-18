@@ -928,6 +928,7 @@
     "never_renews": "Never renews",
     "trial_ends_on": "Trial ends on {{date}}",
     "renews_on": "Renews on {{date}}",
+    "ends_on": "Ends on {{date}}",
     "manage_subscription_button": "Manage Subscription",
     "no_active_plan_title": "No Active Plan",
     "no_active_plan_subtitle": "Unlock more features by choosing a plan.",
