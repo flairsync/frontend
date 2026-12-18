@@ -296,15 +296,6 @@ const PlansPage: React.FC = () => {
                       {t("plans_page.minimum_businesses", { count: pack.minBusinesses })}
                     </p>
                   )}
-                  {/* KAN-84: a separate "included" line here, next to the spec grid's own
-                      "Businesses: {{maxBusinesses}}" entry below, read as contradictory — one
-                      combined line when there's a gap between included and max to explain;
-                      nothing extra when the spec grid alone already covers it. */}
-                  {pack.getBusinessesScalingNote(t, i18n.language) && (
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {pack.getBusinessesScalingNote(t, i18n.language)}
-                    </p>
-                  )}
                   {/* P1-23 (QA round 4, 2026-11-19): rendered unconditionally, even for the €0
                       Free plan, where "confirmed at checkout" makes no sense — nothing is
                       charged. */}
@@ -317,6 +308,15 @@ const PlansPage: React.FC = () => {
                   <div className="flex flex-col">
                     <span className="text-muted-foreground mb-1">{t("plans_page.businesses")}</span>
                     <span className="font-semibold text-foreground">{pack.maxBusinesses === -1 ? t("plans_page.unlimited") : pack.maxBusinesses}</span>
+                    {/* KAN-84: used to render as a disconnected paragraph up near the price,
+                        where it read as contradicting this exact number instead of explaining
+                        it. Nesting it right under the number it's about makes the relationship
+                        obvious. */}
+                    {pack.getBusinessesScalingNote(t, i18n.language) && (
+                      <span className="text-[10px] text-muted-foreground font-normal mt-0.5 leading-tight">
+                        {pack.getBusinessesScalingNote(t, i18n.language)}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-col">
                     <span className="text-muted-foreground mb-1">{t("plans_page.staff")}</span>

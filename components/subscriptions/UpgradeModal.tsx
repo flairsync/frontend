@@ -159,22 +159,23 @@ const UpgradeModal: React.FC = () => {
                                                     </span>
                                                 )}
                                             </div>
-                                            {/* KAN-84: a separate "included" line here, next to the
-                                                "limits.businesses" feature-list bullet below, read as
-                                                contradictory — one combined line when there's a gap
-                                                between included and max to explain; nothing extra when
-                                                the bullet alone already covers it. */}
-                                            {!isFree && pack.getBusinessesScalingNote(t, i18n.language) && (
-                                                <p className="text-xs text-muted-foreground mt-1">
-                                                    {pack.getBusinessesScalingNote(t, i18n.language)}
-                                                </p>
-                                            )}
                                         </div>
 
                                         <ul className="mb-10 space-y-4 flex-1 text-sm font-medium text-muted-foreground">
                                             <li className="flex items-start">
                                                 <Check className="h-5 w-5 text-primary mr-3 shrink-0 mt-0.5" />
-                                                <span>{t("subscriptions.limits.businesses", { count: pack.maxBusinesses })}</span>
+                                                {/* KAN-84: the scaling note used to render as a separate
+                                                    paragraph up near the price, disconnected from this
+                                                    bullet — read as contradicting it instead of
+                                                    elaborating on it. */}
+                                                <span className="flex flex-col">
+                                                    <span>{t("subscriptions.limits.businesses", { count: pack.maxBusinesses })}</span>
+                                                    {!isFree && pack.getBusinessesScalingNote(t, i18n.language) && (
+                                                        <span className="text-xs font-normal mt-0.5">
+                                                            {pack.getBusinessesScalingNote(t, i18n.language)}
+                                                        </span>
+                                                    )}
+                                                </span>
                                             </li>
                                             <li className="flex items-start">
                                                 <Check className="h-5 w-5 text-primary mr-3 shrink-0 mt-0.5" />

@@ -162,18 +162,6 @@ const LandingPricingSection = () => {
                             </span>
                         )}
                     </div>
-                    {/* KAN-84: a separate "{{includedBusinesses}} included" line here, next to
-                        the "{{maxBusinesses}} businesses" feature-list bullet below, read as
-                        contradictory — they're unrelated pricing-model facts (what the base
-                        price bundles vs. the hard cap you can pay up to add more) shown with
-                        nothing connecting them. One combined line now explains the relationship
-                        when there's actually a gap to explain; otherwise the feature-list bullet
-                        alone already says everything there is to say. */}
-                    {!isFree && pack.getBusinessesScalingNote(t, i18n.language, "management:plans_page.") && (
-                        <p className={cn("text-xs font-medium mt-1", isHighlighted ? "text-white" : "text-muted-foreground")}>
-                            {pack.getBusinessesScalingNote(t, i18n.language, "management:plans_page.")}
-                        </p>
-                    )}
                     <CardDescription className={cn("text-sm mt-4 min-h-[40px]", isHighlighted ? 'text-white' : 'text-muted-foreground')}>
                         {/* P1-7 (QA, 2026-11-18): pack.description comes straight from the DB
                             (seeded/admin-entered, English-only — Pack has no per-locale column),
@@ -185,9 +173,22 @@ const LandingPricingSection = () => {
                 </CardHeader>
                 <CardContent className="p-0 flex-1 flex flex-col">
                     <ul className="space-y-3 mb-8 flex-1">
-                        <li className="flex items-center text-sm font-medium">
-                            <Check className={cn("w-4 h-4 mr-3 shrink-0", isHighlighted ? 'text-white' : 'text-primary')} />
-                            {t("subscriptions.limits.businesses", { count: pack.maxBusinesses })}
+                        <li className="flex items-start text-sm font-medium">
+                            <Check className={cn("w-4 h-4 mr-3 mt-0.5 shrink-0", isHighlighted ? 'text-white' : 'text-primary')} />
+                            {/* KAN-84: the scaling note (included vs. max, +price per extra) used
+                                to render as a separate paragraph up near the price, disconnected
+                                from this bullet — read as contradicting it instead of elaborating
+                                on it. Nesting it directly under the bullet it's actually about
+                                makes the relationship (this is the same number, just explained)
+                                visually obvious instead of two disconnected-looking statements. */}
+                            <span className="flex flex-col">
+                                <span>{t("subscriptions.limits.businesses", { count: pack.maxBusinesses })}</span>
+                                {!isFree && pack.getBusinessesScalingNote(t, i18n.language, "management:plans_page.") && (
+                                    <span className={cn("text-xs font-normal mt-0.5", isHighlighted ? "text-white/80" : "text-muted-foreground")}>
+                                        {pack.getBusinessesScalingNote(t, i18n.language, "management:plans_page.")}
+                                    </span>
+                                )}
+                            </span>
                         </li>
                         <li className="flex items-center text-sm font-medium">
                             <Check className={cn("w-4 h-4 mr-3 shrink-0", isHighlighted ? 'text-white' : 'text-primary')} />
