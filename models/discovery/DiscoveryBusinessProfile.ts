@@ -62,6 +62,12 @@ export class DiscoveryBusinessProfile {
     changeType: 'opens' | 'closes' | null;
     changesAt: string | null;
 
+    // KAN-154: true when this business is over its owner's plan limit — still
+    // published (never auto-unpublished), but the server rejects new orders for it
+    // regardless of allowOrders. Public ordering UI must treat this the same as
+    // "ordering is off" (see getPublicOrderingAvailability call sites).
+    isLocked: boolean;
+
     constructor(
         id: string,
         name: string,
@@ -147,6 +153,7 @@ export class DiscoveryBusinessProfile {
         this.isOpen = false;
         this.changeType = null;
         this.changesAt = null;
+        this.isLocked = false;
     }
 
     static parseApiArrayResponse(data: any[]): DiscoveryBusinessProfile[] {
@@ -207,6 +214,7 @@ export class DiscoveryBusinessProfile {
             instance.isOpen = !!data.isOpen;
             instance.changeType = data.changeType ?? null;
             instance.changesAt = data.changesAt ?? null;
+            instance.isLocked = !!data.isLocked;
             return instance;
         } catch {
             return null;

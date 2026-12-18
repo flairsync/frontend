@@ -72,7 +72,8 @@
       "add_button": "Ajouter",
       "add_item_aria_label": "Ajouter {{name}}, {{price}}",
       "search_aria_label": "Rechercher dans le menu",
-      "table_only_ordering_notice": "Commander ici n'est possible qu'en scannant le QR code de votre table."
+      "table_only_ordering_notice": "Commander ici n'est possible qu'en scannant le QR code de votre table.",
+      "ordering_unavailable_notice": "La commande en ligne n'est pas disponible ici. Merci de commander sur place."
     },
     "timing": {
       "section_title": "Horaires d'ouverture",

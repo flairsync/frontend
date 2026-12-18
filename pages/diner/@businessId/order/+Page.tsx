@@ -170,7 +170,7 @@ export default function DinerOrderPage() {
                 businessId={businessId}
                 activeOrder={activeOrder ?? null}
                 cart={cart}
-                canOrder={(profile?.allowOrders && profile?.allowTableOrdering) ?? false}
+                canOrder={(profile?.allowOrders && profile?.allowTableOrdering && !profile?.isLocked) ?? false}
                 isSubmitting={isSubmitting}
                 onPlaceOrder={handlePlaceOrder}
                 onRemoveCartItem={removeFromCart}

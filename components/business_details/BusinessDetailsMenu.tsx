@@ -72,12 +72,19 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
     // (KAN-73/KAN-92's same bug, here on the public page) — either is enough to let
     // the "Add"/click-to-order affordance show (KAN-101).
     const hasTableContext = getTableCookie()?.businessId === business.id;
+    // KAN-154: a locked (over plan limit) business keeps allowOrders as whatever the
+    // owner last set it to — the server rejects orders for it regardless — so the
+    // public page must gate on both, same as DiscoveryService's canOrder.
     const { canOrder: allowOrders, tableOnlyNoTableContext } = getPublicOrderingAvailability({
-        allowOrders: business.allowOrders,
+        allowOrders: business.allowOrders && !business.isLocked,
         allowTableOrdering: business.allowTableOrdering,
         allowTakeawayOrdering: business.allowTakeawayOrdering,
         hasTableContext,
     });
+    // KAN-73: ordering being off entirely (as opposed to just "no table scanned yet",
+    // handled by tableOnlyNoTableContext below) never told the guest why there's no
+    // Add button at all.
+    const orderingUnavailable = !business.allowOrders || business.isLocked;
     const categories = menu.getOrderedCategories();
 
     const filteredCategories = categories.map(cat => {
@@ -113,7 +120,14 @@ const BusinessDetailsMenu: React.FC<BusinessDetailsMenuProps> = ({ menu, busines
                 </div>
             </div>
 
-            {tableOnlyNoTableContext && (
+            {orderingUnavailable ? (
+                <div className="flex items-start gap-3 p-4 bg-muted rounded-2xl border border-border/50" role="status">
+                    <Info className="text-muted-foreground mt-0.5 shrink-0" size={18} />
+                    <p className="text-sm text-muted-foreground">
+                        {t("business_page.menu.ordering_unavailable_notice", "Online ordering isn't available here. Please order at the venue.")}
+                    </p>
+                </div>
+            ) : tableOnlyNoTableContext && (
                 <div className="flex items-start gap-3 p-4 bg-muted rounded-2xl border border-border/50" role="status">
                     <Info className="text-muted-foreground mt-0.5 shrink-0" size={18} />
                     <p className="text-sm text-muted-foreground">

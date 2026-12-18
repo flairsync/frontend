@@ -65,8 +65,10 @@ export const BusinessOrderCartSheet: React.FC<Props> = ({
     // way to know which table they're at from this page.
     const tableCookie = useMemo(() => getTableCookie(), []);
     const hasTableContext = tableCookie?.businessId === business.id;
+    // KAN-154: a locked (over plan limit) business is rejected server-side
+    // regardless of allowOrders — gate the same way BusinessDetailsMenu does.
     const { canDineIn, canTakeaway } = getPublicOrderingAvailability({
-        allowOrders: business.allowOrders,
+        allowOrders: business.allowOrders && !business.isLocked,
         allowTableOrdering: business.allowTableOrdering,
         allowTakeawayOrdering: business.allowTakeawayOrdering,
         hasTableContext,

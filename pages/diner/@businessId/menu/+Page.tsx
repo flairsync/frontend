@@ -72,7 +72,9 @@ export default function DinerMenuPage() {
     // DiscoveryController.createOrder) — allowTableOrdering only narrows it
     // further, so checking it alone let the cart/add-sheet show even with
     // ordering off entirely, only to fail at "Place order" (KAN-92).
-    const canOrder = (profile?.allowOrders && profile?.allowTableOrdering) ?? false;
+    // KAN-154: a locked (over plan limit) business is rejected server-side
+    // regardless of allowOrders.
+    const canOrder = (profile?.allowOrders && profile?.allowTableOrdering && !profile?.isLocked) ?? false;
 
     return (
         <>

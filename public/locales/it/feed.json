@@ -72,7 +72,8 @@
       "add_button": "Aggiungi",
       "add_item_aria_label": "Aggiungi {{name}}, {{price}}",
       "search_aria_label": "Cerca nel menù",
-      "table_only_ordering_notice": "Ordinare qui è possibile solo scansionando il QR code del tuo tavolo."
+      "table_only_ordering_notice": "Ordinare qui è possibile solo scansionando il QR code del tuo tavolo.",
+      "ordering_unavailable_notice": "L'ordinazione online non è disponibile qui. Si prega di ordinare direttamente al locale."
     },
     "timing": {
       "section_title": "Orari di apertura",
