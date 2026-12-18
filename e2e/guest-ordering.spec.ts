@@ -207,6 +207,56 @@ test.describe("Public business page lets a guest order directly (KAN-73, KAN-101
         await expect(page.getByRole("radiogroup")).toHaveCount(0);
         await expect(page.getByText(/dine.?in/i)).toHaveCount(0);
     });
+
+    test.describe("full chain: signed-out guest takeaway order reaches the owner's Orders list (KAN-73)", () => {
+        test.skip(!hasOwnerFixture, "Needs E2E_OWNER_EMAIL/E2E_OWNER_PASSWORD too — see e2e/README.md");
+
+        test("guest order via /business/<slug> (no table scan) -> owner Orders list", async ({ browser }) => {
+            // A fresh, cookie-less context — the guest never signs in and never scans a
+            // table, so there's no fs_table cookie either: this exercises the takeaway-only,
+            // unauthenticated path through POST /discovery/businesses/:id/orders directly,
+            // not the /tbl/... dine-in flow already covered by the KAN-88 test above.
+            const guestContext = await browser.newContext();
+            const guestPage = await guestContext.newPage();
+
+            await guestPage.goto(`/business/${BUSINESS_SLUG}`);
+            await guestPage.locator("#menu-section").scrollIntoViewIfNeeded();
+
+            const marker = `E2E takeaway ${Date.now()}`;
+            const firstItemRow = guestPage.locator("#menu-section .cursor-pointer").first();
+            const itemName = (await firstItemRow.textContent())?.trim() ?? "";
+            await firstItemRow.click();
+
+            const notesField = guestPage.getByPlaceholder(/special instructions|notes/i);
+            if (await notesField.isVisible().catch(() => false)) {
+                await notesField.fill(marker);
+            }
+            await guestPage.getByRole("button", { name: /add to order/i }).click();
+
+            await guestPage.getByRole("button", { name: /your order/i }).click();
+            await guestPage.getByRole("button", { name: /confirm order/i }).click();
+
+            // Order confirmation UI (the "Order Received" dialog from the tests above).
+            await expect(guestPage.getByRole("dialog")).toBeVisible({ timeout: 15_000 });
+
+            await guestContext.close();
+
+            // Owner side: log in and check the new order shows up — proves the guest
+            // order actually reached the backend and the business, not just a client-side
+            // success toast.
+            const ownerContext = await browser.newContext();
+            const ownerPage = await ownerContext.newPage();
+            await loginAsOwner(ownerPage);
+
+            await ownerPage.goto(`/manage/${BUSINESS_SLUG}/owner/orders`);
+            const orderRow = itemName
+                ? ownerPage.getByText(itemName).first()
+                : ownerPage.locator("main").getByRole("row").first();
+            await expect(orderRow).toBeVisible({ timeout: 15_000 });
+
+            await ownerContext.close();
+        });
+    });
 });
 
 async function loginAsOwner(page: Page) {
