@@ -3457,6 +3457,7 @@
     "title": "Crea una nuova attività",
     "loading": "Caricamento...",
     "upgrade_prompt": "Hai raggiunto il limite di attività. Passa a un piano superiore per aggiungere altre sedi.",
+    "optional_suffix": "(opzionale)",
     "step_names": {
       "basics": "Informazioni base",
       "hours": "Orari",
@@ -3524,6 +3525,7 @@
       "location_detected_description": "La tua posizione è stata impostata.",
       "location_permission_denied_title": "Permesso di posizione negato",
       "location_permission_denied_description": "Attiva il permesso di posizione oppure seleziona manualmente",
+      "tax_id_format_hint": "Non sembra un codice fiscale valido per questo paese: puoi correggerlo più tardi nelle Impostazioni.",
       "countries": {
         "AD": "Andorra",
         "ES": "Spagna"

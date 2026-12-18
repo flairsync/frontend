@@ -31,6 +31,7 @@ import { useBusinessOps } from '@/features/business/useBusinessOps';
 import { useSubscriptionStore } from '@/features/subscriptions/SubscriptionStore';
 import { LENIENT_URL_REGEX } from '@/utils/url-utils';
 import LocationPicker from "@/components/management/create/BusinessLocationPicker"
+import { TAX_ID_FORMAT_BY_COUNTRY } from "@/utils/taxId"
 interface BusinessFormValues {
     name: string;
     description: string;
@@ -49,6 +50,7 @@ interface BusinessFormValues {
         lng: number;
     };
     autoSetup: boolean;
+    taxIdNumber: string;
 }
 
 
@@ -199,6 +201,7 @@ export default function CreateNewBusiness() {
             lng: 0
         },
         autoSetup: true,
+        taxIdNumber: '',
     };
 
     const handleSubmit = (values: BusinessFormValues) => {
@@ -438,6 +441,38 @@ export default function CreateNewBusiness() {
                                                 <p className="text-red-500 text-xs font-medium">
                                                     {locationErrorMessage}
                                                 </p>
+                                            )}
+
+                                            {/* KAN-85: no country ever got a setup-time Tax ID prompt —
+                                                it was only reachable afterward via Settings → Tax
+                                                Configuration, so a brand-new owner could start taking
+                                                orders with no Tax ID set at all. Optional here (not
+                                                every country requires one to operate, see
+                                                FISCAL_ID_REQUIRED_COUNTRIES) — a nudge, not a blocker,
+                                                reusing the same per-country copy/format as the Settings
+                                                field so it reads identically wherever it's shown. */}
+                                            {values.location.country?.code && TAX_ID_FORMAT_BY_COUNTRY[values.location.country.code] && (
+                                                <div className="pt-2">
+                                                    <label className="font-medium text-sm text-zinc-600 mb-2 block">
+                                                        {t(`settings_page.tax.fiscal_id.${values.location.country.code}.label`)}
+                                                        <span className="text-zinc-400 font-normal ml-1">{t('create_business_page.optional_suffix', '(optional)')}</span>
+                                                    </label>
+                                                    <Field
+                                                        as={Input}
+                                                        name="taxIdNumber"
+                                                        placeholder={t(`settings_page.tax.fiscal_id.${values.location.country.code}.placeholder`)}
+                                                        value={values.taxIdNumber}
+                                                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFieldValue("taxIdNumber", e.target.value)}
+                                                    />
+                                                    <p className="text-xs text-muted-foreground mt-1">
+                                                        {t(`settings_page.tax.fiscal_id.${values.location.country.code}.helper`)}
+                                                    </p>
+                                                    {!!values.taxIdNumber && !TAX_ID_FORMAT_BY_COUNTRY[values.location.country.code].test(values.taxIdNumber.trim()) && (
+                                                        <p className="text-amber-600 text-xs mt-1">
+                                                            {t('create_business_page.step3.tax_id_format_hint', "That doesn't look like a valid Tax ID for this country — you can fix it later in Settings.")}
+                                                        </p>
+                                                    )}
+                                                </div>
                                             )}
                                         </div>
                                     )}

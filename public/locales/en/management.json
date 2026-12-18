@@ -3457,6 +3457,7 @@
     "title": "Create a New Business",
     "loading": "Loading...",
     "upgrade_prompt": "You've reached your business limit. Upgrade to add more locations.",
+    "optional_suffix": "(optional)",
     "step_names": {
       "basics": "Basics",
       "hours": "Hours",
@@ -3524,6 +3525,7 @@
       "location_detected_description": "Your location has been set.",
       "location_permission_denied_title": "Location permission denied",
       "location_permission_denied_description": "Please enable location permission or select manually",
+      "tax_id_format_hint": "That doesn't look like a valid Tax ID for this country — you can fix it later in Settings.",
       "countries": {
         "AD": "Andorra",
         "ES": "Spain"

@@ -3384,6 +3384,7 @@
     "title": "Crear un nuevo negocio",
     "loading": "Cargando...",
     "upgrade_prompt": "Has alcanzado el límite de negocios. Mejora tu plan para añadir más ubicaciones.",
+    "optional_suffix": "(opcional)",
     "step_names": {
       "basics": "Datos básicos",
       "hours": "Horarios",
@@ -3451,6 +3452,7 @@
       "location_detected_description": "Tu ubicación se ha configurado.",
       "location_permission_denied_title": "Permiso de ubicación denegado",
       "location_permission_denied_description": "Activa el permiso de ubicación o selecciona la ubicación manualmente",
+      "tax_id_format_hint": "Esto no parece un identificador fiscal válido para este país; puedes corregirlo más tarde en Configuración.",
       "countries": {
         "AD": "Andorra",
         "ES": "España"

@@ -3384,6 +3384,7 @@
     "title": "Créer un nouvel établissement",
     "loading": "Chargement...",
     "upgrade_prompt": "Vous avez atteint votre limite d'établissements. Passez à une offre supérieure pour ajouter plus d'emplacements.",
+    "optional_suffix": "(facultatif)",
     "step_names": {
       "basics": "Informations de base",
       "hours": "Horaires",
@@ -3451,6 +3452,7 @@
       "location_detected_description": "Votre position a été définie.",
       "location_permission_denied_title": "Permission de localisation refusée",
       "location_permission_denied_description": "Activez la permission de localisation ou sélectionnez manuellement",
+      "tax_id_format_hint": "Cela ne ressemble pas à un numéro fiscal valide pour ce pays — vous pourrez le corriger plus tard dans les paramètres.",
       "countries": {
         "AD": "Andorre",
         "ES": "Espagne"

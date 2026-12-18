@@ -3384,6 +3384,7 @@
     "title": "Crear un negoci nou",
     "loading": "Carregant...",
     "upgrade_prompt": "Has arribat al límit de negocis. Millora el teu pla per afegir més ubicacions.",
+    "optional_suffix": "(opcional)",
     "step_names": {
       "basics": "Dades bàsiques",
       "hours": "Horaris",
@@ -3451,6 +3452,7 @@
       "location_detected_description": "La teva ubicació s'ha configurat.",
       "location_permission_denied_title": "Permís d'ubicació denegat",
       "location_permission_denied_description": "Activa el permís d'ubicació o selecciona-la manualment",
+      "tax_id_format_hint": "Això no sembla un identificador fiscal vàlid per a aquest país — ho pots corregir més tard a Configuració.",
       "countries": {
         "AD": "Andorra",
         "ES": "Espanya"

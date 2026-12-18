@@ -41,6 +41,9 @@ export const useBusinessOps = () => {
       lat: input.location?.lat ?? undefined,
       lng: input.location?.lng ?? undefined,
 
+      // KAN-85: optional nudge during creation — see CreateBusinessDto.taxIdNumber.
+      taxIdNumber: input.taxIdNumber || undefined,
+
       // social links
       // P1-8 (QA round 6, 2026-11-20): website was never included here at all (facebook/
       // instagram were), so it was silently dropped on submit regardless of normalization.
