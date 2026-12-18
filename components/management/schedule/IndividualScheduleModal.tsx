@@ -264,8 +264,9 @@ export const IndividualScheduleModal: React.FC<IndividualScheduleModalProps> = (
                             )}
 
                             <div className="space-y-2">
-                                <Label>{t("schedule_modals.individual_schedule.date_label")}</Label>
+                                <Label htmlFor="individual-schedule-date">{t("schedule_modals.individual_schedule.date_label")}</Label>
                                 <Input
+                                    id="individual-schedule-date"
                                     type="date"
                                     value={dateInput}
                                     onChange={e => setDateInput(e.target.value)}

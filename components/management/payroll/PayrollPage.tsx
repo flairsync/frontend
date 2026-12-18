@@ -240,8 +240,9 @@ const PayrollPage = ({ businessId }: Props) => {
                     {/* Period Picker */}
                     <div className="flex flex-wrap items-end gap-4">
                         <div className="w-full space-y-1 sm:w-auto">
-                            <Label className="text-xs text-muted-foreground">{t("payroll_page.period_picker.start_date")}</Label>
+                            <Label htmlFor="payroll-period-start-date" className="text-xs text-muted-foreground">{t("payroll_page.period_picker.start_date")}</Label>
                             <Input
+                                id="payroll-period-start-date"
                                 type="date"
                                 className="w-full min-w-0 sm:w-40"
                                 value={startDate}
@@ -249,8 +250,9 @@ const PayrollPage = ({ businessId }: Props) => {
                             />
                         </div>
                         <div className="w-full space-y-1 sm:w-auto">
-                            <Label className="text-xs text-muted-foreground">{t("payroll_page.period_picker.end_date")}</Label>
+                            <Label htmlFor="payroll-period-end-date" className="text-xs text-muted-foreground">{t("payroll_page.period_picker.end_date")}</Label>
                             <Input
+                                id="payroll-period-end-date"
                                 type="date"
                                 className="w-full min-w-0 sm:w-40"
                                 value={endDate}

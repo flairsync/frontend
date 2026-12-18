@@ -93,12 +93,12 @@ export const RequestTimeOffModal: React.FC<RequestTimeOffModalProps> = ({
                 <form onSubmit={handleSubmit} className="space-y-4 pt-4">
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-1">
-                            <Label className="text-xs text-muted-foreground">{t("schedule_modals.request_time_off.start_date_label")}</Label>
-                            <Input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} required />
+                            <Label htmlFor="time-off-start-date" className="text-xs text-muted-foreground">{t("schedule_modals.request_time_off.start_date_label")}</Label>
+                            <Input id="time-off-start-date" type="date" value={startDate} onChange={e => setStartDate(e.target.value)} required />
                         </div>
                         <div className="space-y-1">
-                            <Label className="text-xs text-muted-foreground">{t("schedule_modals.request_time_off.end_date_label")}</Label>
-                            <Input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} required />
+                            <Label htmlFor="time-off-end-date" className="text-xs text-muted-foreground">{t("schedule_modals.request_time_off.end_date_label")}</Label>
+                            <Input id="time-off-end-date" type="date" value={endDate} onChange={e => setEndDate(e.target.value)} required />
                         </div>
                     </div>
 

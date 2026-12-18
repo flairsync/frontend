@@ -146,8 +146,9 @@ const TipPoolingPage = ({ businessId }: Props) => {
                 {/* Period Picker */}
                 <div className="flex flex-wrap items-end gap-4">
                     <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">{t("payroll_page.period_picker.start_date")}</Label>
+                        <Label htmlFor="tip-pooling-period-start-date" className="text-xs text-muted-foreground">{t("payroll_page.period_picker.start_date")}</Label>
                         <Input
+                            id="tip-pooling-period-start-date"
                             type="date"
                             className="w-40"
                             value={startDate}
@@ -155,8 +156,9 @@ const TipPoolingPage = ({ businessId }: Props) => {
                         />
                     </div>
                     <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">{t("payroll_page.period_picker.end_date")}</Label>
+                        <Label htmlFor="tip-pooling-period-end-date" className="text-xs text-muted-foreground">{t("payroll_page.period_picker.end_date")}</Label>
                         <Input
+                            id="tip-pooling-period-end-date"
                             type="date"
                             className="w-40"
                             value={endDate}

@@ -159,8 +159,9 @@ export const EditReservationModal: React.FC<EditReservationModalProps> = ({
 
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                            <Label>{t("edit_reservation_modal.date_label")}</Label>
+                            <Label htmlFor="edit-reservation-date">{t("edit_reservation_modal.date_label")}</Label>
                             <Input
+                                id="edit-reservation-date"
                                 type="date"
                                 value={formData.date}
                                 onChange={e => setFormData({ ...formData, date: e.target.value })}

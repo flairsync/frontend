@@ -198,8 +198,9 @@ export function JobForm({
 
       {/* Deadline */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-foreground">{t("job_form.deadline_label")}</label>
+        <label htmlFor="job-form-deadline" className="text-sm font-medium text-foreground">{t("job_form.deadline_label")}</label>
         <Input
+          id="job-form-deadline"
           type="date"
           value={form.closesAt}
           onChange={(e) => set("closesAt", e.target.value)}

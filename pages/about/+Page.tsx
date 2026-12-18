@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useConfig } from "vike-react/useConfig";
 import { Rocket, Activity, Shield, Users, TrendingUp, Globe, Star, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -21,6 +22,8 @@ interface AboutPageContent {
 
 const AboutUsPage: React.FC = () => {
     const { t } = useTranslation("landing");
+    const config = useConfig();
+    config({ title: t("about_page.tab_title") });
     const { stats, values, principles, team } = resolveTolgeeArrays<AboutPageContent>(
         t("about_page", { returnObjects: true })
     );

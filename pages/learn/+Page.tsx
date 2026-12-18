@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ClientOnly } from "vike-react/ClientOnly";
 import { useTranslation } from "react-i18next";
+import { useConfig } from "vike-react/useConfig";
 import {
   TUTORIAL_PARTS,
   findSectionBySlug,
@@ -95,6 +96,8 @@ function OverviewGrid({
 
 const LearnPage: React.FC = () => {
   const { t } = useTranslation("tutorials");
+  const config = useConfig();
+  config({ title: t("page.title") });
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [openParts, setOpenParts] = useState<string[]>([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);

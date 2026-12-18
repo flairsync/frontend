@@ -343,8 +343,8 @@ const AbsenceForm = ({ form, setField, showEmploymentId, disabled }: AbsenceForm
         )}
         <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-                <Label>{t("absence_log_panel.form.date_label")}</Label>
-                <Input type="date" value={form.date} onChange={(e) => setField('date', e.target.value)} disabled={disabled} />
+                <Label htmlFor="absence-log-date">{t("absence_log_panel.form.date_label")}</Label>
+                <Input id="absence-log-date" type="date" value={form.date} onChange={(e) => setField('date', e.target.value)} disabled={disabled} />
             </div>
             <div className="space-y-1">
                 <Label>{t("absence_log_panel.form.type_label")}</Label>

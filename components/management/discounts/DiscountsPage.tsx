@@ -230,8 +230,9 @@ const DiscountsPage: React.FC<Props> = ({ businessId }) => {
                                 />
                             </div>
                             <div className="space-y-1">
-                                <Label className="text-xs">{t("discounts_page.form.expires_label")}</Label>
+                                <Label htmlFor="discount-expires-at" className="text-xs">{t("discounts_page.form.expires_label")}</Label>
                                 <Input
+                                    id="discount-expires-at"
                                     type="date"
                                     value={form.expiresAt ? form.expiresAt.substring(0, 10) : ""}
                                     onChange={(e) => setForm({ ...form, expiresAt: e.target.value || undefined })}

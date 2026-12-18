@@ -145,6 +145,7 @@ const FiscalInvoicesPage: React.FC = () => {
                     <div className="flex w-full items-center gap-2 sm:w-auto">
                         <Input
                             type="date"
+                            aria-label={t("fiscal_invoices_page.from_date_aria_label")}
                             value={from}
                             onChange={(e) => { setFrom(e.target.value); setPage(1); }}
                             className="w-full min-w-0 sm:w-40"
@@ -152,6 +153,7 @@ const FiscalInvoicesPage: React.FC = () => {
                         <span className="text-zinc-400 text-sm">{t("fiscal_invoices_page.to")}</span>
                         <Input
                             type="date"
+                            aria-label={t("fiscal_invoices_page.to_date_aria_label")}
                             value={to}
                             onChange={(e) => { setTo(e.target.value); setPage(1); }}
                             className="w-full min-w-0 sm:w-40"

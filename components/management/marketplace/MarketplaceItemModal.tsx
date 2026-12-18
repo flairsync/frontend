@@ -246,8 +246,9 @@ export function MarketplaceItemModal({ businessId, item, open, onClose }: Props)
                                     />
                                 </div>
                                 <div className="col-span-2 space-y-1.5">
-                                    <Label>{t('marketplace_management.item_modal.expires_optional')}</Label>
+                                    <Label htmlFor="marketplace-item-discount-expires-at">{t('marketplace_management.item_modal.expires_optional')}</Label>
                                     <Input
+                                        id="marketplace-item-discount-expires-at"
                                         type="date"
                                         value={form.discountExpiresAt}
                                         onChange={(e) => setForm({ ...form, discountExpiresAt: e.target.value })}

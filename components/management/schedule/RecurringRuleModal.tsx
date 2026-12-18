@@ -317,12 +317,12 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
 
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-1">
-                            <Label className="text-xs text-muted-foreground">{t("schedule_modals.recurring_rule.effective_start_date_label")}</Label>
-                            <Input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} required />
+                            <Label htmlFor="recurring-rule-start-date" className="text-xs text-muted-foreground">{t("schedule_modals.recurring_rule.effective_start_date_label")}</Label>
+                            <Input id="recurring-rule-start-date" type="date" value={startDate} onChange={e => setStartDate(e.target.value)} required />
                         </div>
                         <div className="space-y-1">
-                            <Label className="text-xs text-muted-foreground">{t("schedule_modals.recurring_rule.end_date_label")}</Label>
-                            <Input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} />
+                            <Label htmlFor="recurring-rule-end-date" className="text-xs text-muted-foreground">{t("schedule_modals.recurring_rule.end_date_label")}</Label>
+                            <Input id="recurring-rule-end-date" type="date" value={endDate} onChange={e => setEndDate(e.target.value)} />
                         </div>
                     </div>
 
@@ -350,10 +350,10 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                     </div>
 
                     <div className="space-y-2 border-t pt-2">
-                        <Label>{t("schedule_modals.recurring_rule.exception_dates_label")}</Label>
+                        <Label htmlFor="recurring-rule-exception-date">{t("schedule_modals.recurring_rule.exception_dates_label")}</Label>
                         <p className="text-[11px] text-muted-foreground">{t("schedule_modals.recurring_rule.exception_dates_hint")}</p>
                         <div className="flex gap-2">
-                            <Input type="date" value={newExceptionDate} onChange={e => setNewExceptionDate(e.target.value)} />
+                            <Input id="recurring-rule-exception-date" type="date" value={newExceptionDate} onChange={e => setNewExceptionDate(e.target.value)} />
                             <Button type="button" variant="outline" onClick={handleAddExceptionDate} disabled={!newExceptionDate}>{t("schedule_modals.recurring_rule.add")}</Button>
                         </div>
                         {exceptionDates.length > 0 && (
